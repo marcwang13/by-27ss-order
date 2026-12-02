@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="zh-Hant" data-theme="dark">
 <head>
-<script>(function(){var V='20261118071845';try{var q=new URLSearchParams(location.search),x=new XMLHttpRequest();x.open('GET','version.json?t='+Date.now(),false);x.setRequestHeader('Cache-Control','no-cache');x.send();if(x.status===200){var L=JSON.parse(x.responseText).v;if(L&&L!==V&&q.get('v')!==L){q.set('v',L);location.replace(location.pathname+'?'+q.toString()+location.hash);}}}catch(e){}})();</script>
+<script>(function(){var V='20261202092642';try{var q=new URLSearchParams(location.search),x=new XMLHttpRequest();x.open('GET','version.json?t='+Date.now(),false);x.setRequestHeader('Cache-Control','no-cache');x.send();if(x.status===200){var L=JSON.parse(x.responseText).v;if(L&&L!==V&&q.get('v')!==L){q.set('v',L);location.replace(location.pathname+'?'+q.toString()+location.hash);}}}catch(e){}})();</script>
 
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
@@ -282,6 +282,8 @@ tfoot td{font-weight:700;background:var(--sunk)}
 .zm-scrim{position:fixed;inset:0;z-index:50;background:rgb(0 0 0 / .45);display:grid;place-items:center;padding:16px}
 .zm{position:relative;background:#fff;border-radius:10px;box-shadow:0 20px 60px rgb(0 0 0 / .35);display:flex;flex-direction:column;overflow:hidden;animation:zmIn .22s cubic-bezier(.2,.8,.2,1)}
 .refnote{font-size:11px;color:#b45309;margin:3px 0 0;line-height:1.3}
+.refnote.kr{color:#555}
+.zm-kr{flex-basis:100%;font-size:12px;color:#666;line-height:1.4}
 .zm.doll{width:min(90vw,500px);height:min(76vh,620px)}
 .zm.photo{width:min(92vw,720px);height:min(84vh,860px)}
 @keyframes zmIn{from{transform:scale(.55);opacity:0}to{transform:none;opacity:1}}
@@ -289,7 +291,7 @@ tfoot td{font-weight:700;background:var(--sunk)}
 .zm-img img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;padding:14px}
 .zm-img .none{position:absolute;inset:0;display:grid;place-items:center;color:#888}
 .zm-x{position:absolute;top:8px;right:8px;z-index:2;border:0;width:32px;height:32px;border-radius:50%;background:rgb(0 0 0 / .55);color:#fff;font-size:18px;line-height:1}
-.zm-bar{display:flex;align-items:center;gap:8px;padding:8px 12px;border-top:1px solid #e6e6e6;color:#222;font-size:12px}
+.zm-bar{display:flex;flex-wrap:wrap;align-items:center;gap:8px;padding:8px 12px;border-top:1px solid #e6e6e6;color:#222;font-size:12px}
 .zm-bar .nm{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;flex:1}
 .zm-tabs{display:flex;gap:2px;background:#eee;border-radius:999px;padding:2px}
 .zm-tabs button{border:0;background:transparent;padding:4px 12px;border-radius:999px;font-size:12px;color:#555}
@@ -442,7 +444,7 @@ tfoot td{font-weight:700;background:var(--sunk)}
 
 <div id="overlay"></div>
 
-<script src="config.js?v=20261118071845"></script>
+<script src="config.js?v=20261202092642"></script>
 <script>
 /* GitHub Pages 版：以本機模擬原本 Claude 頁面的能力；送單改送到 Google Apps Script */
 (function(){
@@ -507,9 +509,9 @@ tfoot td{font-weight:700;background:var(--sunk)}
   window.claude={ use:async n=> n==='downloads'?downloads : n==='user'?user : n==='db'?(URL_?db:null) : null };
 })();
 </script>
-<script src="story.js?v=20261118071845"></script>
-<script src="data.js?v=20261118071845"></script>
-<script src="imgs.js?v=20261118071845"></script>
+<script src="story.js?v=20261202092642"></script>
+<script src="data.js?v=20261202092642"></script>
+<script src="imgs.js?v=20261202092642"></script>
 <script>
 (function(){
 const ITEMS = window.SDR_ITEMS || [];
@@ -560,27 +562,32 @@ if($('#whlonly')) $('#whlonly').addEventListener('change',e=>{ S.whl=e.target.ch
 
 // ---------- product list ----------
 function picHTML(it){
-  const ph=it.photos||[];
-  const h = it.doll||ph[0];
+  const ph=it.photos||[]; const kp=it.krp?it.krp.p:[];
+  const h = it.doll||ph[0]||kp[0];
   const src = h && IMG[h];
-  const sw = (it.doll || ph.length) ? `<div class="sw">${it.doll?'<button data-pic="doll">款式圖</button>':''}${ph.length?`<button data-pic="photo">實體圖${ph.length>1?' '+ph.length:''}</button>`:''}</div>` : '';
+  const nb=(it.doll?1:0)+(ph.length?1:0)+(kp.length?1:0);
+  const sw = nb ? `<div class="sw">${it.doll?'<button data-pic="doll">款式圖</button>':''}${ph.length?`<button data-pic="photo">實體圖${ph.length>1?' '+ph.length:''}</button>`:''}${kp.length?'<button data-pic="kr">舊款實拍</button>':''}</div>` : '';
+  const kn = kp.length ? `<div class="refnote kr">舊款實拍：韓國${it.krp.yr}年${esc(it.krp.lvl)}，僅供參考</div>` : '';
   const rn = it.ref&&it.doll ? `<div class="refnote">${it.ref===1?'同款，顏色不同，僅供參考':it.ref===3?'同系列鞋款（27FW 圖），配色不同，僅供參考':'同款式（另一性別）圖，僅供參考'}</div>` : '';
-  return src ? `<img src="${src}" alt="${esc(it.en+' '+it.color)}" data-zoom loading="lazy">${rn}${sw}` : `<span class="none">圖片待補</span>`;
+  return src ? `<img src="${src}" alt="${esc(it.en+' '+it.color)}" data-zoom loading="lazy">${rn}${kn}${sw}` : `<span class="none">圖片待補</span>`;
 }
 const big = h=>`big/${h}.jpg`;
 let LB=null;
-function openLB(id,kind,ev){ const it=BY[id]; const ph=it.photos||[]; if(kind==='photo'&&!ph.length) kind='doll'; if(kind==='doll'&&!it.doll) kind='photo'; LB={id,kind,i:0,ox:ev?ev.clientX:null,oy:ev?ev.clientY:null}; renderLB(true); }
+function lbList(it,k){ return k==='kr'?(it.krp?it.krp.p:[]):k==='photo'?(it.photos||[]):[]; }
+function openLB(id,kind,ev){ const it=BY[id]; const ph=it.photos||[]; if(kind==='photo'&&!ph.length) kind='doll'; if(kind==='doll'&&!it.doll) kind=ph.length?'photo':'kr'; LB={id,kind,i:0,ox:ev?ev.clientX:null,oy:ev?ev.clientY:null}; renderLB(true); }
 function renderLB(anim){
-  const it=BY[LB.id]; const ph=it.photos||[]; const isP=LB.kind==='photo';
+  const it=BY[LB.id]; const ph=lbList(it,LB.kind); const isP=LB.kind!=='doll';
   const h=isP?ph[LB.i]:it.doll;
   const img=h?`<img src="${big(h)}" alt="${esc(it.en+' '+it.color)}" onerror="this.onerror=null;this.src='${IMG[h]||''}'">`:'<span class="none">尚無圖片</span>';
   const arrows=(isP&&ph.length>1)?`<button class="zm-arrow l" data-lb="-1" aria-label="上一張">‹</button><button class="zm-arrow r" data-lb="1" aria-label="下一張">›</button>`:'';
-  const tabs=(it.doll&&ph.length)?`<div class="zm-tabs"><button data-lbk="doll" aria-pressed="${!isP}">款式圖</button><button data-lbk="photo" aria-pressed="${isP}">實體圖</button></div>`:'';
+  const tk=[it.doll?['doll','款式圖']:null,(it.photos||[]).length?['photo','實體圖']:null,it.krp&&it.krp.p.length?['kr','舊款實拍']:null].filter(Boolean);
+  const tabs=tk.length>1?`<div class="zm-tabs">${tk.map(([k,l])=>`<button data-lbk="${k}" aria-pressed="${LB.kind===k}">${l}</button>`).join('')}</div>`:'';
+  const krc=LB.kind==='kr'?`<div class="zm-kr">韓國${it.krp.yr}年款「${esc(it.krp.nm)}」實拍（${esc(it.krp.lvl)}）。不是 27SS 實品，細節與顏色以 27SS 實際商品為準。</div>`:'';
   const cnt=(isP&&ph.length>1)?`<span class="zm-count">${LB.i+1}/${ph.length}</span>`:'';
   const style=(anim&&LB.ox!=null)?` style="transform-origin:${LB.ox}px ${LB.oy}px"`:'';
   const existing=document.querySelector('#overlay .zm');
-  if(existing && !anim){ existing.className='zm '+(isP?'photo':'doll'); existing.querySelector('.zm-img').innerHTML=img+arrows; existing.querySelector('.zm-bar').innerHTML=`<span class="nm">${esc(it.zh||it.en)} ・ ${esc(it.color)}</span>${cnt}${tabs}`; return; }
-  $('#overlay').innerHTML=`<div class="zm-scrim" data-close><div class="zm ${isP?'photo':'doll'}" role="dialog" aria-label="商品圖片"${style}><button class="zm-x" data-close aria-label="關閉">×</button><div class="zm-img">${img}${arrows}</div><div class="zm-bar"><span class="nm">${esc(it.zh||it.en)} ・ ${esc(it.color)}</span>${cnt}${tabs}</div></div></div>`;
+  if(existing && !anim){ existing.className='zm '+(isP?'photo':'doll'); existing.querySelector('.zm-img').innerHTML=img+arrows; existing.querySelector('.zm-bar').innerHTML=`<span class="nm">${esc(it.zh||it.en)} ・ ${esc(it.color)}</span>${cnt}${tabs}${krc}`; return; }
+  $('#overlay').innerHTML=`<div class="zm-scrim" data-close><div class="zm ${isP?'photo':'doll'}" role="dialog" aria-label="商品圖片"${style}><button class="zm-x" data-close aria-label="關閉">×</button><div class="zm-img">${img}${arrows}</div><div class="zm-bar"><span class="nm">${esc(it.zh||it.en)} ・ ${esc(it.color)}</span>${cnt}${tabs}${krc}</div></div></div>`;
   if(anim&&LB.ox!=null){ const z=$('#overlay .zm'); const r=z.getBoundingClientRect(); z.style.transformOrigin=`${LB.ox-r.left}px ${LB.oy-r.top}px`; }
 }
 const SHARE={
@@ -690,10 +697,10 @@ $('#overlay').addEventListener('click',e=>{
   const a=e.target.closest('[data-lb]');
   const k=e.target.closest('[data-lbk]');
   if(LB && k){ LB.kind=k.dataset.lbk; LB.i=0; renderLB(false); return; }
-  if(LB && a){ const n=(BY[LB.id].photos||[]).length; LB.i=(LB.i+(+a.dataset.lb)+n)%n; renderLB(false); return; }
+  if(LB && a){ const n=lbList(BY[LB.id],LB.kind).length; LB.i=(LB.i+(+a.dataset.lb)+n)%n; renderLB(false); return; }
   if(e.target.closest('.zm') && !e.target.closest('.zm-x')) return;
   if(e.target.closest('[data-close]')||e.target.classList.contains('scrim')) closeOverlay(); });
-document.addEventListener('keydown',e=>{ if(e.key==='Escape') closeOverlay(); if(LB&&LB.kind==='photo'&&(e.key==='ArrowRight'||e.key==='ArrowLeft')){ const n=(BY[LB.id].photos||[]).length; if(n>1){ LB.i=(LB.i+(e.key==='ArrowRight'?1:-1)+n)%n; renderLB(false); } } });
+document.addEventListener('keydown',e=>{ if(e.key==='Escape') closeOverlay(); if(LB&&LB.kind!=='doll'&&(e.key==='ArrowRight'||e.key==='ArrowLeft')){ const n=lbList(BY[LB.id],LB.kind).length; if(n>1){ LB.i=(LB.i+(e.key==='ArrowRight'?1:-1)+n)%n; renderLB(false); } } });
 function closeOverlay(){ $('#overlay').innerHTML=''; LB=null; }
 
 // clear (in-page confirm)
