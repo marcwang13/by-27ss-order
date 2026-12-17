@@ -15,7 +15,7 @@ def block(start, end_marker, new):
     i = s.index(start); j = s.index(end_marker, i); s = s[:i] + new + s[j:]
 
 # 標題、品牌、配色（BLACK YAK：黑＋橘）
-rep('<title>PXG FW27 經銷訂貨</title>', '<title>BLACK YAK 27SS 經銷訂貨（原廠 12.17 版）</title>', 1)
+rep('<title>PXG FW27 經銷訂貨</title>', '<title>BLACK YAK 27SS 12/18 經銷訂貨</title>', 1)
 rep('/* PXG：沿用 DSTC 篩選版面 */', '/* BLACK YAK：沿用 DSTC 篩選版面 */', 1)
 rep('--acc:#1a1a1a; --acc-ink:#ffffff; --acc-soft:#ececec;', '--acc:#c2410c; --acc-ink:#ffffff; --acc-soft:#fdeee4;', 1)
 rep('--acc:#e8e8e8; --acc-ink:#111111; --acc-soft:#2a2a2a;', '--acc:#fb923c; --acc-ink:#111111; --acc-soft:#3a2214;', 2)
@@ -23,19 +23,21 @@ rep('--brand:#000000; --brand-ink:#ffffff; --brand-2:#000000;', '--brand:#141414
 rep(':root{--heat:#333333;--btn-pri:#111111;--btn-sec-bg:#f2f2f2;--btn-sec-bd:#111111;--btn-sec-fg:#111111}', ':root{--heat:#c2410c;--btn-pri:#c2410c;--btn-sec-bg:#fdeee4;--btn-sec-bd:#c2410c;--btn-sec-fg:#9a3412}', 1)
 rep('--heat:#9a9a9a;--btn-pri:#3a3a3a;--btn-sec-bg:#2a2a2a;--btn-sec-bd:#9a9a9a;--btn-sec-fg:#eeeeee', '--heat:#fb923c;--btn-pri:#c2410c;--btn-sec-bg:#3a2214;--btn-sec-bd:#fb923c;--btn-sec-fg:#fed7aa', 2)
 rep("const OV_COL=['#111111','#555555','#8a8a8a','#c4c4c4',", "const OV_COL=['#141414','#c2410c','#fb923c','#fed7aa',", 1)
-rep('<b>PXG</b><span>FW27 經銷訂貨</span>', '<b>BLACK YAK</b><span>27SS 經銷訂貨</span>', 1)
+rep('<b>PXG</b><span>FW27 經銷訂貨</span>', '<b>BLACK YAK</b><span>27SS 12/18 經銷訂貨</span>', 1)
 
 # 字串、key、前綴（新 key，跟舊 27SS 站分開）
 rep('pxg-fw27-', 'byn-27ss-')
 rep("'pxg-admin','pxg-admin',", "'pxg-admin','byn-admin',", 1)
 rep("'pxg-", "'byn-")
 rep('PXG27-', 'BYN27-')
-rep('PXG_FW27', 'BLACKYAK_27SS_1217'); rep('PXG FW27', 'BLACK YAK 27SS'); rep('PXG 業務', 'BLACK YAK 業務')
+rep('PXG_FW27', 'BLACKYAK_27SS_1218'); rep('PXG FW27', 'BLACK YAK 27SS 12/18'); rep('PXG 業務', 'BLACK YAK 業務')
 rep('window.PXG_', 'window.BY_'); rep('PXG_REF.s', 'BY_REF.s')
 rep('// 實體圖（rp.js）：PXG_RPI', '// 實體圖（rp.js）：BY_RPI', 1)
 rep('// 同款借圖（rp.js PXG_RPB）', '// 同款借圖（rp.js BY_RPB）', 1)
 rep('// 不一定正確的自己實拍（rp.js PXG_RPN）', '// 不一定正確的自己實拍（rp.js BY_RPN）', 1)
-rep('const IMG_ROOT=\'BLACK YAK 27SS\';', "const IMG_ROOT='BLACK YAK 27SS';", 1)
+rep("const IMG_ROOT='BLACK YAK 27SS 12/18';", "const IMG_ROOT='BLACK YAK 27SS 1218';", 1)
+rep('`BLACK YAK 27SS 12/18 ${fsName(sh)} 商品圖.zip`', '`BLACK YAK 27SS 1218 ${fsName(sh)} 商品圖.zip`', 1)
+rep('全部：BLACK YAK 27SS 12/18/', '全部：BLACK YAK 27SS 1218/', 1)
 
 # 資料檔版本、圖檔路徑（大圖共用 repo 根目錄 big/）
 V = '20261217a'
@@ -105,7 +107,9 @@ rep('      <div class="lv lv-sr"><span class="lv-l">系列</span><div class="tab
     '      <div class="lv lv-sr"><span class="lv-l">系列</span><div class="tabs" id="tabs" role="toolbar" aria-label="系列"></div></div>\n'
     '      <div class="lv lv-fx"><span class="lv-l">原廠標記</span><div class="tabs fxs" id="fx-tag" role="toolbar" aria-label="原廠標記"></div></div>\n'
     '      <div class="lv lv-fx"><span class="lv-l">原廠產品線</span><div class="tabs fxs" id="fx-line" role="toolbar" aria-label="原廠產品線"></div></div>\n'
-    '      <div class="lv lv-fx"><span class="lv-l">原廠品類</span><div class="tabs fxs" id="fx-c2" role="toolbar" aria-label="原廠品類"></div></div>\n', 1)
+    '      <div class="lv lv-fx"><span class="lv-l">原廠品類</span><div class="tabs fxs" id="fx-c2" role="toolbar" aria-label="原廠品類"></div></div>\n'
+    '      <div class="lv lv-fx"><span class="lv-l">季節</span><div class="tabs fxs" id="fx-ssn" role="toolbar" aria-label="季節"></div></div>\n'
+    '      <div class="lv lv-fx"><span class="lv-l">產地</span><div class="tabs fxs" id="fx-org" role="toolbar" aria-label="產地"></div></div>\n', 1)
 rep('#tabs.tabs{flex-wrap:wrap;overflow:visible;gap:8px;min-width:0}',
     '#tabs.tabs{flex-wrap:wrap;overflow:visible;gap:8px;min-width:0}\n.fxs.tabs{flex-wrap:wrap;overflow:visible;gap:6px;min-width:0}.fxs .tab{padding:4px 10px;font-size:12.5px}.fxs .tab[aria-pressed="true"]{background:var(--acc);border-color:var(--acc);color:var(--acc-ink)}\n.detail .oi p{white-space:pre-line;color:var(--muted)}', 1)
 rep("  const t=totals(); const inG=i=>!S.gens.size||S.gens.has(i.gen), inCg=i=>!S.cgs.size||S.cgs.has(cgOf(i));",
@@ -113,9 +117,9 @@ rep("  const t=totals(); const inG=i=>!S.gens.size||S.gens.has(i.gen), inCg=i=>!
 rep("  $('#tabs').innerHTML = TAB_ORDER.map(s=>btn(s,'tab')).join('');\n}",
     "  $('#tabs').innerHTML = TAB_ORDER.map(s=>btn(s,'tab')).join('');\n  renderFx();\n}\n"
     "// 原廠訂單表篩選：原廠標記（HERO／MUST ORDER／CO）、原廠產品線（LINE1｜LINE2）、原廠品類（CATEGORY2），單選\n"
-    "const FX_KEYS=[['tag','#fx-tag',['HERO','MUST ORDER','CO','未標示']],['line','#fx-line',null],['c2','#fx-c2',null]];\n"
+    "const FX_KEYS=[['tag','#fx-tag',['HERO','MUST ORDER','CO','未標示']],['line','#fx-line',null],['c2','#fx-c2',null],['ssn','#fx-ssn',['春季','夏季','四季（鞋款）']],['org','#fx-org',null]];\n"
     "const FX_LBL={HERO:'HERO 原廠主推','MUST ORDER':'MUST ORDER 必訂',CO:'CO 延續款','未標示':'未標示'};\n"
-    "S.fx={tag:'',line:'',c2:''};\n"
+    "S.fx={tag:'',line:'',c2:'',ssn:'',org:''};\n"
     "function inFx(i,skip){ return FX_KEYS.every(([k])=>k===skip||!S.fx[k]||i[k]===S.fx[k]); }\n"
     "function renderFx(){ const inG=i=>!S.gens.size||S.gens.has(i.gen), inCg=i=>!S.cgs.size||S.cgs.has(cgOf(i));\n"
     "  for(const [k,sel,ord] of FX_KEYS){ const base=ITEMS.filter(i=>inG(i)&&inCg(i)&&inFx(i,k)); const cnt={}; base.forEach(i=>{ cnt[i[k]]=(cnt[i[k]]||0)+1; });\n"
@@ -125,12 +129,12 @@ rep("  $('#tabs').innerHTML = TAB_ORDER.map(s=>btn(s,'tab')).join('');\n}",
     "document.addEventListener('click',e=>{ const b=e.target.closest('[data-fx]'); if(!b) return; S.fx[b.dataset.fx]=b.dataset.v; fixSel(); renderTabs(); renderList(); toListTop(); });", 1)
 rep("function fixSel(){ const inG=i=>!S.gens.size||S.gens.has(i.gen);", "function fixSel(){ const inG=i=>(!S.gens.size||S.gens.has(i.gen))&&inFx(i);", 1)
 rep("    if(S.gens.size && !S.gens.has(i.gen)) return false;\n    if(S.q){", "    if(S.gens.size && !S.gens.has(i.gen)) return false;\n    if(!inFx(i)) return false;\n    if(S.q){", 1)
-rep("const hay=[i.zh,i.en,i.style,i.sku,i.color,i.cc,i.cat,i.drop,i.series,i.no?'#'+i.no:'']", "const hay=[i.zh,i.en,i.style,i.sku,i.color,i.cc,i.cat,i.drop,i.series,i.tag,i.line,i.c2,i.sample,i.no?'#'+i.no:'']", 1)
+rep("const hay=[i.zh,i.en,i.style,i.sku,i.color,i.cc,i.cat,i.drop,i.series,i.no?'#'+i.no:'']", "const hay=[i.zh,i.en,i.style,i.sku,i.color,i.cc,i.cat,i.drop,i.series,i.tag,i.line,i.c2,i.ssn,i.org,i.sample,i.no?'#'+i.no:'']", 1)
 rep("${it.fab?`<div><h4>材質與版型</h4><p>${esc(it.fab)}</p></div>`:''}</div>`:''}",
     "${it.fab?`<div><h4>材質與版型</h4><p>${esc(it.fab)}</p></div>`:''}${it.oi?`<div class=\"oi\"><h4>原廠訂單表資訊</h4><p>${esc(it.oi)}</p></div>`:''}</div>`:''}", 2)
-rep("    ['#gens','#cgs'].forEach(function(id){ var b=pressed(id);", "    ['#gens','#cgs','#fx-tag','#fx-line','#fx-c2'].forEach(function(id){ var b=pressed(id);", 1)
-rep("  ['list','tabs','subtabs','gens','cgs'].forEach(function(id){", "  ['list','tabs','subtabs','gens','cgs','fx-tag','fx-line','fx-c2'].forEach(function(id){", 1)
-rep("  if(crumbX) crumbX.addEventListener('click',function(){ ['[data-gn=\"\"]','[data-cg=\"\"]']", "  if(crumbX) crumbX.addEventListener('click',function(){ ['[data-fx=\"tag\"][data-v=\"\"]','[data-fx=\"line\"][data-v=\"\"]','[data-fx=\"c2\"][data-v=\"\"]','[data-gn=\"\"]','[data-cg=\"\"]']", 1)
+rep("    ['#gens','#cgs'].forEach(function(id){ var b=pressed(id);", "    ['#gens','#cgs','#fx-tag','#fx-line','#fx-c2','#fx-ssn','#fx-org'].forEach(function(id){ var b=pressed(id);", 1)
+rep("  ['list','tabs','subtabs','gens','cgs'].forEach(function(id){", "  ['list','tabs','subtabs','gens','cgs','fx-tag','fx-line','fx-c2','fx-ssn','fx-org'].forEach(function(id){", 1)
+rep("  if(crumbX) crumbX.addEventListener('click',function(){ ['[data-gn=\"\"]','[data-cg=\"\"]']", "  if(crumbX) crumbX.addEventListener('click',function(){ ['[data-fx=\"tag\"][data-v=\"\"]','[data-fx=\"line\"][data-v=\"\"]','[data-fx=\"c2\"][data-v=\"\"]','[data-fx=\"ssn\"][data-v=\"\"]','[data-fx=\"org\"][data-v=\"\"]','[data-gn=\"\"]','[data-cg=\"\"]']", 1)
 
 rep('PXG 的下單方式完全一樣', 'BLACK YAK 的下單方式完全一樣', 1)
 left = [m.start() for m in re.finditer('PXG', s)]

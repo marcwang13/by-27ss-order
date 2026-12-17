@@ -1,5 +1,5 @@
 /**
- * BLACK YAK 27SS 經銷訂貨（原廠 12.17 版，網站 by-27ss-order/1217/，DSTC 架構）：收單程式（Google Apps Script，綁在 Google 試算表上）
+ * BLACK YAK 27SS 12/18 經銷訂貨（原廠 12.17 版，網站 by-27ss-order/1217/，DSTC 架構）：收單程式（Google Apps Script，綁在 Google 試算表上）
  *
  * 安裝（2026-12-17 建在系統帳號 emerswhlsystem.marc@gmail.com 名下）：
  * 1. 新增 Google 試算表「BLACK YAK 27SS 線上訂單（12.17 新版）」→ 選單「擴充功能」→「Apps Script」
@@ -86,7 +86,7 @@ function doGet(e) {
     if (!adminOk_(p.key)) return json_({ error: 'forbidden' });
     return json_({ orders: listOrders_(SpreadsheetApp.getActiveSpreadsheet()) });
   }
-  return ContentService.createTextOutput('BLACK YAK 27SS 經銷訂貨 收單程式 v3 運作中');
+  return ContentService.createTextOutput('BLACK YAK 27SS 12/18 經銷訂貨 收單程式 v3 運作中');
 }
 
 function json_(o) {
@@ -218,7 +218,7 @@ function saveOrder_(ss, d, acct, byAdmin, silent) {
   } catch (err) { console.error('order tab failed: ' + err); }
   d.account = acct;
   let att = null;
-  try { if (d._xlsx) att = Utilities.newBlob(Utilities.base64Decode(d._xlsx), 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet', String(d._xlsxName || ('BLACKYAK_27SS_1217_訂單本_' + d.oid + '.xlsx'))); } catch (err) { console.error('xlsx decode failed: ' + err); }
+  try { if (d._xlsx) att = Utilities.newBlob(Utilities.base64Decode(d._xlsx), 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet', String(d._xlsxName || ('BLACKYAK_27SS_1218_訂單本_' + d.oid + '.xlsx'))); } catch (err) { console.error('xlsx decode failed: ' + err); }
   if (silent) {
     // 轉單：不寄信
   } else if (byAdmin) {
@@ -322,7 +322,7 @@ function writeOrderTab_(ss, log, oid, m, rows) {
   const hasBranch = rows.some(r => r[3]);
 
   const info = [
-    ['BLACK YAK 27SS 經銷訂貨 訂單', ''],
+    ['BLACK YAK 27SS 12/18 經銷訂貨 訂單', ''],
     ['訂單編號', oid],
     ['送出時間', m.t || ''],
     ['經銷商／店名', m.store || ''],
@@ -428,7 +428,7 @@ function orderHtml_(d, rows, title, intro, footer) {
   const th = s => `<th style="background:#111111;color:#fff;padding:6px 8px;text-align:left;font-weight:600">${s}</th>`;
   return `<div style="font-family:Arial,'Microsoft JhengHei',sans-serif;font-size:14px;color:#222">
   <div style="background:#15181c;padding:18px 22px"><img src="https://emerswhl-restock.surge.sh/brand/logo-full.png" alt="EMERS-WHL TW" width="220" style="height:auto;width:220px;display:block;border:0"></div>
-  <h2 style="color:#111111;margin:0 0 8px">BLACK YAK 27SS 經銷訂貨 ${esc(title)}</h2>
+  <h2 style="color:#111111;margin:0 0 8px">BLACK YAK 27SS 12/18 經銷訂貨 ${esc(title)}</h2>
   ${intro ? `<p style="margin:0 0 12px">${intro}</p>` : ''}
   <table style="border-collapse:collapse;margin-bottom:12px">
   <tr><td style="color:#666;padding:2px 12px 2px 0">訂單編號</td><td><b>${esc(d.oid)}</b></td></tr>
@@ -455,9 +455,9 @@ function notify_(ss, d, rows, isEdit, kindOverride, att) {
   if (!to) return;
   const fmt = n => Number(n || 0).toLocaleString('en-US');
   const kind = kindOverride || (isEdit ? '訂單修改' : '新訂單');
-  const subject = `【BLACK YAK 27SS 經銷訂貨 ${kind}】${d.store || '（未填店名）'}｜${fmt(d.qty)} 件`;
+  const subject = `【BLACK YAK 27SS 12/18 經銷訂貨 ${kind}】${d.store || '（未填店名）'}｜${fmt(d.qty)} 件`;
   const html = orderHtml_(d, rows, kind, '', `<p><a href="${ss.getUrl()}" style="color:#111111">開啟 Google 試算表看完整訂單</a></p>`);
-  const msg = { to: to, subject: subject, htmlBody: html, name: 'BLACK YAK 27SS 經銷訂貨' };
+  const msg = { to: to, subject: subject, htmlBody: html, name: 'BLACK YAK 27SS 12/18 經銷訂貨' };
   if (att) msg.attachments = [att];
   MailApp.sendEmail(msg);
 }
@@ -473,7 +473,7 @@ function customerMail_(d, rows, kind, to, att) {
     ? `BLACK YAK 業務已依雙方討論調整這張訂單，以下是調整後的內容。${att ? '最新的 Excel 訂單本在附件。' : ''}如有疑問請直接回覆此信。`
     : `感謝您的訂購，${kind === '訂單已更新' ? '訂單已更新為以下內容' : '我們已收到您的訂單'}。${att ? '完整的 Excel 訂單本在附件。' : ''}如需修改或刪除，請到下單網站的「我的訂單」操作。`;
   const html = orderHtml_(d, rows, kind, intro, '<p style="color:#888;font-size:12px">此信由系統自動寄出，有任何問題請直接回覆此信或聯絡 BLACK YAK 業務。</p>');
-  const msg = { to: to, subject: `【BLACK YAK 27SS 經銷訂貨】${kind}｜${d.oid}`, htmlBody: html, name: 'BLACK YAK 台灣', replyTo: REPLY_TO };
+  const msg = { to: to, subject: `【BLACK YAK 27SS 12/18 經銷訂貨】${kind}｜${d.oid}`, htmlBody: html, name: 'BLACK YAK 台灣', replyTo: REPLY_TO };
   if (att) msg.attachments = [att];
   MailApp.sendEmail(msg);
 }
@@ -506,8 +506,8 @@ function otpSend_(email) {
   c.put('otp:' + em, code, 600);
   c.put('otptry:' + em, '0', 600);
   c.put('otpwait:' + em, '1', 60);
-  MailApp.sendEmail({ to: em, subject: `BLACK YAK 27SS 經銷訂貨 登入驗證碼：${code}`, name: 'BLACK YAK 台灣',
-    htmlBody: `<div style="font-family:Arial,'Microsoft JhengHei',sans-serif;font-size:14px;color:#222"><div style="background:#15181c;padding:18px 22px"><img src="https://emerswhl-restock.surge.sh/brand/logo-full.png" alt="EMERS-WHL TW" width="220" style="height:auto;width:220px;display:block;border:0"></div><h2 style="color:#111111;margin:0 0 8px">BLACK YAK 27SS 經銷訂貨</h2><p>您的登入驗證碼是：</p><p style="font-size:28px;font-weight:bold;letter-spacing:6px;margin:8px 0">${code}</p><p style="color:#666">10 分鐘內有效。如果不是您本人要登入，請忽略這封信。</p></div>` });
+  MailApp.sendEmail({ to: em, subject: `BLACK YAK 27SS 12/18 經銷訂貨 登入驗證碼：${code}`, name: 'BLACK YAK 台灣',
+    htmlBody: `<div style="font-family:Arial,'Microsoft JhengHei',sans-serif;font-size:14px;color:#222"><div style="background:#15181c;padding:18px 22px"><img src="https://emerswhl-restock.surge.sh/brand/logo-full.png" alt="EMERS-WHL TW" width="220" style="height:auto;width:220px;display:block;border:0"></div><h2 style="color:#111111;margin:0 0 8px">BLACK YAK 27SS 12/18 經銷訂貨</h2><p>您的登入驗證碼是：</p><p style="font-size:28px;font-weight:bold;letter-spacing:6px;margin:8px 0">${code}</p><p style="color:#666">10 分鐘內有效。如果不是您本人要登入，請忽略這封信。</p></div>` });
   return 'ok';
 }
 function otpVerify_(email, code) {

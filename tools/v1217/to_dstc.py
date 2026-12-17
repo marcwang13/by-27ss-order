@@ -21,6 +21,7 @@ def eta(f):
 HERO = {'HERO': '原廠主推 HERO', 'MUST ORDER': '原廠必訂 MUST ORDER'}
 _U = json.load(open('/home/claude/form/uniq.json')) if os.path.exists('/home/claude/form/uniq.json') else {'desc': []}
 DZH = dict(zip(_U['desc'], Z.DESC))
+SSN = lambda f: {'SPRING': '春季', 'SUMMER': '夏季', 'OFF-SEASOON': '四季（鞋款）'}.get(str(f.get('SEASON')), str(f.get('SEASON') or '未標示'))
 def fabzh(t):
     t = str(t or '').strip()
     for a, b in Z.FAB: t = re.sub(r'\b' + re.escape(a) + r'\b', b, t)
@@ -52,13 +53,13 @@ for n, d in enumerate(D, 1):
     fab = '\n'.join(x for x in [('材質：' + fabzh(f['FABRIC COMPOSITION'])) if f.get('FABRIC COMPOSITION') else (d.get('fab') or ''), ('標示：' + logo) if logo else '', ('產地：' + org) if org else ''] if x)
     oi = '\n'.join(x for x in [('原廠分類：' + c1 + ('／' + c2 if c2 else '')) if c1 else '', ('原廠產品線：' + line) if line else '', ('原廠標記：' + Z.TAG.get(tagr, tagr)) if tagr else '',
                               ('原廠尺寸：' + str(f.get('SIZE RANGE'))) if f.get('SIZE RANGE') not in (None, '') else '', ('原廠樣品號：' + str(f['SAMPLE CODE'])) if f.get('SAMPLE CODE') else '',
-                              ('工廠出貨 ETD：' + etd) if etd else '', ('原廠到倉 ETA：' + ed) if ed else '', ('季節：' + {'SPRING': '春', 'SUMMER': '夏', 'OFF-SEASOON': '四季（鞋款）'}.get(str(f.get('SEASON')), str(f.get('SEASON') or ''))) if f.get('SEASON') else ''] if x)
+                              ('工廠出貨 ETD：' + etd) if etd else '', ('原廠到倉 ETA：' + ed) if ed else '', ('季節：' + SSN(f)) if f.get('SEASON') else '', ('年份：' + str(f.get('YEAR'))) if f.get('YEAR') else '', ('訂單狀態：' + str(f.get('ORDER STATUS'))) if f.get('ORDER STATUS') else '', ('原廠供應商：' + str(f.get('VENDOR'))) if f.get('VENDOR') else '', '韓國 MSRP／WSP：原廠訂單表未提供'] if x)
     it = {'id': d['id'], 'sheet': tab(d), 'no': str(n), 'mon': f'ETA {m}月' if m else '到倉待定',
           'theme': d['cat'] if div != 'APP' else '', 'series': line,
           'drop': '', 'cat': d['cat'], 'gen': d['gen'], 'style': d['style'], 'zh': d['zh'], 'en': d['en'] or str(f.get('PRODUCT NAME') or ''),
           'color': d['color'], 'cc': d['cc'], 'sku': d['sku'], 'fab': fab, 'tech': '', 'ov': ('原廠重點：' + feat) if feat else '',
           'dt': dt, 'oi': oi, 'icon': '・'.join(tags), 'tag': {'HERO': 'HERO', 'MUST ORDER': 'MUST ORDER', 'CO': 'CO'}.get(tagr, '未標示'),
-          'line': line or '未標示', 'c2': c2 or d['cat'],
+          'line': line or '未標示', 'c2': c2 or d['cat'], 'ssn': SSN(f), 'org': org or '未標示',
           'seg': '', 'launch': ed, 'price': d.get('price'), 'sizes': sizes, 'doll': d.get('doll') or '',
           'part': 'bottom' if d['sheet'] == '下身' else 'top', 'run': d['style'], 'div': div,
           'note': d.get('note') or '', 'sample': str(f.get('SAMPLE CODE') or ''), 'origin': org, 'etd': etd}

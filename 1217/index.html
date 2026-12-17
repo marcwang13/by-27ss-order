@@ -88,7 +88,7 @@
 @media (max-width:760px){.views{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;-webkit-overflow-scrolling:touch}.views::-webkit-scrollbar{display:none}.views button{flex:none!important}}
 .brand .bt-due{display:inline-block;padding:3px 10px;border:1px solid #f2c94c;border-radius:999px;color:#f2c94c;font-weight:700;letter-spacing:.02em;white-space:nowrap}
 </style>
-<title>BLACK YAK 27SS 經銷訂貨（原廠 12.17 版）</title>
+<title>BLACK YAK 27SS 12/18 經銷訂貨</title>
 <link rel="icon" type="image/svg+xml" href="https://emerswhl-restock.surge.sh/favicon.svg"><link rel="icon" type="image/png" sizes="32x32" href="https://emerswhl-restock.surge.sh/brand/favicon-32.png"><link rel="shortcut icon" href="https://emerswhl-restock.surge.sh/brand/favicon.ico"><link rel="apple-touch-icon" href="https://emerswhl-restock.surge.sh/brand/apple-touch-icon.png">
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -655,7 +655,7 @@ tfoot td{font-weight:700;background:var(--sunk)}
 
 <header class="mast">
   <div class="wrap">
-    <div class="brand"><img class="whl-logo" src="https://emerswhl-restock.surge.sh/brand/logo-full.png" alt="EMERS-WHL TW"><span class="whl-sep" aria-hidden="true"></span><b>BLACK YAK</b><span>27SS 經銷訂貨</span><em>台灣經銷線上訂貨</em></div>
+    <div class="brand"><img class="whl-logo" src="https://emerswhl-restock.surge.sh/brand/logo-full.png" alt="EMERS-WHL TW"><span class="whl-sep" aria-hidden="true"></span><b>BLACK YAK</b><span>27SS 12/18 經銷訂貨</span><em>台灣經銷線上訂貨</em></div>
     <nav class="views" aria-label="檢視">
       <button id="v-order" aria-pressed="true">下單</button>
       <button id="v-mine" aria-pressed="false">我的訂單</button>
@@ -716,6 +716,8 @@ tfoot td{font-weight:700;background:var(--sunk)}
       <div class="lv lv-fx"><span class="lv-l">原廠標記</span><div class="tabs fxs" id="fx-tag" role="toolbar" aria-label="原廠標記"></div></div>
       <div class="lv lv-fx"><span class="lv-l">原廠產品線</span><div class="tabs fxs" id="fx-line" role="toolbar" aria-label="原廠產品線"></div></div>
       <div class="lv lv-fx"><span class="lv-l">原廠品類</span><div class="tabs fxs" id="fx-c2" role="toolbar" aria-label="原廠品類"></div></div>
+      <div class="lv lv-fx"><span class="lv-l">季節</span><div class="tabs fxs" id="fx-ssn" role="toolbar" aria-label="季節"></div></div>
+      <div class="lv lv-fx"><span class="lv-l">產地</span><div class="tabs fxs" id="fx-org" role="toolbar" aria-label="產地"></div></div>
       <div id="subtabs" hidden></div>
       <div class="row2">
         <input class="search" id="q" type="search" placeholder="搜尋品名、款號、序號、色碼、顏色">
@@ -920,9 +922,9 @@ function renderTabs(){
   renderFx();
 }
 // 原廠訂單表篩選：原廠標記（HERO／MUST ORDER／CO）、原廠產品線（LINE1｜LINE2）、原廠品類（CATEGORY2），單選
-const FX_KEYS=[['tag','#fx-tag',['HERO','MUST ORDER','CO','未標示']],['line','#fx-line',null],['c2','#fx-c2',null]];
+const FX_KEYS=[['tag','#fx-tag',['HERO','MUST ORDER','CO','未標示']],['line','#fx-line',null],['c2','#fx-c2',null],['ssn','#fx-ssn',['春季','夏季','四季（鞋款）']],['org','#fx-org',null]];
 const FX_LBL={HERO:'HERO 原廠主推','MUST ORDER':'MUST ORDER 必訂',CO:'CO 延續款','未標示':'未標示'};
-S.fx={tag:'',line:'',c2:''};
+S.fx={tag:'',line:'',c2:'',ssn:'',org:''};
 function inFx(i,skip){ return FX_KEYS.every(([k])=>k===skip||!S.fx[k]||i[k]===S.fx[k]); }
 function renderFx(){ const inG=i=>!S.gens.size||S.gens.has(i.gen), inCg=i=>!S.cgs.size||S.cgs.has(cgOf(i));
   for(const [k,sel,ord] of FX_KEYS){ const base=ITEMS.filter(i=>inG(i)&&inCg(i)&&inFx(i,k)); const cnt={}; base.forEach(i=>{ cnt[i[k]]=(cnt[i[k]]||0)+1; });
@@ -1118,7 +1120,7 @@ function filtered(){
     if(S.cgs.size && !S.cgs.has(cgOf(i))) return false;
     if(S.gens.size && !S.gens.has(i.gen)) return false;
     if(!inFx(i)) return false;
-    if(S.q){ const hay=[i.zh,i.en,i.style,i.sku,i.color,i.cc,i.cat,i.drop,i.series,i.tag,i.line,i.c2,i.sample,i.no?'#'+i.no:''].join(' ').toLowerCase(); if(!hay.includes(S.q)) return false; }
+    if(S.q){ const hay=[i.zh,i.en,i.style,i.sku,i.color,i.cc,i.cat,i.drop,i.series,i.tag,i.line,i.c2,i.ssn,i.org,i.sample,i.no?'#'+i.no:''].join(' ').toLowerCase(); if(!hay.includes(S.q)) return false; }
     return true;
   });
 }
@@ -1337,7 +1339,7 @@ function openReview(){
       <button class="btn" id="b-xls">下載 Excel</button>
       <button class="btn pri" id="b-submit">${adminEditing()?'儲存修改':OFF?'下載 Excel 訂單本':(S.editing?'更新並送出':'送出訂單')}</button>
     </div></div></div>`;
-  $('#b-csv').onclick=async()=>{ try{ await saveCSV(`BLACKYAK_27SS_1217_${S.dealer.store||'訂單'}.csv`,[CSV_HEAD,...csvRows({...S.dealer,oid:S.editing||'草稿',submittedAt:null,lines:L})]); }catch(e){ if(e?.code!=='declined'&&e?.code!=='cancelled') msg('#sub-msg','err',e.message||'下載未完成'); } };
+  $('#b-csv').onclick=async()=>{ try{ await saveCSV(`BLACKYAK_27SS_1218_${S.dealer.store||'訂單'}.csv`,[CSV_HEAD,...csvRows({...S.dealer,oid:S.editing||'草稿',submittedAt:null,lines:L})]); }catch(e){ if(e?.code!=='declined'&&e?.code!=='cancelled') msg('#sub-msg','err',e.message||'下載未完成'); } };
   $('#b-xls').onclick=async()=>{ const b=$('#b-xls'); b.disabled=true; b.textContent='產生中…'; try{ await exportBook(S.qty,{...S.dealer,oid:S.editing,branches:branchesForExport()}); }catch(e){ if(e?.code!=='declined'&&e?.code!=='cancelled') msg('#sub-msg','err',e.message||'下載未完成'); } b.disabled=false; b.textContent='下載 Excel'; };
   $('#b-submit').onclick=adminEditing()?adminSubmit:OFF?offlineDownload:submit;
   if(OFF) $('#sub-msg').innerHTML='<div class="msg info">這個帳號無法線上送出。按下方按鈕取得訂單本（或複製內容），再用 LINE 或 Email 傳給 BLACK YAK 業務即可。</div>';
@@ -1353,7 +1355,7 @@ async function offlineDownload(){
 }
 function brList(qty,meta){ return (meta&&meta.branches&&meta.branches.length)?meta.branches:[{name:'',qty}]; }
 function orderText(qty,meta){ const L=[]; let sty=0,tq=0,ta=0; const agg=lines(qty); const ks=new Set(); agg.forEach(l=>{ ks.add(l.k); tq+=l.qty; ta+=l.qty*l.price; }); sty=ks.size;
-  L.push(`【BLACK YAK 27SS 訂單】${meta.store||''}｜${meta.contact||''}${meta.phone?'｜'+meta.phone:''}${meta.oid?'｜'+meta.oid:''}`); if(meta.note) L.push('備註：'+meta.note);
+  L.push(`【BLACK YAK 27SS 12/18 訂單】${meta.store||''}｜${meta.contact||''}${meta.phone?'｜'+meta.phone:''}${meta.oid?'｜'+meta.oid:''}`); if(meta.note) L.push('備註：'+meta.note);
   for(const b of brList(qty,meta)){ if(b.name) L.push('',`■ ${b.name}`); let cur=null; for(const l of lines(b.qty)){ if(l.k!==cur){ L.push(`${l.style} ${l.sku} ${l.zh||l.en} ${l.color}`); cur=l.k; } L[L.length-1]+=` ${l.size}×${l.qty}`; } }
   L.push('',`合計 ${sty} 款色、${tq} 件`); return L.join('\n'); }
 function orderTSV(qty,meta){ const R=[['經銷商／店名',meta.store||''],['聯絡人',meta.contact||''],['電話',meta.phone||''],['訂單備註',meta.note||''],[]];
@@ -1422,7 +1424,7 @@ async function submit(){
     lines:L,styles:t.sty,qty:t.qty,amount:t.amt,submittedAt:now.toISOString(),status:'已送出'};
   if(S.chain&&S.br.length) body.branches=S.br.map(b=>({name:b.name,lines:lines(S.bq[b.id]||{}).map(l=>({k:l.k,size:l.size,qty:l.qty}))}));
   if(AUTH){ btn.textContent='產生訂單本…'; const brs=branchesForExport(); const meta={...S.dealer,oid,branches:brs,_mode:brs&&brs.length?'chain':undefined};
-    const b64=await xlsxForMail(S.qty,meta); if(b64){ body._xlsx=b64; body._xlsxName=`BLACKYAK_27SS_1217_訂單本${meta._mode==='chain'?'_連鎖':''}_${(body.store||'經銷商').replace(/[\\/:*?"<>|]/g,'')}_${oid}.xlsx`; } btn.textContent='送出中…'; }
+    const b64=await xlsxForMail(S.qty,meta); if(b64){ body._xlsx=b64; body._xlsxName=`BLACKYAK_27SS_1218_訂單本${meta._mode==='chain'?'_連鎖':''}_${(body.store||'經銷商').replace(/[\\/:*?"<>|]/g,'')}_${oid}.xlsx`; } btn.textContent='送出中…'; }
   try{
     await db.doc(`orders/${uid}/subs/${oid}`).set(body);
     await db.doc(`orders/${uid}`).set({uid,store:body.store,contact:body.contact,updatedAt:body.submittedAt});
@@ -1465,7 +1467,7 @@ async function adminSubmit(){
     lines:L,styles:t.sty,qty:t.qty,amount:t.amt,notifyCustomer};
   if(S.chain&&S.br.length) body.branches=S.br.map(b=>({name:b.name,lines:lines(S.bq[b.id]||{}).map(l=>({k:l.k,size:l.size,qty:l.qty}))}));
   btn.textContent='產生訂單本…'; const brs=branchesForExport(); const meta={...S.dealer,oid,branches:brs,_mode:brs&&brs.length?'chain':undefined};
-  const b64=await xlsxForMail(S.qty,meta); if(b64){ body._xlsx=b64; body._xlsxName=`BLACKYAK_27SS_1217_訂單本${meta._mode==='chain'?'_連鎖':''}_${(body.store||'經銷商').replace(/[\\/:*?"<>|]/g,'')}_${oid}.xlsx`; }
+  const b64=await xlsxForMail(S.qty,meta); if(b64){ body._xlsx=b64; body._xlsxName=`BLACKYAK_27SS_1218_訂單本${meta._mode==='chain'?'_連鎖':''}_${(body.store||'經銷商').replace(/[\\/:*?"<>|]/g,'')}_${oid}.xlsx`; }
   btn.textContent='儲存中…';
   try{
     await window.SDR_ADMIN.save(body);
@@ -1537,7 +1539,7 @@ $('#mine').addEventListener('click',async e=>{
   if(xv){ const o=mineDocs.find(x=>x.oid===xv.dataset.xls); xv.disabled=true; try{ await exportBook(qtyFromLines(o.lines),{...o,branches:branchesFromOrder(o)}); }catch(err){ if(err?.code!=='declined'&&err?.code!=='cancelled') msg('#mine-msg','err',err.message||'下載未完成'); } xv.disabled=false; return; }
   if(ed){ const o=mineDocs.find(x=>x.oid===ed.dataset.edit); if(!o) return; S.qty={}; for(const l of o.lines||[]){ if(!BY[l.k]) continue; (S.qty[l.k]=S.qty[l.k]||{})[l.size]=l.qty; } S.chain=false; S.br=[]; S.bq={}; S.cur=null; if(o.branches&&o.branches.length){ S.chain=true; S.br=o.branches.map(b=>({id:brId(),name:b.name})); S.br.forEach((b,i)=>{ S.bq[b.id]=qtyFromLines(o.branches[i].lines); }); S.cur=S.br[0].id; recalcAgg(); }
     S.dealer={store:o.store||'',contact:o.contact||'',phone:o.phone||'',email:o.email||'',note:o.note||''}; ['store','contact','phone','email','note'].forEach(k=>$('#d-'+k).value=S.dealer[k]); S.editing=o.oid; saveDraft(); S.only=true; $('#only').checked=true; renderAll(); setView('order'); }
-  if(cv){ const o=mineDocs.find(x=>x.oid===cv.dataset.csv); try{ await saveCSV(`BLACKYAK_27SS_1217_${o.store}_${o.oid}.csv`,[CSV_HEAD,...csvRows(o)]); }catch(err){ if(err?.code!=='declined'&&err?.code!=='cancelled') msg('#mine-msg','err',err.message||'下載未完成'); } }
+  if(cv){ const o=mineDocs.find(x=>x.oid===cv.dataset.csv); try{ await saveCSV(`BLACKYAK_27SS_1218_${o.store}_${o.oid}.csv`,[CSV_HEAD,...csvRows(o)]); }catch(err){ if(err?.code!=='declined'&&err?.code!=='cancelled') msg('#mine-msg','err',err.message||'下載未完成'); } }
 });
 
 // ---------- 下單分析：款色、尺寸、大類、系列 ----------
@@ -1697,8 +1699,8 @@ function renderAdmin(){
   ${aggRows.length?`<div class="section-title">款色彙總</div><div class="tbl"><table><thead><tr><th>分頁</th><th>品名</th><th>顏色</th><th>尺寸分布</th><th class="r">店數</th><th class="r">件數</th></tr></thead><tbody>${aggRows.map(a=>`<tr><td>${esc(a.l.sheet)}</td><td>${esc(a.l.zh||a.l.en)}<div class="code">${esc(a.l.style)} ／ ${esc(a.l.sku)}</div></td><td>${esc(a.l.color)}</td><td class="num" style="font-size:12px">${Object.entries(a.sz).map(([k,v])=>esc(k)+':'+v).join(' ')}</td><td class="r num">${a.stores.size}</td><td class="r num">${a.qty}</td></tr>`).join('')}</tbody></table></div>`:''}`;
   $('#a-handoff').onclick=async()=>{ const b=$('#a-handoff'); b.disabled=true; b.textContent='讀取最新訂單…'; try{ let use=os; if(window.SDR_ADMIN&&window.SDR_ADMIN.list){ use=await window.SDR_ADMIN.list(); } const bad=handoffCheck(use); if(bad.length){ throw new Error('有訂單的明細還沒完整寫進試算表，交單檔先不產生，請等 1～2 分鐘後再按一次：'+bad.join('、')); } b.textContent='整理中…'; const out=await exportHandoff(use); if(out) msg('#admin-msg','ok','交單檔已下載：'+out.map(([t,q,n])=>`${t} ${fmt(q)} 件${n?'（'+n+' 店）':''}`).join('、')+'。'); }catch(e){ msg('#admin-msg','err',e.message||'交單檔產生失敗'); } b.disabled=false; b.textContent='一鍵統整交單'; };
   $('#a-handoff-an').onclick=async()=>{ const b=$('#a-handoff-an'); b.disabled=true; b.textContent='讀取最新訂單…'; try{ let use=os; if(window.SDR_ADMIN&&window.SDR_ADMIN.list){ use=await window.SDR_ADMIN.list(); } const bad=handoffCheck(use); if(bad.length){ throw new Error('有訂單的明細還沒完整寫進試算表，交單檔先不產生，請等 1～2 分鐘後再按一次：'+bad.join('、')); } b.textContent='整理中…'; const out=await exportHandoff(use,true); if(out) msg('#admin-msg','ok','交單檔（含分析）已下載：'+out.map(([t,q,n])=>`${t} ${fmt(q)} 件${n?'（'+n+' 店）':''}`).join('、')+'。'); }catch(e){ msg('#admin-msg','err',e.message||'交單檔產生失敗'); } b.disabled=false; b.textContent='一鍵統整交單（含分析）'; };
-  $('#a-csv-all').onclick=async()=>{ try{ await saveCSV('BLACKYAK_27SS_1217_全部訂單明細.csv',[CSV_HEAD,...os.flatMap(csvRows)]); }catch(e){ if(e?.code!=='declined'&&e?.code!=='cancelled') msg('#admin-msg','err',e.message||'下載未完成'); } };
-  $('#a-csv-sku').onclick=async()=>{ const sizesAll=[]; aggRows.forEach(a=>Object.keys(a.sz).forEach(s=>{ if(!sizesAll.includes(s)) sizesAll.push(s); })); try{ await saveCSV('BLACKYAK_27SS_1217_款色彙總.csv',[['分頁','款號','色碼 SKU','英文品名','中文品名','顏色','店數','件數','建議售價(NT$)','零售金額(NT$)',...sizesAll],...aggRows.map(a=>[a.l.sheet,a.l.style,a.l.sku,a.l.en,a.l.zh,a.l.color,a.stores.size,a.qty,a.l.price,a.qty*a.l.price,...sizesAll.map(s=>a.sz[s]||'')])]); }catch(e){ if(e?.code!=='declined'&&e?.code!=='cancelled') msg('#admin-msg','err',e.message||'下載未完成'); } };
+  $('#a-csv-all').onclick=async()=>{ try{ await saveCSV('BLACKYAK_27SS_1218_全部訂單明細.csv',[CSV_HEAD,...os.flatMap(csvRows)]); }catch(e){ if(e?.code!=='declined'&&e?.code!=='cancelled') msg('#admin-msg','err',e.message||'下載未完成'); } };
+  $('#a-csv-sku').onclick=async()=>{ const sizesAll=[]; aggRows.forEach(a=>Object.keys(a.sz).forEach(s=>{ if(!sizesAll.includes(s)) sizesAll.push(s); })); try{ await saveCSV('BLACKYAK_27SS_1218_款色彙總.csv',[['分頁','款號','色碼 SKU','英文品名','中文品名','顏色','店數','件數','建議售價(NT$)','零售金額(NT$)',...sizesAll],...aggRows.map(a=>[a.l.sheet,a.l.style,a.l.sku,a.l.en,a.l.zh,a.l.color,a.stores.size,a.qty,a.l.price,a.qty*a.l.price,...sizesAll.map(s=>a.sz[s]||'')])]); }catch(e){ if(e?.code!=='declined'&&e?.code!=='cancelled') msg('#admin-msg','err',e.message||'下載未完成'); } };
   const scope=$('#an-scope'); if(scope) scope.onchange=()=>{ anScope=scope.value; renderAdmin(); };
 }
 $('#admin').addEventListener('click',async e=>{
@@ -1721,7 +1723,7 @@ $('#admin').addEventListener('click',async e=>{
     return; }
   const dt=e.target.closest('[data-adet]'); if(dt){ const id=dt.dataset.adet.split('|')[1]; ADET.has(id)?ADET.delete(id):ADET.add(id); renderAdmin(); return; }
   if(ax){ const [u,id]=ax.dataset.axls.split('|'); const o=(adminOrders[u]||[]).find(x=>x.oid===id); ax.disabled=true; try{ await exportBook(qtyFromLines(o.lines),{...o,branches:branchesFromOrder(o)}); }catch(err){ if(err?.code!=='declined'&&err?.code!=='cancelled') msg('#admin-msg','err',err.message||'下載未完成'); } ax.disabled=false; return; }
-  if(c){ const [u,id]=c.dataset.acsv.split('|'); const o=(adminOrders[u]||[]).find(x=>x.oid===id); try{ await saveCSV(`BLACKYAK_27SS_1217_${o.store}_${o.oid}.csv`,[CSV_HEAD,...csvRows(o)]); }catch(err){ if(err?.code!=='declined'&&err?.code!=='cancelled') msg('#admin-msg','err',err.message||'下載未完成'); } }
+  if(c){ const [u,id]=c.dataset.acsv.split('|'); const o=(adminOrders[u]||[]).find(x=>x.oid===id); try{ await saveCSV(`BLACKYAK_27SS_1218_${o.store}_${o.oid}.csv`,[CSV_HEAD,...csvRows(o)]); }catch(err){ if(err?.code!=='declined'&&err?.code!=='cancelled') msg('#admin-msg','err',err.message||'下載未完成'); } }
   if(ok){ const [u,id]=ok.dataset.ok.split('|'); ok.disabled=true; try{ await db.doc(`orders/${u}/subs/${id}`).update({status:'已確認'}); const o=(adminOrders[u]||[]).find(x=>x.oid===id); if(o){ adminOrders[u]=adminOrders[u].map(x=>x.oid===id?{...x,status:'已確認'}:x); } renderAdmin(); }catch(err){ ok.disabled=false; msg('#admin-msg','err','更新失敗（'+(err?.code||'')+'）'); } }
 });
 
@@ -1747,7 +1749,7 @@ const colL=n=>{ let s=''; while(n>0){ const m=(n-1)%26; s=String.fromCharCode(65
 const FIXED=['KEY','序號','款式圖','實體圖','主題','到倉日期','品類','性別','款號','中文品名','英文品名','顏色','色號','色碼 SKU','Icon','布料','系列／尺寸','商品概述','商品細節','材質與科技','備註','建議售價(NT$)'];
 async function buildBook(qty, meta){
   const EJ=await loadExcelJS();
-  const wb=new EJ.Workbook(); wb.creator='BLACK YAK 27SS'; wb.created=new Date();
+  const wb=new EJ.Workbook(); wb.creator='BLACK YAK 27SS 12/18'; wb.created=new Date();
   const F={name:'Arial',size:10};
   const thin={style:'thin',color:{argb:'FFBFBFBF'}}; const border={top:thin,left:thin,bottom:thin,right:thin};
   const fill=c=>({type:'pattern',pattern:'solid',fgColor:{argb:c}});
@@ -1763,7 +1765,7 @@ async function buildBook(qty, meta){
     const ws=wb.addWorksheet(sh,{views:[{state:'frozen',xSplit:4,ySplit:4,showGridLines:false}]});
     const head=[...FIXED,...sizes,'訂購總數','零售金額(NT$)'];
     const cTot=FIXED.length+sizes.length+1, cAmt=cTot+1, cPrice=FIXED.indexOf('建議售價(NT$)')+1, cS0=FIXED.length+1, cS1=FIXED.length+sizes.length, cGrp=cAmt+1, cSer=cAmt+2, cSzN=cAmt+3;
-    ws.getCell('B1').value=`BLACK YAK 27SS 訂單本｜${sh}`; ws.getCell('B1').font={name:'Arial',size:16,bold:true,color:{argb:'FF111111'}};
+    ws.getCell('B1').value=`BLACK YAK 27SS 12/18 訂單本｜${sh}`; ws.getCell('B1').font={name:'Arial',size:16,bold:true,color:{argb:'FF111111'}};
     ws.getCell('B2').value='黃色格填訂購數量，灰色為無此尺寸。請勿更動欄位順序與隱藏的 A 欄（KEY），以便重新匯入下單頁。。'; ws.getCell('B2').font={...F,color:{argb:'FF6B6B70'}};
     const hr=ws.getRow(4); head.forEach((h,k)=>{ const c=hr.getCell(k+1); c.value=h; c.font={name:'Arial',size:10,bold:true,color:{argb:'FFFFFFFF'}}; c.fill=fill('FF111111'); c.alignment={horizontal:'center',vertical:'middle',wrapText:true}; c.border=border; }); hr.height=30;
     const widths={'KEY':10,'序號':7,'款式圖':14,'實體圖':14,'月份':7,'主題':16,'到倉日期':11,'品類':11,'性別':6,'款號':12,'中文品名':22,'英文品名':24,'顏色':16,'色號':7,'色碼 SKU':10,'Icon':12,'布料':22,'系列／尺寸':22,'商品概述':34,'商品細節':40,'材質與科技':26,'備註':18,'ETA':10,'建議售價(NT$)':10};
@@ -1805,7 +1807,7 @@ async function buildBook(qty, meta){
     const B=meta.branches; const ws=wb.addWorksheet('分店配貨',{views:[{state:'frozen',xSplit:8,ySplit:4,showGridLines:false}]});
     const head=['KEY','分頁','款號','色碼 SKU','英文品名','中文品名','顏色','尺寸',...B.map(b=>b.name),'合計','建議售價(NT$)','零售金額(NT$)'];
     const c0=9, c1=8+B.length, cT=c1+1, cP=cT+1, cA=cP+1;
-    ws.getCell('B1').value='BLACK YAK 27SS 分店配貨'; ws.getCell('B1').font={name:'Arial',size:16,bold:true,color:{argb:'FF111111'}};
+    ws.getCell('B1').value='BLACK YAK 27SS 12/18 分店配貨'; ws.getCell('B1').font={name:'Arial',size:16,bold:true,color:{argb:'FF111111'}};
     ws.getCell('B2').value='每列一個款色尺寸，各分店一欄。請勿更動隱藏的 A 欄（KEY）與欄位順序，以便重新匯入。｜尺寸待原廠更新，目前參考之前的尺寸。'; ws.getCell('B2').font={...F,color:{argb:'FF6B6B70'}};
     const hr=ws.getRow(4); head.forEach((h,k)=>{ const c=hr.getCell(k+1); c.value=h; c.font={name:'Arial',size:10,bold:true,color:{argb:'FFFFFFFF'}}; c.fill=fill('FF111111'); c.alignment={horizontal:'center',vertical:'middle',wrapText:true}; c.border=border; }); hr.height=30;
     [10,9,12,10,26,24,16,8].forEach((w,k)=>ws.getColumn(k+1).width=w); for(let c=c0;c<=c1;c++) ws.getColumn(c).width=11; ws.getColumn(cT).width=8; ws.getColumn(cP).width=11; ws.getColumn(cA).width=13; ws.getColumn(1).hidden=true;
@@ -1833,7 +1835,7 @@ async function buildBook(qty, meta){
   const paintNum=(row,n)=>{ for(let c=1;c<=n;c++){ const cell=row.getCell(c); cell.font=F; cell.border=border; if(c>1) cell.numFmt='#,##0'; } };
   const paintTot=(row,from,n)=>{ row.getCell(1).font={...F,bold:true}; row.getCell(1).fill=fill('FFEBEBE8'); row.getCell(1).border=border; for(let c=2;c<=n;c++){ const cell=row.getCell(c); cell.value={formula:`SUM(${colL(c)}${from}:${colL(c)}${row.number-1})`}; cell.numFmt='#,##0'; cell.font={...F,bold:true}; cell.fill=fill('FFEBEBE8'); cell.border=border; } };
   sum.getColumn(1).width=42; sum.getColumn(2).width=34; sum.getColumn(3).width=12; sum.getColumn(4).width=14; sum.getColumn(5).width=16;
-  sum.getCell('A1').value='BLACK YAK 27SS 訂單總表'; sum.getCell('A1').font={name:'Arial',size:16,bold:true,color:{argb:'FF111111'}};
+  sum.getCell('A1').value='BLACK YAK 27SS 12/18 訂單總表'; sum.getCell('A1').font={name:'Arial',size:16,bold:true,color:{argb:'FF111111'}};
   const info=[['經銷商／店名',meta.store],['聯絡人',meta.contact],['電話',meta.phone],['Email',meta.email],['訂單備註',meta.note],['訂單編號',meta.oid||'（尚未送出）'],['匯出時間',fmtTime(new Date().toISOString())]];
   info.forEach(([k,v],n)=>{ const r=3+n; const a=sum.getCell(`A${r}`), b=sum.getCell(`B${r}`); a.value=k; b.value=v||''; a.font={...F,bold:true}; b.font=F; a.fill=fill('FFEBEBE8'); a.border=border; b.border=border; });
   const H0=12; paintHead(H0,['分頁','款色數','尺寸數','訂購總數','零售金額(NT$)']);
@@ -2152,7 +2154,7 @@ function addHandoffAnalysis(wb, os){
   const nOrd=os.filter(o=>o.status!=='作廢').length;
   buildAnalysis(wb,{qty:{},meta:{store:`全部有效訂單 ${nOrd} 張、${units.length} 家客戶`},pos,anWs,brInfo:{B:units.map(u=>({name:u.label})),c0:9,cP:0,last:0,tot:0},brSheets,F,border,fill,unitLabel:'客戶',staticQty});
 }
-const HO_BRAND='BLACK YAK 27SS', HO_FILE='BLACKYAK_27SS_1217', HO_KEY='byn-ho';
+const HO_BRAND='BLACK YAK 27SS 12/18', HO_FILE='BLACKYAK_27SS_1218', HO_KEY='byn-ho';
 // 交單前檢查：每張有效訂單的明細件數要等於訂單件數（含各分店加總），避免讀到寫入一半的資料
 function handoffCheck(os){ const bad=[]; for(const o of os){ if(o.status==='作廢') continue; const want=Number(o.qty)||0;
   const sum=ls=>(ls||[]).reduce((t,l)=>t+(Number(l.qty)||0),0); const got=sum(o.lines);
@@ -2298,7 +2300,7 @@ async function exportBook(qty, meta){
   let buf;
   try{ buf=await withTimeout((async()=>{ const wb=await buildBook(qty,meta); return await wb.xlsx.writeBuffer(); })(), 180000, null); }catch(e){ buf=null; }
   if(!buf){ openCopyPanel(qty,meta,true); return false; }
-  const name=`BLACKYAK_27SS_1217_訂單本${meta._mode==='chain'?'_連鎖':''}_${(meta.store||'經銷商').replace(/[\\/:*?"<>|]/g,'')}_${meta.oid||new Date().toISOString().slice(0,10)}.xlsx`;
+  const name=`BLACKYAK_27SS_1218_訂單本${meta._mode==='chain'?'_連鎖':''}_${(meta.store||'經銷商').replace(/[\\/:*?"<>|]/g,'')}_${meta.oid||new Date().toISOString().slice(0,10)}.xlsx`;
   try{ const r=await withTimeout(dl.save({filename:name,data:new Blob([buf])}), 12000, '__timeout'); if(r==='__timeout'){ openCopyPanel(qty,meta,true); return false; } return true; }
   catch(e){ if(e?.code==='declined'||e?.code==='cancelled') throw e; openCopyPanel(qty,meta); return false; }
 }
@@ -2366,9 +2368,9 @@ async function importBook(file){
 $('#x-export').addEventListener('click',async()=>{ const b=$('#x-export'); b.disabled=true; b.textContent='產生中…'; $('#x-msg').textContent=''; try{ const ok=await exportBook(S.qty,{...S.dealer,oid:S.editing,branches:branchesForExport()}); if(ok) $('#x-msg').textContent=totals().qty?'已含目前填的數量。':'目前沒有數量，下載的是空白訂單本。'; }catch(e){ if(e?.code!=='declined'&&e?.code!=='cancelled') $('#x-msg').textContent=e.message||'下載未完成'; } b.disabled=false; b.textContent='下載 Excel 訂單本'; });
 $('#x-import').addEventListener('click',()=>$('#x-file').click());
 // 商品圖下載（2026-11-24）：big/ 高清原圖打包 ZIP。檔名＝品號（sku）；款式圖有單色裁切框就裁成該色（原解析度、JPEG 0.95）。
-// 本系列：<系列>/<男|女|中性>/；全部：BLACK YAK 27SS/<系列>/<男|女|中性>/。
+// 本系列：<系列>/<男|女|中性>/；全部：BLACK YAK 27SS 1218/<系列>/<男|女|中性>/。
 // 同一品號多張：品號.jpg＝款式圖、品號_配色照.jpg＝原廠配色照、品號_實拍1.jpg…＝自己的韓國門市實拍。借同款／同款樣品照是別的顏色，不放。
-const IMG_ROOT='BLACK YAK 27SS';
+const IMG_ROOT='BLACK YAK 27SS 1218';
 const fsName=s=>String(s||'').replace(/[\\/:*?"<>|]+/g,'_').trim()||'未分類';
 function imgFilesOf(it){ const out=[], base=fsName(it.sku||it.id); if(it.doll) out.push({n:base+'.jpg',h:it.doll,pc:PC[it.id]||null});
   (it.ph0||[]).forEach((h,k,a)=>out.push({n:base+'_配色照'+(a.length>1?k+1:'')+'.jpg',h}));
@@ -2393,7 +2395,7 @@ async function downloadImgs(items,root,zipName,btn){ const msg=$('#i-msg'), lab=
     msg.textContent=`已下載 ${N-fail} 張（${its.length} 款色）`+(fail?`，${fail} 張讀取失敗`:'');
   }catch(e){ msg.textContent=e.message||'下載未完成'; }
   finally{ document.querySelectorAll('#i-series,#i-all').forEach(b=>b.disabled=false); btn.textContent=lab; } }
-$('#i-series').addEventListener('click',e=>{ const sh=S.sheet; const its=ITEMS.filter(i=>i.sheet===sh); if(!its.length) return; downloadImgs(its,'',`BLACK YAK 27SS ${fsName(sh)} 商品圖.zip`,e.currentTarget); });
+$('#i-series').addEventListener('click',e=>{ const sh=S.sheet; const its=ITEMS.filter(i=>i.sheet===sh); if(!its.length) return; downloadImgs(its,'',`BLACK YAK 27SS 1218 ${fsName(sh)} 商品圖.zip`,e.currentTarget); });
 $('#i-all').addEventListener('click',e=>{ const n=ITEMS.length; if(!confirm(`全部 ${n} 款色的高清圖約 300MB，下載要幾分鐘，建議用電腦。要開始嗎？`)) return; downloadImgs(ITEMS,IMG_ROOT,IMG_ROOT+'.zip',e.currentTarget); });
 $('#x-file').addEventListener('change',async e=>{ const f=e.target.files[0]; e.target.value=''; if(!f) return; $('#x-msg').textContent='讀取中…';
   try{ const res=await importBook(f); $('#x-msg').textContent='';
@@ -2459,7 +2461,7 @@ renderAll();
   function pressed(sel){ return document.querySelector(sel+' [aria-pressed="true"]'); }
   function update(){
     var path=[], filtered=false;
-    ['#gens','#cgs','#fx-tag','#fx-line','#fx-c2'].forEach(function(id){ var b=pressed(id); if(b){ var t=lab(b); if(t&&t!=='全部'){ path.push(t); filtered=true; } } });
+    ['#gens','#cgs','#fx-tag','#fx-line','#fx-c2','#fx-ssn','#fx-org'].forEach(function(id){ var b=pressed(id); if(b){ var t=lab(b); if(t&&t!=='全部'){ path.push(t); filtered=true; } } });
     var only=document.getElementById('only'), q=document.getElementById('q');
     if(only&&only.checked){ path.push('只看已下單'); }
     else { var s=pressed('#tabs')||pressed('#subtabs'); if(s) path.push(lab(s)); }
@@ -2471,7 +2473,7 @@ renderAll();
     if(crumbX) crumbX.hidden=!filtered;
   }
   var tmr=null; function later(){ clearTimeout(tmr); tmr=setTimeout(update,40); }
-  ['list','tabs','subtabs','gens','cgs','fx-tag','fx-line','fx-c2'].forEach(function(id){ var el=document.getElementById(id); if(el) new MutationObserver(later).observe(el,{childList:true,subtree:true}); });
+  ['list','tabs','subtabs','gens','cgs','fx-tag','fx-line','fx-c2','fx-ssn','fx-org'].forEach(function(id){ var el=document.getElementById(id); if(el) new MutationObserver(later).observe(el,{childList:true,subtree:true}); });
   ['only','q'].forEach(function(id){ var el=document.getElementById(id); if(el){ el.addEventListener('input',later); el.addEventListener('change',later); } });
   function fold(v,save){ rail.classList.toggle('folded',v); tg.setAttribute('aria-expanded',String(!v)); tg.querySelector('.tx').textContent=v?'展開篩選':'收合'; if(save){ try{ sessionStorage.setItem('railFold',v?'1':'0'); }catch(e){} } }
   function toggle(){ fold(!rail.classList.contains('folded'),true); }
@@ -2481,7 +2483,7 @@ renderAll();
   if(document.getElementById('gens')) document.addEventListener('click',function(e){
     if(!mq.matches) return; var b=e.target.closest&&e.target.closest('#tabs [data-s],#subtabs [data-s]'); if(b&&!b.disabled) fold(true,true);
   });
-  if(crumbX) crumbX.addEventListener('click',function(){ ['[data-fx="tag"][data-v=""]','[data-fx="line"][data-v=""]','[data-fx="c2"][data-v=""]','[data-gn=""]','[data-cg=""]'].forEach(function(s){ var b=document.querySelector(s); if(b&&b.getAttribute('aria-pressed')!=='true') b.click(); }); });
+  if(crumbX) crumbX.addEventListener('click',function(){ ['[data-fx="tag"][data-v=""]','[data-fx="line"][data-v=""]','[data-fx="c2"][data-v=""]','[data-fx="ssn"][data-v=""]','[data-fx="org"][data-v=""]','[data-gn=""]','[data-cg=""]'].forEach(function(s){ var b=document.querySelector(s); if(b&&b.getAttribute('aria-pressed')!=='true') b.click(); }); });
   update();
 })();
 </script>
