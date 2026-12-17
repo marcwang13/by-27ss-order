@@ -77,6 +77,13 @@ RUNS = {}
 for it in out:
     u = RUNS.setdefault(it['run'], set()); u.update(it['sizes'])
 RUNS = {k: [z for z in SZO if z in v] + sorted(z for z in v if z not in SZO) for k, v in RUNS.items()}
+# 沒圖的款色借同款其他色的圖（原廠表常是一張圖放多色，Marc 12/17：每張卡都要放）
+_sty = {}
+for it in out:
+    if it['doll']: _sty.setdefault(it['style'], it['doll'])
+for it in out:
+    if not it['doll'] and it['style'] in _sty:
+        it['doll'] = _sty[it['style']]; it['imgShared'] = 1
 O = os.path.join(ROOT, '1217')
 open(os.path.join(O, 'data.js'), 'w').write('/* BLACK YAK 27SS 經銷訂貨（原廠 12.17 ORDER FORM）商品資料：tools/v1217/build.py＋to_dstc.py 產生。一筆＝一個款色。price＝台灣建議售價（沿用 27SS 舊站，新款比照同品名；沒有就是定價待定）。 */\nwindow.SDR_ITEMS=' + json.dumps(out, ensure_ascii=False) + ';\nwindow.BY_RUNS=' + json.dumps(RUNS, ensure_ascii=False) + ';\n')
 open(os.path.join(O, 'rp.js'), 'w').write('// BLACK YAK 27SS 舊款實拍（韓國相似款），沿用 27SS 舊站 krp。BY_RP: 圖檔鍵 → [寬,高]（../big/<鍵>.jpg）；BY_RPS: 款號 → 同款參考照\nwindow.BY_RP=' + json.dumps(RP) + ';\nwindow.BY_RPI={};window.BY_RPB={};window.BY_RPN={};\nwindow.BY_RPS=' + json.dumps(RPS, ensure_ascii=False) + ';\n')
