@@ -27,7 +27,7 @@ SZ = {'XS': '0XS', 'S': '00S', 'M': '00M', 'L': '00L', 'XL': '0XL', 'XXL': 'XXL'
 def sizes(v):
     if v in (None, '', '컬러확인'): return ['999']
     out = []
-    for t in re.split(r'[,\s]+', str(v).strip()):
+    for t in re.split(r"[,.\s]+", str(v).strip()):  # 原表 2BYXXMW905 寫「S,M.L」
         if not t: continue
         out.append(SZ.get(t.upper(), t))
     return out or ['999']
@@ -83,6 +83,7 @@ for f in F:
     hero = f['MUST ORDER  / HERO / CO'] or ''
     if sku in old:
         it = copy.deepcopy(old[sku]); report['kept'].append(sku)
+        if f['SIZE RANGE'] not in (None, '', '컬러확인'): it['sizes'] = sizes(f['SIZE RANGE'])  # 2026-12-18 Marc：尺寸段一律照 12/17 原廠表
         if not it.get('doll'):
             h = put_img(f['_row'])
             if h: it['doll'] = h; report['imgadded'].append(sku)

@@ -737,7 +737,7 @@ tfoot td{font-weight:700;background:var(--sunk)}
 
 <div class="tally" id="tally">
   <div class="wrap">
-    <div class="stat"><small>款色</small><b class="num" id="t-sty">0</b></div>
+    <div class="stat"><small>款</small><b class="num" id="t-sty">0</b></div>
     <div class="stat"><small id="t-qtyl">件數</small><b class="num" id="t-qty">0</b></div>
     <div class="stat" hidden><small>零售金額</small><b class="num" id="t-amt">0</b></div>
     <div class="stat" id="t-br" hidden><small id="t-brn">本店</small><b class="num" id="t-brq">0</b></div>
@@ -851,13 +851,13 @@ const big = h=>`../big/${h}.jpg`;
 const whenOf=it=>it.launch?`原廠到倉 ${it.launch}`:'';  // 原廠 12.17 訂單表 WAREHOUSE ETA
 // 資料待更新說明：網頁頂端與 Excel 訂單本「總表」共用同一份清單（數字依目前資料即時計算）
 function dataNotes(web){
-  const nNoP=ITEMS.filter(i=>!i.price).length, nNoImg=ITEMS.filter(i=>!i.doll).length, nCN=ITEMS.filter(i=>/^9BY/.test(i.style)).length, nRPS=ITEMS.filter(i=>i.rpBorrow).length;
-  const L=['商品清單：原廠 BLACKYAK_27SS ORDER FORM_EMERS（2026/12/17），共 '+ITEMS.length+' 款色；舊版 27SS 系統有、這份訂單表沒有的款色已拿掉',
-    '台灣建議售價沿用 27SS 舊系統；原廠新增款比照同品名舊款'+(nNoP?`，還有 ${nNoP} 款色定價待定（含中國專屬款 ${nCN} 款色，原廠尚未提供售價）`:''),
+  const nNoP=NS(ITEMS.filter(i=>!i.price)), nNoImg=NS(ITEMS.filter(i=>!i.doll)), nCN=NS(ITEMS.filter(i=>/^9BY/.test(i.style)&&!i.price)), nRPS=NS(ITEMS.filter(i=>i.rpBorrow));
+  const L=['商品清單：原廠 BLACKYAK_27SS ORDER FORM_EMERS（2026/12/17），共 '+NS(ITEMS)+' 款（'+ITEMS.length+' 個顏色）；舊訂單有、這份訂單表沒有的款色已拿掉',
+    '台灣建議售價沿用舊訂單；原廠新增款比照同品名舊款'+(nNoP?`，還有 ${nNoP} 款定價待定（含中國專屬款 ${nCN} 款，原廠尚未提供售價）`:''),
     '尺寸依原廠訂單表 SIZE RANGE；中國專屬款（款號 9BY 開頭）是中國尺寸（160–195）',
     '到貨日期＝原廠 WAREHOUSE ETA，實際以出貨通知為準',
-    '款式圖：原廠訂單表附圖或舊系統款式圖'+(nNoImg?`，${nNoImg} 款色原表沒附圖`:''),
-    nRPS?`韓國舊款實拍：${nRPS} 款色附相似款實拍，僅供參考，顏色與細節以款式圖為準`:'商品實體圖待更新',
+    '款式圖：原廠訂單表附圖或舊訂單款式圖'+(nNoImg?`，${nNoImg} 款原表沒附圖`:''),
+    nRPS?`韓國舊款實拍：${nRPS} 款附相似款實拍，僅供參考，顏色與細節以款式圖為準`:'商品實體圖待更新',
     '中文品名、材質由艾盟仕依原廠英文資料整理'];
   return L;
 }
@@ -892,17 +892,18 @@ function sumQ(m){ let t=0; for(const id in m||{}) for(const z in m[id]) t+=m[id]
 function recalcAgg(){ if(!S.chain) return; const a={}; for(const b of S.br){ const m=S.bq[b.id]||{}; for(const id in m) for(const z in m[id]){ const v=m[id][z]; if(v>0){ a[id]=a[id]||{}; a[id][z]=(a[id][z]||0)+v; } } } S.qty=a; }
 function curQ(){ return S.chain?(S.bq[S.cur]=S.bq[S.cur]||{}):S.qty; }
 function brId(){ return 'b'+Math.random().toString(36).slice(2,8); }
-function brStats(b){ const m=S.bq[b.id]||{}; let sty=0,qty=0,amt=0; for(const id in m){ let q=0; for(const z in m[id]) q+=m[id][z]||0; if(q){ sty++; qty+=q; amt+=q*((BY[id]&&BY[id].price)||0); } } return {sty,qty,amt}; }
-function branchTableHTML(){ if(!S.chain||!S.br.length) return ''; const rows=S.br.map(b=>{ const t=brStats(b); return `<tr><td>${esc(b.name)}</td><td class="r num">${t.sty}</td><td class="r num">${fmt(t.qty)}</td></tr>`; }).join(''); const T=totals(); return `<div class="tbl"><table><thead><tr><th>分店</th><th class="r">款色</th><th class="r">件數</th></tr></thead><tbody>${rows}</tbody><tfoot><tr><td>合計</td><td class="r num">${T.sty}</td><td class="r num">${fmt(T.qty)}</td></tr></tfoot></table></div>`; }
+function brStats(b){ const m=S.bq[b.id]||{}; let sty=0,qty=0,amt=0; const st=new Set(); for(const id in m){ let q=0; for(const z in m[id]) q+=m[id][z]||0; if(q){ sty++; BY[id]&&st.add(BY[id].style); qty+=q; amt+=q*((BY[id]&&BY[id].price)||0); } } return {sty:st.size,qty,amt}; }
+function branchTableHTML(){ if(!S.chain||!S.br.length) return ''; const rows=S.br.map(b=>{ const t=brStats(b); return `<tr><td>${esc(b.name)}</td><td class="r num">${t.sty}</td><td class="r num">${fmt(t.qty)}</td></tr>`; }).join(''); const T=totals(); return `<div class="tbl"><table><thead><tr><th>分店</th><th class="r">款</th><th class="r">件數</th></tr></thead><tbody>${rows}</tbody><tfoot><tr><td>合計</td><td class="r num">${T.nst}</td><td class="r num">${fmt(T.qty)}</td></tr></tfoot></table></div>`; }
 function branchesForExport(){ return (S.chain&&S.br.length)?S.br.map(b=>({name:b.name,qty:S.bq[b.id]||{}})):null; }
 function branchesFromOrder(o){ return (o.branches&&o.branches.length)?o.branches.map(b=>({name:b.name,qty:qtyFromLines(b.lines)})):null; }
 function itemQty(id){ const m=S.qty[id]; if(!m) return 0; let t=0; for(const k in m) t+=m[k]||0; return t; }
-function totals(){ let sty=0,qty=0,amt=0; const bySheet={}; for(const id in S.qty){ const q=itemQty(id); if(!q) continue; const it=BY[id]; if(!it) continue; sty++; qty+=q; amt+=q*(it.price||0); bySheet[it.sheet]=(bySheet[it.sheet]||0)+q; } return {sty,qty,amt,bySheet}; }
+function totals(){ let sty=0,qty=0,amt=0; const bySheet={}, st=new Set(); for(const id in S.qty){ const q=itemQty(id); if(!q) continue; const it=BY[id]; if(!it) continue; sty++; st.add(it.style); qty+=q; amt+=q*(it.price||0); bySheet[it.sheet]=(bySheet[it.sheet]||0)+q; } return {sty,nst:st.size,qty,amt,bySheet}; }
 
 // ---------- dealer fields ----------
 ['store','contact','phone','email','note'].forEach(k=>{ const el=$('#d-'+k); el.value=S.dealer[k]||''; el.addEventListener('input',()=>{ S.dealer[k]=el.value; saveDraft(); renderDsum(); }); });
 
 // ---------- tabs & filters ----------
+const NS=a=>new Set(a.map(i=>i.style)).size; // 款數：同款不同色算 1 款
 document.getElementById('dnote').innerHTML=''; // 12/10 Marc：資料待更新說明不再顯示（同 DSTC）
 const CGI={'':'<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="4" width="6.5" height="6.5" rx="1.5"/><rect x="13.5" y="4" width="6.5" height="6.5" rx="1.5"/><rect x="4" y="13.5" width="6.5" height="6.5" rx="1.5"/><rect x="13.5" y="13.5" width="6.5" height="6.5" rx="1.5"/></svg>',
  '上身':'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 4l6 2v5h-3v8a1 1 0 0 1-1 1H7a1 1 0 0 1-1-1v-8H3V6l6-2a3 3 0 0 0 6 0"/></svg>',
@@ -913,11 +914,11 @@ function renderTabs(){
   const t=totals(); const inG=i=>(!S.gens.size||S.gens.has(i.gen))&&inFx(i), inCg=i=>!S.cgs.size||S.cgs.has(cgOf(i));
   const seg=(v,l,n,on)=>`<button class="sg" data-gn="${v}" aria-pressed="${on}"${n||!v?'':' disabled'}>${l}<small>${n}</small></button>`;
   const ct=(v,l,n,on)=>`<button class="ct" data-cg="${v}" aria-pressed="${on}"${n||!v?'':' disabled'}>${CGI[v]}<span>${l}</span><small>${n}</small></button>`;
-  $('#gens').innerHTML = seg('','全部',ITEMS.length,S.gens.size===0)+GEN_ORDER.map(g=>seg(g,g,ITEMS.filter(i=>i.gen===g).length,S.gens.has(g))).join('');
+  $('#gens').innerHTML = seg('','全部',NS(ITEMS),S.gens.size===0)+GEN_ORDER.map(g=>seg(g,g,NS(ITEMS.filter(i=>i.gen===g)),S.gens.has(g))).join('');
   const gI=ITEMS.filter(inG);
-  $('#cgs').innerHTML = ct('','全部',gI.length,S.cgs.size===0)+CG_ORDER.map(g=>ct(g,g,gI.filter(i=>cgOf(i)===g).length,S.cgs.has(g))).join('');
+  $('#cgs').innerHTML = ct('','全部',NS(gI),S.cgs.size===0)+CG_ORDER.map(g=>ct(g,g,NS(gI.filter(i=>cgOf(i)===g)),S.cgs.has(g))).join('');
   const isSub=s=>/^(ACC|FTW)/.test(s);
-  const btn=(s,cls)=>{ const n=gI.filter(i=>i.sheet===s&&inCg(i)).length; const d=t.bySheet[s]; return `<button class="${cls}" data-s="${s}" aria-pressed="${S.sheet===s}"${n?'':' disabled'}>${s}<small>${n}</small>${d?`<span class="dot">${d}</span>`:''}</button>`; };
+  const btn=(s,cls)=>{ const n=NS(gI.filter(i=>i.sheet===s&&inCg(i))); const d=t.bySheet[s]; return `<button class="${cls}" data-s="${s}" aria-pressed="${S.sheet===s}"${n?'':' disabled'}>${s}<small>${n}</small>${d?`<span class="dot">${d}</span>`:''}</button>`; };
   $('#tabs').innerHTML = TAB_ORDER.map(s=>btn(s,'tab')).join('');
   renderFx();
 }
@@ -927,10 +928,10 @@ const FX_LBL={HERO:'HERO 原廠主推','MUST ORDER':'MUST ORDER 必訂',CO:'CO �
 S.fx={tag:'',line:'',c2:'',ssn:'',org:''};
 function inFx(i,skip){ return FX_KEYS.every(([k])=>k===skip||!S.fx[k]||i[k]===S.fx[k]); }
 function renderFx(){ const inG=i=>!S.gens.size||S.gens.has(i.gen), inCg=i=>!S.cgs.size||S.cgs.has(cgOf(i));
-  for(const [k,sel,ord] of FX_KEYS){ const base=ITEMS.filter(i=>inG(i)&&inCg(i)&&inFx(i,k)); const cnt={}; base.forEach(i=>{ cnt[i[k]]=(cnt[i[k]]||0)+1; });
+  for(const [k,sel,ord] of FX_KEYS){ const base=ITEMS.filter(i=>inG(i)&&inCg(i)&&inFx(i,k)); const cs={}; base.forEach(i=>{ (cs[i[k]]=cs[i[k]]||new Set()).add(i.style); }); const cnt={}; for(const v in cs) cnt[v]=cs[v].size;
     const vals=ord?ord.filter(v=>cnt[v]):Object.keys(cnt).sort((a,b)=>cnt[b]-cnt[a]);
     const b=(v,l,n)=>`<button class="tab" data-fx="${k}" data-v="${esc(v)}" aria-pressed="${S.fx[k]===v}">${esc(l)}<small>${n}</small></button>`;
-    $(sel).innerHTML=b('','全部',base.length)+vals.map(v=>b(v,FX_LBL[v]||v,cnt[v])).join(''); } }
+    $(sel).innerHTML=b('','全部',NS(base))+vals.map(v=>b(v,FX_LBL[v]||v,cnt[v])).join(''); } }
 document.addEventListener('click',e=>{ const b=e.target.closest('[data-fx]'); if(!b) return; S.fx[b.dataset.fx]=b.dataset.v; fixSel(); renderTabs(); renderList(); toListTop(); });
 // 性別／大類：上方膠囊列，單選；目前大類在新性別下沒有商品就回到全部大類，目前分頁沒有符合的就跳到第一個有的分頁
 function fixSel(){ const inG=i=>(!S.gens.size||S.gens.has(i.gen))&&inFx(i); if(S.cgs.size&&!ITEMS.some(i=>inG(i)&&S.cgs.has(cgOf(i)))) S.cgs.clear();
@@ -1135,8 +1136,8 @@ function seriesIntro(){
   if(S.only) return '';
   const its=filtered(); if(!its.length) return '';
   const th=new Map();
-  for(const it of ITEMS){ if(it.sheet!==S.sheet||!it.theme||it.theme==='CORE') continue; if(!th.has(it.theme)) th.set(it.theme,{n:0,tech:it.tech||''}); }
-  its.forEach(it=>{ const o=th.get(it.theme); if(o) o.n++; });
+  for(const it of ITEMS){ if(it.sheet!==S.sheet||!it.theme||it.theme==='CORE') continue; if(!th.has(it.theme)) th.set(it.theme,{n:0,ss:new Set(),tech:it.tech||''}); }
+  its.forEach(it=>{ const o=th.get(it.theme); if(o&&!o.ss.has(it.style)){ o.ss.add(it.style); o.n++; } });
   const ents=[...th.entries()].filter(([k,o])=>o.n).map(([k,o])=>{
     let body=THEME_BODY[k]||o.tech.replace(/^[^：]*：/,''), key=THEME_KEY[S.sheet+'|'+k]||'';
     const m=body.match(/主打：(.*)$/); if(m){ key=key||m[1]; body=body.slice(0,m.index).trim(); }
@@ -1153,7 +1154,7 @@ function seriesIntro(){
   const media=(hero?[tb(hero,S.sheet+' 原廠形象穿搭',S.sheet+' 原廠形象穿搭')]:[]).concat(extra);
   const mediaH=media.length?`<div class="sthm top">${media.join('')}</div>`:'';
   const head=`<h2>${esc(S.sheet)}<span>系列介紹（整理自原廠 27SS 商品簡報）</span></h2>${si?`<p>${esc(si.t)}</p>${keyH(si.k)}`:''}${mediaH}`;
-  const grid=cards.length?`<div class="sthemes">${cards.map(e=>`<div class="sth"><h3>${esc(e.k)}<span>${e.n} 款色</span></h3><p>${esc(e.body)}</p>${keyH(e.key)}${thumbs(e)}</div>`).join('')}</div>`:'';
+  const grid=cards.length?`<div class="sthemes">${cards.map(e=>`<div class="sth"><h3>${esc(e.k)}<span>${e.n} 款</span></h3><p>${esc(e.body)}</p>${keyH(e.key)}${thumbs(e)}</div>`).join('')}</div>`:'';
   return `<section class="sintro">${head}${grid}</section>`;
 }
 function fitOf(it){ const m=String(it.fab||'').match(/版型[：:]\s*([^\n]+)/); return m?m[1].trim():''; }
@@ -1204,11 +1205,11 @@ function renderList(){
   const groups=[]; let key=null;
   const ord=it=>(S.only?TAB_ORDER.indexOf(it.sheet)*10:0)+CG_ORDER.indexOf(cgOf(it)); arr.sort((a,b)=>ord(a)-ord(b)||(S.byno?(parseInt(a.no)||1e9)-(parseInt(b.no)||1e9):0)||(S.hot?refScore(b)-refScore(a):0));
   for(const it of arr){ const k=(S.only?it.sheet+' · ':'')+cgOf(it); if(k!==key){ groups.push({k,sheet:it.sheet,items:[]}); key=k; } groups[groups.length-1].items.push(it); }
-  $('#list').innerHTML = seriesIntro() + groups.map(g=>{ const themes=[...new Set(g.items.map(i=>i.theme).filter(t=>t&&t!=='CORE'))]; return `<section class="group"><div class="ghead"><h2>${esc(g.k)}</h2><span>${g.items.length} 款色${themes.length?' ・ '+esc(themes.join('、')):''}</span></div><div class="list">${unitsOf(g.items).map(unitHTML).join('')}</div></section>`; }).join('');
+  $('#list').innerHTML = seriesIntro() + groups.map(g=>{ const themes=[...new Set(g.items.map(i=>i.theme).filter(t=>t&&t!=='CORE'))]; return `<section class="group"><div class="ghead"><h2>${esc(g.k)}</h2><span>${NS(g.items)} 款${themes.length?' ・ '+esc(themes.join('、')):''}</span></div><div class="list">${unitsOf(g.items).map(unitHTML).join('')}</div></section>`; }).join('');
 }
 function renderTally(){
   const t=totals();
-  $('#t-qtyl').textContent=S.chain?'全部分店件數':'件數'; $('#t-sty').textContent=t.sty; $('#t-qty').textContent=fmt(t.qty); $('#t-amt').textContent=fmt(t.amt);
+  $('#t-qtyl').textContent=S.chain?'全部分店件數':'件數'; $('#t-sty').textContent=t.nst; $('#t-qty').textContent=fmt(t.qty); $('#t-amt').textContent=fmt(t.amt);
   $('#t-edit').hidden=!S.editing; $('#t-eid').textContent=S.editing||''; $('#t-edit small').textContent=adminEditing()?'業務編輯中':'編輯中';
   const ae=adminEditing(); $('#aebar').hidden=!ae; if(renderTally._ae!==ae){ renderTally._ae=ae; renderAcct(); } if(ae) $('#ae-txt').textContent=`${S.admin.store||''}｜${S.editing}｜下單帳號 ${S.admin.account||'（無）'}。改好數量、分店或經銷商資料後，按右下「檢視並送出」→「儲存修改」。`;
   $('#t-br').hidden=!S.chain; if(S.chain){ $('#t-brn').textContent='分店數'; $('#t-brq').textContent=S.br.length; }
@@ -1317,7 +1318,7 @@ document.addEventListener('click',e=>{ const b=e.target.closest('[data-ovg]'); i
 function openOverview(){
   const L=lines(S.qty); const t=totals();
   $('#overlay').innerHTML=`<div class="scrim"><div class="panel" role="dialog" aria-label="下單總覽"><div class="phead"><h2>下單總覽</h2><button class="btn sm x" data-close>關閉</button></div>
-  <div class="kpis"><div class="kpi"><small>款色</small><b>${t.sty}</b></div><div class="kpi"><small>件數</small><b>${fmt(t.qty)}</b></div><div class="kpi"><small>品類數</small><b>${catRows(L).length}</b></div></div>
+  <div class="kpis"><div class="kpi"><small>款</small><b>${t.nst}</b></div><div class="kpi"><small>件數</small><b>${fmt(t.qty)}</b></div><div class="kpi"><small>品類數</small><b>${catRows(L).length}</b></div></div>
   ${overviewHTML(L)}${branchTableHTML()}</div></div>`;
 }
 $('#b-review').addEventListener('click',openReview);
@@ -1328,7 +1329,7 @@ function openReview(){
   const rows=L.map(l=>`<tr><td>${esc(l.zh||l.en)}<div class="code">${esc(l.style)} ／ ${esc(l.sku)}</div></td><td>${esc(l.color)}</td><td>${esc(l.size)}</td><td class="r num">${l.qty}</td></tr>`).join('');
   $('#overlay').innerHTML=`<div class="scrim"><div class="panel" role="dialog" aria-label="檢視訂單">
     <div class="phead"><h2>${adminEditing()?'業務編輯訂單':S.editing?'更新訂單':'檢視訂單'}</h2><button class="btn sm x" data-close>關閉</button></div>
-    <div class="kpis"><div class="kpi"><small>款色</small><b>${t.sty}</b></div><div class="kpi"><small>件數</small><b>${fmt(t.qty)}</b></div><div class="kpi"><small>經銷商</small><b style="font-family:var(--f-body);font-size:15px">${esc(S.dealer.store||'—')}</b></div></div>
+    <div class="kpis"><div class="kpi"><small>款</small><b>${t.nst}</b></div><div class="kpi"><small>件數</small><b>${fmt(t.qty)}</b></div><div class="kpi"><small>經銷商</small><b style="font-family:var(--f-body);font-size:15px">${esc(S.dealer.store||'—')}</b></div></div>
     ${overviewHTML(L)}
     ${branchTableHTML()}
     <div class="tbl"><table><thead><tr><th>品名</th><th>顏色</th><th>尺寸</th><th class="r">數量</th></tr></thead><tbody>${rows}</tbody><tfoot><tr><td colspan="3">合計</td><td class="r num">${fmt(t.qty)}</td></tr></tfoot></table></div>
@@ -1351,13 +1352,13 @@ async function offlineDownload(){
   try{ ok=await exportBook(S.qty,{...S.dealer,oid:null,branches:branchesForExport()}); }catch(e){ btn.disabled=false; btn.textContent='下載 Excel 訂單本'; if(e?.code!=='declined'&&e?.code!=='cancelled') msg('#sub-msg','err',e.message||'下載未完成'); return; }
   btn.disabled=false; btn.textContent='下載 Excel 訂單本';
   if(ok){ const t=totals();
-    $('#overlay').innerHTML=`<div class="scrim"><div class="panel" style="height:auto;margin:auto;max-width:440px;border-radius:8px"><h2>訂單本已下載</h2><div class="msg ok">${esc(S.dealer.store)}：${t.sty} 款色、${fmt(t.qty)} 件。</div><p style="margin:0">請把剛下載的 Excel 檔用 <b>LINE 或 Email</b> 傳給 BLACK YAK 業務，業務收到後會幫你登錄訂單。</p><p style="margin:0;color:var(--muted);font-size:12px">頁面上的數量會保留在這台裝置，之後要修改可以直接改完再下載一次。</p><div style="display:flex;justify-content:flex-end"><button class="btn pri" data-close>好</button></div></div></div>`; }
+    $('#overlay').innerHTML=`<div class="scrim"><div class="panel" style="height:auto;margin:auto;max-width:440px;border-radius:8px"><h2>訂單本已下載</h2><div class="msg ok">${esc(S.dealer.store)}：${t.nst} 款、${fmt(t.qty)} 件。</div><p style="margin:0">請把剛下載的 Excel 檔用 <b>LINE 或 Email</b> 傳給 BLACK YAK 業務，業務收到後會幫你登錄訂單。</p><p style="margin:0;color:var(--muted);font-size:12px">頁面上的數量會保留在這台裝置，之後要修改可以直接改完再下載一次。</p><div style="display:flex;justify-content:flex-end"><button class="btn pri" data-close>好</button></div></div></div>`; }
 }
 function brList(qty,meta){ return (meta&&meta.branches&&meta.branches.length)?meta.branches:[{name:'',qty}]; }
-function orderText(qty,meta){ const L=[]; let sty=0,tq=0,ta=0; const agg=lines(qty); const ks=new Set(); agg.forEach(l=>{ ks.add(l.k); tq+=l.qty; ta+=l.qty*l.price; }); sty=ks.size;
+function orderText(qty,meta){ const L=[]; let sty=0,tq=0,ta=0; const agg=lines(qty); const ks=new Set(); agg.forEach(l=>{ ks.add(l.style); tq+=l.qty; ta+=l.qty*l.price; }); sty=ks.size;
   L.push(`【BLACK YAK 27SS 12/18 訂單】${meta.store||''}｜${meta.contact||''}${meta.phone?'｜'+meta.phone:''}${meta.oid?'｜'+meta.oid:''}`); if(meta.note) L.push('備註：'+meta.note);
   for(const b of brList(qty,meta)){ if(b.name) L.push('',`■ ${b.name}`); let cur=null; for(const l of lines(b.qty)){ if(l.k!==cur){ L.push(`${l.style} ${l.sku} ${l.zh||l.en} ${l.color}`); cur=l.k; } L[L.length-1]+=` ${l.size}×${l.qty}`; } }
-  L.push('',`合計 ${sty} 款色、${tq} 件`); return L.join('\n'); }
+  L.push('',`合計 ${sty} 款、${tq} 件`); return L.join('\n'); }
 function orderTSV(qty,meta){ const R=[['經銷商／店名',meta.store||''],['聯絡人',meta.contact||''],['電話',meta.phone||''],['訂單備註',meta.note||''],[]];
   R.push(['分店','分頁','款號','色碼 SKU','英文品名','中文品名','顏色','尺寸','數量','建議售價(NT$)','零售金額(NT$)']);
   for(const b of brList(qty,meta)) for(const l of lines(b.qty)) R.push([b.name||(meta.store||''),l.sheet,l.style,l.sku,l.en,l.zh,l.color,l.size,l.qty,l.price,l.qty*l.price]);
@@ -1430,7 +1431,7 @@ async function submit(){
     await db.doc(`orders/${uid}`).set({uid,store:body.store,contact:body.contact,updatedAt:body.submittedAt});
     const doneQty=S.qty, doneDealer={...S.dealer}, doneBr=branchesForExport();
     S.qty={}; S.bq={}; S.editing=null; saveDraft(); renderAll();
-    $('#overlay').innerHTML=`<div class="scrim"><div class="panel" style="height:auto;margin:auto;max-width:440px;border-radius:8px"><h2>訂單已送出</h2><div class="msg ok">訂單編號 <b class="num">${esc(oid)}</b>：${t.sty} 款色、${fmt(t.qty)} 件。</div><p style="margin:0;color:var(--muted)">${AUTH?'訂單確認信和 Excel 訂單本已寄到 <b>'+esc(AUTH.get()?.email||'')+'</b>（沒看到請檢查垃圾郵件匣）。':''}之後要改或刪除，到上方「我的訂單」操作即可。</p><div style="display:flex;justify-content:flex-end;gap:8px"><button class="btn" id="b-done-xls">下載 Excel 訂單本</button><button class="btn pri" data-close>好</button></div><div id="done-msg"></div></div></div>`;
+    $('#overlay').innerHTML=`<div class="scrim"><div class="panel" style="height:auto;margin:auto;max-width:440px;border-radius:8px"><h2>訂單已送出</h2><div class="msg ok">訂單編號 <b class="num">${esc(oid)}</b>：${t.nst} 款、${fmt(t.qty)} 件。</div><p style="margin:0;color:var(--muted)">${AUTH?'訂單確認信和 Excel 訂單本已寄到 <b>'+esc(AUTH.get()?.email||'')+'</b>（沒看到請檢查垃圾郵件匣）。':''}之後要改或刪除，到上方「我的訂單」操作即可。</p><div style="display:flex;justify-content:flex-end;gap:8px"><button class="btn" id="b-done-xls">下載 Excel 訂單本</button><button class="btn pri" data-close>好</button></div><div id="done-msg"></div></div></div>`;
     $('#b-done-xls').onclick=async()=>{ try{ await exportBook(doneQty,{...doneDealer,oid,branches:doneBr}); }catch(e){ if(e?.code!=='declined'&&e?.code!=='cancelled') msg('#done-msg','err',e.message||'下載未完成'); } };
   }catch(e){
     if(e?.code==='order_closed'){ const old=S.editing; S.editing=null; saveDraft(); renderTally(); msg('#sub-msg','err',`這張訂單（${old||''}）已被 BLACK YAK 業務刪除或作廢，無法再修改。已改成新訂單，請再按一次送出；如有疑問請聯絡業務。`); const b=$('#b-submit'); if(b){ b.disabled=false; b.textContent='送出訂單'; } return; }
@@ -1472,7 +1473,7 @@ async function adminSubmit(){
   try{
     await window.SDR_ADMIN.save(body);
     const acc=S.admin&&S.admin.account; exitAdminEdit();
-    $('#overlay').innerHTML=`<div class="scrim"><div class="panel" style="height:auto;margin:auto;max-width:440px;border-radius:8px"><h2>修改已儲存</h2><div class="msg ok">訂單 <b class="num">${esc(oid)}</b>：${t.sty} 款色、${fmt(t.qty)} 件。</div><p style="margin:0;color:var(--muted)">試算表的訂單、明細和店名分頁都已更新。${notifyCustomer&&acc?'調整通知和 Excel 已寄給 <b>'+esc(acc)+'</b>。':'這次沒有通知客人。'}</p><div style="display:flex;justify-content:flex-end"><button class="btn pri" data-close>回訂單彙整</button></div></div></div>`;
+    $('#overlay').innerHTML=`<div class="scrim"><div class="panel" style="height:auto;margin:auto;max-width:440px;border-radius:8px"><h2>修改已儲存</h2><div class="msg ok">訂單 <b class="num">${esc(oid)}</b>：${t.nst} 款、${fmt(t.qty)} 件。</div><p style="margin:0;color:var(--muted)">試算表的訂單、明細和店名分頁都已更新。${notifyCustomer&&acc?'調整通知和 Excel 已寄給 <b>'+esc(acc)+'</b>。':'這次沒有通知客人。'}</p><div style="display:flex;justify-content:flex-end"><button class="btn pri" data-close>回訂單彙整</button></div></div></div>`;
     reloadAdmin();
   }catch(e){ msg('#sub-msg','err','儲存沒有成功（'+(e?.message||e?.code||'未知錯誤')+'）。改好的數量都還在，請稍後再試。'); btn.disabled=false; btn.textContent='儲存修改'; }
 }

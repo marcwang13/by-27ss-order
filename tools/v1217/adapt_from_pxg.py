@@ -140,3 +140,6 @@ rep('PXG 的下單方式完全一樣', 'BLACK YAK 的下單方式完全一樣', 
 left = [m.start() for m in re.finditer('PXG', s)]
 open(os.path.join(ROOT, '1217/index.html'), 'w').write(s)
 print('ok; PXG 剩', len(left), '處：', [s[max(0, i - 40):i + 30].replace('\n', ' ') for i in left[:12]])
+
+# 款數顯示（2026-12-18）
+import subprocess; subprocess.run([sys.executable if 'sys' in dir() else 'python3', os.path.join(ROOT, 'tools/v1217/patch_style_count.py')], check=True)
