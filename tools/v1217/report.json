@@ -1,0 +1,2676 @@
+{
+ "kept": [
+  "1BYGJSW001GR",
+  "1BYGJSW001BK",
+  "1BYGJSW501AP",
+  "1BYGJSW501LO",
+  "1BYJKSW009SV",
+  "1BYJKSW009GY",
+  "1BYJKSW507SV",
+  "1BYJKSW507GY",
+  "1BYGJSW002SV",
+  "1BYGJSW002LO",
+  "1BYGJSW002TE",
+  "1BYGJSW002BK",
+  "1BYGJSW502EC",
+  "1BYGJSW502LD",
+  "1BYGJSW502TE",
+  "1BYJKSW008SI",
+  "1BYJKSW008BK",
+  "1BYJKSW506SI",
+  "1BYJKSW506AP",
+  "1BYZTSW002SV",
+  "1BYZTSW002B0",
+  "1BYZTSW002BK",
+  "1BYZTSW501EC",
+  "1BYZTSW501L6",
+  "1BYRTSW002GB",
+  "1BYRTSW002SI",
+  "1BYRTSW002BK",
+  "1BYJKMW007SV",
+  "1BYJKMW007NG",
+  "1BYJKMW007GB",
+  "1BYJKMW007BK",
+  "1BYJKMW008SV",
+  "1BYJKMW008L6",
+  "1BYJKMW008BK",
+  "1BYJKMW008RP",
+  "1BYZTMW006SI",
+  "1BYZTMW006TE",
+  "1BYZTMW006BK",
+  "1BYZTMW505SI",
+  "1BYZTMW505LK",
+  "1BYZTMW505BK",
+  "1BYRTMW510SI",
+  "1BYRTMW510L6",
+  "1BYRTMW510DC",
+  "1BYRTMW907LG",
+  "1BYRTMW907KH",
+  "1BYRTMW907DA",
+  "1BYRTMW908OW",
+  "1BYRTMW908LO",
+  "1BYRTMW908BK",
+  "1BYJKMW901C6",
+  "1BYJKMW901BK",
+  "1BYJKMW901OW",
+  "1BYJKMW901CV",
+  "1BYJKMW901RP",
+  "1BYRTMW901BK",
+  "1BYRTMW901OA",
+  "1BYRTMW901OW",
+  "1BYRTMW901C6",
+  "1BYRTMW901NP",
+  "1BYRTMW902MG",
+  "1BYRTMW902CH",
+  "1BYRTMW902CV",
+  "1BYPNMW001DM",
+  "1BYPNMW001B0",
+  "1BYPNMW501DC",
+  "1BYPNMW501PI",
+  "1BYHPMW901BK",
+  "1BYHPMW901C6",
+  "1BYHPMW901CV",
+  "1BYHPMW901MI",
+  "1BYHPMW003DC",
+  "1BYHPMW003B0",
+  "1BYJKMW003DX",
+  "1BYJKMW003BH",
+  "1BYJKMW003SB",
+  "1BYJKMW003BK",
+  "1BYJKMW503DX",
+  "1BYJKMW503TP",
+  "1BYJKMW503AP",
+  "1BYJKMW503BK",
+  "1BYVSMW901BK",
+  "1BYVSMW901LX",
+  "1BYJKMW005SI",
+  "1BYJKMW005YE",
+  "1BYJKMW005K4",
+  "1BYJKMW005SB",
+  "1BYJKMW005TE",
+  "1BYJKMW005BK",
+  "1BYJKMW504EC",
+  "1BYJKMW504AP",
+  "1BYJKMW504MI",
+  "1BYJKMW504NA",
+  "1BYJKMW505AP",
+  "1BYJKMW505K4",
+  "1BYVSMW502EC",
+  "1BYVSMW502AP",
+  "1BYJKMW006LE",
+  "1BYJKMW006TE",
+  "1BYYSMW001DO",
+  "1BYYSMW001SB",
+  "1BYYSMW001NA",
+  "1BYYSMW501NA",
+  "1BYYSMW501AP",
+  "1BYYSMW002DC",
+  "1BYYSMW002MI",
+  "1BYKTMW502EC",
+  "1BYKTMW502MI",
+  "1BYKTMW502DA",
+  "1BYKTMW503AP",
+  "1BYKTMW503C6",
+  "1BYKTMW503BK",
+  "1BYHDMW901SI",
+  "1BYHDMW901LM",
+  "1BYHDMW901GB",
+  "1BYHDMW901BK",
+  "1BYRTMW904WH",
+  "1BYRTMW904MI",
+  "1BYRTMW904GB",
+  "1BYRTMW904BK",
+  "1BYRTMW904LG",
+  "1BYRTMW506WH",
+  "1BYRTMW506PI",
+  "1BYRTMW506BK",
+  "1BYRTMW905WH",
+  "1BYRTMW905YE",
+  "1BYRTMW905BX",
+  "1BYRTMW905BK",
+  "1BYRTMW906WH",
+  "1BYRTMW906LY",
+  "1BYRTMW906BK",
+  "1BYGJSW901NG",
+  "1BYGJSW901I8",
+  "1BYGJSW901KG",
+  "1BYGJSW901TU",
+  "1BYGJSW9011",
+  "1BYJKSW010TU",
+  "1BYJKMW0090",
+  "1BYJKMW009TU",
+  "1BYJKMW0100",
+  "1BYJKMW010TU",
+  "1BYPNSW0090",
+  "1BYJKSW0110",
+  "1BYJKSW011BS",
+  "1BYRTSW003WH",
+  "1BYETSW0010",
+  "1BYRTMW512OW",
+  "1BYRTMW512TU",
+  "1BYRTMW5120",
+  "1BYHPMW0110",
+  "1BYPNSW0100",
+  "1BYPNSW010KG",
+  "1BYPNSW5070",
+  "1BYPNSW507KG",
+  "1BYZTSW004NA",
+  "1BYZTSW004BX",
+  "1BYKTSW001BK",
+  "1BYKTSW001TE",
+  "1BYKTSW001BE",
+  "1BYKTSW001SV",
+  "1BYRTMW004BK",
+  "1BYRTMW004BH",
+  "1BYRTMW004SB",
+  "1BYZTMW001CH",
+  "1BYZTMW001GB",
+  "1BYZTMW001SI",
+  "1BYZTMW002BK",
+  "1BYZTMW002BH",
+  "1BYZTMW002KN",
+  "1BYKTMW002BK",
+  "1BYKTMW002BH",
+  "1BYKTMW002GB",
+  "1BYKTMW002SI",
+  "1BYETMW003BK",
+  "1BYETMW003WH",
+  "1BYETMW003BH",
+  "1BYZTMW004BK",
+  "1BYZTMW004BH",
+  "1BYZTMW004SS",
+  "1BYZTMW005DY",
+  "1BYZTMW005B0",
+  "1BYKTMW003BK",
+  "1BYKTMW003BH",
+  "1BYKTMW003KG",
+  "1BYKTMW003MI",
+  "1BYKTMW003SI",
+  "1BYKTMW004BK",
+  "1BYKTMW004BH",
+  "1BYKTMW004K4",
+  "1BYKTMW004AP",
+  "1BYKTMW005TE",
+  "1BYKTMW005WH",
+  "1BYKTMW007BK",
+  "1BYKTMW007DY",
+  "1BYKTMW007TE",
+  "1BYKTMW007SB",
+  "1BYKTMW007SI",
+  "1BYYSMW004DY",
+  "1BYYSMW004OR",
+  "1BYHPMW010DY",
+  "1BYHPMW010OR",
+  "1BYRTMW912DY",
+  "1BYRTMW912K4",
+  "1BYRTMW912SB",
+  "1BYPNSW002KG",
+  "1BYPNSW002BK",
+  "1BYPNSW502KG",
+  "1BYPNSW502BK",
+  "1BYPNSW001SV",
+  "1BYPNSW001BE",
+  "1BYPNSW001KG",
+  "1BYPNSW001BK",
+  "1BYPNSW501SV",
+  "1BYPNSW501RS",
+  "1BYPNSW501G8",
+  "1BYPNSW501D3",
+  "1BYPNSW501BK",
+  "1BYPNSW004KN",
+  "1BYPNSW004BK",
+  "1BYPNSW504C6",
+  "1BYPNSW504BK",
+  "1BYPNSW005BK",
+  "1BYPNSW006LX",
+  "1BYPNSW006BH",
+  "1BYPNSW006BK",
+  "1BYPNSW505SV",
+  "1BYPNSW505BK",
+  "1BYPNMW003GB",
+  "1BYPNMW003DY",
+  "1BYPNMW004G8",
+  "1BYPNMW004B0",
+  "1BYPNMW004BK",
+  "1BYPNMW502G8",
+  "1BYPNMW502B0",
+  "1BYPNMW502BK",
+  "1BYPNMW006BH",
+  "1BYPNMW006BK",
+  "1BYPNMW505LX",
+  "1BYPNMW505BK",
+  "1BYPNMW007TE",
+  "1BYPNMW007NA",
+  "1BYPNMW007BK",
+  "1BYPNMW506OA",
+  "1BYPNMW506BK",
+  "1BYPNMW009G8",
+  "1BYPNMW009DY",
+  "1BYPNMW009DA",
+  "1BYPNMW010DY",
+  "1BYPNMW010BK",
+  "1BYPNMW010NA",
+  "1BYPNMW507B0",
+  "1BYPNMW507BK",
+  "1BYHPMW006SV",
+  "1BYHPMW006KG",
+  "1BYHPMW006BK",
+  "1BYHPMW504G8",
+  "1BYHPMW504DY",
+  "1BYHPMW007KN",
+  "1BYHPMW007BK",
+  "1BYHPMW007SS",
+  "1BYHPMW008KN",
+  "1BYHPMW008GB",
+  "1BYHPMW008BH",
+  "1BYHPMW008BK",
+  "1BYHPMW505AP",
+  "1BYHPMW505K4",
+  "1BYHPMW505BK",
+  "1BYHPMW505C6",
+  "1BYHPMW009DY",
+  "1BYHPMW009BK",
+  "1BYHPMW009NA",
+  "1BYHPMW508B0",
+  "1BYHPMW508BK",
+  "1BYKTSW501AP",
+  "1BYKTSW501BK",
+  "1BYZTMW503MI",
+  "1BYZTMW503NA",
+  "1BYKTMW505LP",
+  "1BYKTMW505NA",
+  "1BYHDMW501SB",
+  "1BYHDMW501C6",
+  "1BYZTMW504BK",
+  "1BYZTMW504AP",
+  "1BYZTMW504K4",
+  "1BYZTMW504OA",
+  "2BYKSXW907TU",
+  "2BYKSXW908CH",
+  "2BYKSXW908I8",
+  "2BYKSXW905BK",
+  "2BYKSXW905DG",
+  "2BYKSXW905PU",
+  "2BYKSXW501BK",
+  "2BYKSXW906BK",
+  "2BYKSXW906DG",
+  "2BYKSXW909DK",
+  "2BYKSXW903BK",
+  "2BYKSXW903DG",
+  "2BYKSXW903SV",
+  "2BYKSXW904BK",
+  "2BYKSXW904DG",
+  "2BYKSXW901BK",
+  "2BYKSXW901DG",
+  "2BYKSXW910BK",
+  "2BYKSXW910SI",
+  "2BYKSXW911BK",
+  "2BYKSXW911SI",
+  "2BYKSXW920BK",
+  "2BYKSXW920LY",
+  "2BYKSXW912BK",
+  "2BYKSXW913BK",
+  "2BYABXW901BK",
+  "2BYABXW901DG",
+  "2BYABXW905BK",
+  "2BYABXW905DG",
+  "2BYABXW909BK",
+  "2BYABXW909SI",
+  "2BYABXW908BK",
+  "2BYABXW908SI",
+  "2BYABXW906BK",
+  "2BYABXW906SI",
+  "2BYABXW907BK",
+  "2BYABXW907SI",
+  "2BYABXW910BK",
+  "2BYABXW910DG",
+  "2BYABXW911BK",
+  "2BYABXW911DG",
+  "2BYKSXW921I8",
+  "2BYABXW913I8",
+  "2BYABXW914BK",
+  "2BYABXW912DC",
+  "2BYKSXW925BK",
+  "2BYKSXW926BK",
+  "2BYKSXW926MI",
+  "2BYHTXW901BK",
+  "2BYHTXW901DG",
+  "2BYHTXW901EC",
+  "2BYHTXW902BK",
+  "2BYHTXW902BH",
+  "2BYHTXW903BK",
+  "2BYHTXW903LG",
+  "2BYHTXW903AP",
+  "2BYHTXW903TU",
+  "2BYHTXW904BK",
+  "2BYHTXW904TE",
+  "2BYHTXW904SV",
+  "2BYHTXW905BK",
+  "2BYHTXW905KG",
+  "2BYHTXW906BK",
+  "2BYHTXW906BH",
+  "2BYHTMW901BH",
+  "2BYHTMW901KN",
+  "2BYHTMW902BK",
+  "2BYHTMW902LM",
+  "2BYHTMW902C6",
+  "2BYHTXW908SI",
+  "2BYHTXW908BK",
+  "2BYHTMW903EC",
+  "2BYHTXW909BK",
+  "2BYHTXW909SV",
+  "2BYHTXW910DA",
+  "2BYHTXW910K4",
+  "2BYHTXW911BK",
+  "2BYHTXW911GB",
+  "2BYHTXW912BK",
+  "2BYHTXW912LK",
+  "2BYHTXW913DG",
+  "2BYHTXW913BK",
+  "2BYHTMW904SV",
+  "2BYHTMW904DK",
+  "2BYHTMW905SS",
+  "2BYHTMW905BK",
+  "2BYHTMW906DK",
+  "2BYHTMW906SV",
+  "2BYHTMW907SS",
+  "2BYHTMW907BK",
+  "2BYHTMW501AP",
+  "2BYHTMW502NA",
+  "2BYHTMW502OA",
+  "2BYHTXW501LE",
+  "2BYHTMW908CH",
+  "2BYHTMW908GY",
+  "2BYHTMW909DG",
+  "2BYHTMW909NA",
+  "2BYHTMW909MI",
+  "2BYHTMW910GG",
+  "2BYHTMW910CH",
+  "2BYHTMW911BK",
+  "2BYHTMW911B0",
+  "2BYHTXW914PI",
+  "2BYHTXW914MI",
+  "2BYHTXW914DC",
+  "2BYHTXW915LE",
+  "2BYHTXW915BK",
+  "2BYGVMW901BK",
+  "2BYGVMW901SI",
+  "2BYGVMW902EC",
+  "2BYGVMW902NA",
+  "2BYGVMW903NA",
+  "2BYGVMW903SS",
+  "2BYGVMW903LO",
+  "2BYGVMW904BK",
+  "2BYGVMW904SI",
+  "2BYGVMW905EC",
+  "2BYGVMW905DX",
+  "2BYGVMW906NA",
+  "2BYGVMW906SS",
+  "2BYXXMW901GB",
+  "2BYXXMW901BK",
+  "2BYXXMW909BK",
+  "2BYXXMW902WH",
+  "2BYXXMW902BK",
+  "2BYXXMW903BK",
+  "2BYXXMW903WH",
+  "2BYXXMW903LT",
+  "2BYXXMW904BK",
+  "2BYXXMW904WH",
+  "2BYXXMW905BK",
+  "2BYXXMW905WH",
+  "2BYXXMW906GB",
+  "2BYXXMW906BK",
+  "2BYXXMW906LD",
+  "2BYXXMW907BK",
+  "2BYXXMW907SI",
+  "2BYXXMW908BK",
+  "2BYXXXW902LM",
+  "2BYXXXW902PI",
+  "2BYXXXW903BR",
+  "2BYXXXW903LO",
+  "2BYSCXW901GY",
+  "2BYSCXW901BK",
+  "2BYSCXW902EC",
+  "2BYSCXW902AP",
+  "2BYSCXW902GB",
+  "2BYSCXW902LM",
+  "2BYSCXW902BK",
+  "2BYSCXW903MG",
+  "2BYSCXW903DG",
+  "2BYSCXW903DA",
+  "2BYSCXW904TU",
+  "2BYSCXW904RE",
+  "2BYSCXW905WH",
+  "2BYSCXW905C6",
+  "2BYSCXW906XX",
+  "2BYSCXW907XX",
+  "2BYSCXW908OW",
+  "2BYSCXW908PI",
+  "2BYSCXW908UN",
+  "2BYSCXW909BH",
+  "2BYSCXW909MG",
+  "2BYSCXW909WH",
+  "2BYSCXW910BK",
+  "2BYSCXW910WH",
+  "2BYSTXW901BK",
+  "2BYSTXW901WH",
+  "2BYSTXW902LK",
+  "2BYSTXW903NA",
+  "2BYSTXW904SI",
+  "2BYSTXW905SI",
+  "2BYSTXW906DC",
+  "2BYSTXW907DC",
+  "ABYSHXW913RE",
+  "ABYSHXW912TU",
+  "ABYSHXW916BK",
+  "ABYSHXW918RE",
+  "ABYSHXW920WH",
+  "ABYSHXW921RE",
+  "ABYSHXW503YE",
+  "ABYSHXW914BK",
+  "ABYSHXW903BK",
+  "ABYSHXW902BR",
+  "ABYSHXW907BK",
+  "ABYSHXW001KH",
+  "ABYSHXW501BU",
+  "ABYSHXW908BK",
+  "ABYSHXW502PI",
+  "ABYSHXW922BK"
+ ],
+ "newcolor": [
+  "1BYZTMW502WH",
+  "1BYZTMW502L6",
+  "1BYZTMW502AP",
+  "1BYZTMW004WH",
+  "1BYKTMW005DA",
+  "2BYKSXW904",
+  "2BYKSXW911UB",
+  "2BYKSXW912SI",
+  "2BYABXW902WH",
+  "2BYKSXW921",
+  "2BYABXW913",
+  "2BYKSXW925DC",
+  "2BYKSXW926CB",
+  "2BYHTXW903OW",
+  "2BYHTXW907NA",
+  "2BYHTXW907I8",
+  "2BYHTXW907DC",
+  "2BYHTMW903DC",
+  "2BYHTMW501CM",
+  "2BYHTXW501PI",
+  "2BYGVMW902DC",
+  "2BYGVMW905DC",
+  "2BYGVMW906LO",
+  "2BYXXMW904TP",
+  "2BYXXMW908C6",
+  "2BYSCXW905LQ",
+  "2BYSTXW904CH",
+  "2BYSTXW904DR",
+  "2BYSTXW905CH",
+  "2BYXXXW906BK",
+  "2BYSGXW903",
+  "2BYXXXW901",
+  "2BYLTXW902",
+  "ABYSHXW504BE"
+ ],
+ "newstyle": [
+  "1BYRTMW007SI",
+  "1BYRTMW007KH",
+  "1BYRTMW007DC",
+  "9BYGJSW003LO",
+  "9BYGJSW003BX",
+  "9BYGJSW003DA",
+  "9BYGJSW503LO",
+  "9BYGJSW503L6",
+  "9BYJKSW004G6",
+  "9BYJKSW004NA",
+  "9BYJKSW501G6",
+  "9BYJKSW501CH",
+  "9BYPDSW002LO",
+  "9BYPDSW002DC",
+  "9BYPDSW003IV",
+  "9BYPDSW003L6",
+  "1BYRTMW009OW",
+  "1BYRTMW009TU",
+  "1BYRTMW0090",
+  "9BYRTMW004BK",
+  "9BYRTMW004BX",
+  "9BYRTMW004WH",
+  "9BYKTMW002BK",
+  "9BYKTMW002NA",
+  "9BYKTMW002SI",
+  "9BYKTMW002GB",
+  "9BYKTMW003DC",
+  "9BYKTMW003B0",
+  "9BYKTMW003NA",
+  "9BYRTMW007DC",
+  "9BYRTMW007LK",
+  "9BYRTMW007SI",
+  "1BYRTMW011BK",
+  "1BYRTMW0111L",
+  "1BYRTMW011TP",
+  "1BYRTMW011FT",
+  "1BYRTMW514BK",
+  "1BYRTMW514TP",
+  "1BYRTMW5141L",
+  "1BYKTMW012BK",
+  "1BYKTMW012BH",
+  "1BYKTMW012TP",
+  "1BYRTMW012BK",
+  "1BYRTMW012TP",
+  "1BYRTMW012FT",
+  "1BYRTMW515BK",
+  "1BYRTMW515AP",
+  "1BYRTMW515TP",
+  "1BYHPMW014BK",
+  "1BYHPMW014BH",
+  "1BYHPMW014TP",
+  "1BYHPMW510BK",
+  "1BYHPMW510TP",
+  "9BYPNSW004BE",
+  "9BYPNSW004BK",
+  "9BYPNSW503BE",
+  "9BYPNSW503BK",
+  "1BYHPMW012BK",
+  "1BYHPMW012NA",
+  "1BYHPMW509BK",
+  "1BYHPMW509SV",
+  "1BYHPMW013G8",
+  "1BYHPMW013BK",
+  "1BYHPMW013RO",
+  "1BYSJSW501SV",
+  "1BYSJSW501C6",
+  "1BYSBSW502SV",
+  "1BYSBSW502C6",
+  "1BYRTMW504BK",
+  "1BYRTMW504AP",
+  "1BYRTMW504C6",
+  "1BYRTMW504K4",
+  "9BYRTMW505IV",
+  "9BYRTMW505AP",
+  "9BYRTMW505DC",
+  "9BYRTMW506WH",
+  "9BYRTMW506L6",
+  "9BYRTMW506BK",
+  "9BYKTMW501WH",
+  "9BYKTMW501DA",
+  "ABYSHXW917OW",
+  "ABYSHXW919LM",
+  "ABYSHXW929BK",
+  "ABYSHXW915MU",
+  "ABYSHXW923CR",
+  "ABYSHMV505PI",
+  "ABYSHMV906SI",
+  "ABYSHMV905BE",
+  "ABYSHMV901BK",
+  "ABYSHMV903GY",
+  "ABYSHMV902KH",
+  "ABYSHMV915BE",
+  "ABYSHMV914BK",
+  "ABYSHMV916RE"
+ ],
+ "skipped": [
+  {
+   "row": 412,
+   "sku": "BK",
+   "name": "FLASH PACK AIR 18",
+   "color": "BLACK",
+   "why": "原廠表沒有款號"
+  },
+  {
+   "row": 413,
+   "sku": "KH",
+   "name": "FLASH PACK AIR 18",
+   "color": "KHAKI",
+   "why": "原廠表沒有款號"
+  },
+  {
+   "row": 611,
+   "sku": "0",
+   "name": "",
+   "color": null,
+   "why": "原廠表沒有款號"
+  }
+ ],
+ "dropped": [
+  {
+   "sku": "1BYRTMW507L6",
+   "style": "1BYRTMW507",
+   "zh": "圖案短袖T恤（女）",
+   "color": "淺薰衣草紫 L/LAVENDER",
+   "price": 2080
+  },
+  {
+   "sku": "1BYRTMW507WH",
+   "style": "1BYRTMW507",
+   "zh": "圖案短袖T恤（女）",
+   "color": "白色 WHITE",
+   "price": 2080
+  },
+  {
+   "sku": "1BYRTMW509LK",
+   "style": "1BYRTMW509",
+   "zh": "POLARTEC DELTA 基本款長袖T恤（女）",
+   "color": "淺卡其 L/KHAKI",
+   "price": 3080
+  },
+  {
+   "sku": "1BYRTMW509SI",
+   "style": "1BYRTMW509",
+   "zh": "POLARTEC DELTA 基本款長袖T恤（女）",
+   "color": "銀色 SILVER",
+   "price": 3080
+  },
+  {
+   "sku": "1BYRTMW513BK",
+   "style": "1BYRTMW513",
+   "zh": "MOUNTAIN FLEX 圓領T恤（女）",
+   "color": "黑色 BLACK",
+   "price": 1780
+  },
+  {
+   "sku": "1BYRTMW513LA",
+   "style": "1BYRTMW513",
+   "zh": "MOUNTAIN FLEX 圓領T恤（女）",
+   "color": "薰衣草紫 LAVENDER",
+   "price": 1780
+  },
+  {
+   "sku": "1BYRTMW909BK",
+   "style": "1BYRTMW909",
+   "zh": "健行 PERFORMER 圓領短袖T恤（中性）",
+   "color": "黑色 BLACK",
+   "price": 1780
+  },
+  {
+   "sku": "1BYRTMW909LD",
+   "style": "1BYRTMW909",
+   "zh": "健行 PERFORMER 圓領短袖T恤（中性）",
+   "color": "淺紅 L/RED",
+   "price": 1780
+  },
+  {
+   "sku": "1BYRTMW909WH",
+   "style": "1BYRTMW909",
+   "zh": "健行 PERFORMER 圓領短袖T恤（中性）",
+   "color": "白色 WHITE",
+   "price": 1780
+  },
+  {
+   "sku": "1BYRTSW001GY",
+   "style": "1BYRTSW001",
+   "zh": "AIR SPACE 圓領長袖T恤（男）",
+   "color": "灰色 GRAY",
+   "price": 3080
+  },
+  {
+   "sku": "1BYRTSW001SI",
+   "style": "1BYRTSW001",
+   "zh": "AIR SPACE 圓領長袖T恤（男）",
+   "color": "銀色 SILVER",
+   "price": 3080
+  },
+  {
+   "sku": "1BYRTSW004BK",
+   "style": "1BYRTSW004",
+   "zh": "鬆餅格口袋圓領長袖T恤（男）",
+   "color": "黑色 BLACK",
+   "price": 3680
+  },
+  {
+   "sku": "1BYRTSW004C6",
+   "style": "1BYRTSW004",
+   "zh": "鬆餅格口袋圓領長袖T恤（男）",
+   "color": "淺可可 L/COCOA",
+   "price": 3680
+  },
+  {
+   "sku": "1BYRTSW501EC",
+   "style": "1BYRTSW501",
+   "zh": "HYPER 長袖T恤（女）",
+   "color": "本白 ECRU",
+   "price": 3080
+  },
+  {
+   "sku": "1BYRTSW501NA",
+   "style": "1BYRTSW501",
+   "zh": "HYPER 長袖T恤（女）",
+   "color": "海軍藍 NAVY",
+   "price": 3080
+  },
+  {
+   "sku": "1BYHDMW001KH",
+   "style": "1BYHDMW001",
+   "zh": "POLARTEC DELTA 連帽長袖T恤（男）",
+   "color": "卡其 KHAKI",
+   "price": 3380
+  },
+  {
+   "sku": "1BYHDMW001LO",
+   "style": "1BYHDMW001",
+   "zh": "POLARTEC DELTA 連帽長袖T恤（男）",
+   "color": "淺橘 L/ORANGE",
+   "price": 3380
+  },
+  {
+   "sku": "1BYHDMW502KH",
+   "style": "1BYHDMW502",
+   "zh": "POLARTEC DELTA 連帽長袖T恤（女）",
+   "color": "卡其 KHAKI",
+   "price": 3380
+  },
+  {
+   "sku": "1BYHDMW502LO",
+   "style": "1BYHDMW502",
+   "zh": "POLARTEC DELTA 連帽長袖T恤（女）",
+   "color": "淺橘 L/ORANGE",
+   "price": 3380
+  },
+  {
+   "sku": "1BYHDSW001BH",
+   "style": "1BYHDSW001",
+   "zh": "LAYER 鬆餅格連帽長袖T恤（男）",
+   "color": "黑炭灰 B/CHARCOAL",
+   "price": 3080
+  },
+  {
+   "sku": "1BYHDSW001G6",
+   "style": "1BYHDSW001",
+   "zh": "LAYER 鬆餅格連帽長袖T恤（男）",
+   "color": "灰開心果綠 G/PISTACHIO",
+   "price": 3080
+  },
+  {
+   "sku": "1BYHDSW501BK",
+   "style": "1BYHDSW501",
+   "zh": "HYPER 連帽長袖T恤（女）",
+   "color": "黑色 BLACK",
+   "price": 3980
+  },
+  {
+   "sku": "1BYHDSW501EC",
+   "style": "1BYHDSW501",
+   "zh": "HYPER 連帽長袖T恤（女）",
+   "color": "本白 ECRU",
+   "price": 3980
+  },
+  {
+   "sku": "1BYHDSW501L6",
+   "style": "1BYHDSW501",
+   "zh": "HYPER 連帽長袖T恤（女）",
+   "color": "淺薰衣草紫 L/LAVENDER",
+   "price": 3980
+  },
+  {
+   "sku": "1BYHDSW502BH",
+   "style": "1BYHDSW502",
+   "zh": "LAYER 鬆餅格連帽長袖T恤（女）",
+   "color": "黑炭灰 B/CHARCOAL",
+   "price": 3080
+  },
+  {
+   "sku": "1BYHDSW502G6",
+   "style": "1BYHDSW502",
+   "zh": "LAYER 鬆餅格連帽長袖T恤（女）",
+   "color": "灰開心果綠 G/PISTACHIO",
+   "price": 3080
+  },
+  {
+   "sku": "1BYJKMW506EC",
+   "style": "1BYJKMW506",
+   "zh": "MONO MESH 外套（女）",
+   "color": "本白 ECRU",
+   "price": 6080
+  },
+  {
+   "sku": "1BYJKMW506GB",
+   "style": "1BYJKMW506",
+   "zh": "MONO MESH 外套（女）",
+   "color": "灰藍 GRAYISH BLUE",
+   "price": 6080
+  },
+  {
+   "sku": "1BYJKMW506PI",
+   "style": "1BYJKMW506",
+   "zh": "MONO MESH 外套（女）",
+   "color": "粉色 PINK",
+   "price": 6080
+  },
+  {
+   "sku": "1BYJKMW507EC",
+   "style": "1BYJKMW507",
+   "zh": "MONO MESH 中長版外套（女）",
+   "color": "本白 ECRU",
+   "price": 6680
+  },
+  {
+   "sku": "1BYJKMW507NA",
+   "style": "1BYJKMW507",
+   "zh": "MONO MESH 中長版外套（女）",
+   "color": "海軍藍 NAVY",
+   "price": 6680
+  },
+  {
+   "sku": "1BYJKSW004B0",
+   "style": "1BYJKSW004",
+   "zh": "格紋防撕立領外套（男）",
+   "color": "灰藍 BLUE GRAY",
+   "price": 5780
+  },
+  {
+   "sku": "1BYJKSW004DA",
+   "style": "1BYJKSW004",
+   "zh": "格紋防撕立領外套（男）",
+   "color": "深海軍藍 D/NAVY",
+   "price": 5780
+  },
+  {
+   "sku": "1BYJKSW006CH",
+   "style": "1BYJKSW006",
+   "zh": "中層軟殼連帽外套（男）",
+   "color": "炭灰 CHARCOAL",
+   "price": 5480
+  },
+  {
+   "sku": "1BYJKSW006OW",
+   "style": "1BYJKSW006",
+   "zh": "中層軟殼連帽外套（男）",
+   "color": "米白 O.WHITE",
+   "price": 5480
+  },
+  {
+   "sku": "1BYJKSW007DA",
+   "style": "1BYJKSW007",
+   "zh": "基本款防風2L外套（男）",
+   "color": "深海軍藍 D/NAVY",
+   "price": 6580
+  },
+  {
+   "sku": "1BYJKSW007SV",
+   "style": "1BYJKSW007",
+   "zh": "基本款防風2L外套（男）",
+   "color": "銀米 SILVER BEIGE",
+   "price": 6580
+  },
+  {
+   "sku": "1BYJKSW505DA",
+   "style": "1BYJKSW505",
+   "zh": "基本款防風2L外套（女）",
+   "color": "深海軍藍 D/NAVY",
+   "price": 6580
+  },
+  {
+   "sku": "1BYJKSW505SV",
+   "style": "1BYJKSW505",
+   "zh": "基本款防風2L外套（女）",
+   "color": "銀米 SILVER BEIGE",
+   "price": 6580
+  },
+  {
+   "sku": "1BYKTMW006K4",
+   "style": "1BYKTMW006",
+   "zh": "條紋提花短袖POLO衫（男）",
+   "color": "淺卡其綠 L/KHAKI GREEN",
+   "price": 3080
+  },
+  {
+   "sku": "1BYKTMW006NA",
+   "style": "1BYKTMW006",
+   "zh": "條紋提花短袖POLO衫（男）",
+   "color": "海軍藍 NAVY",
+   "price": 3080
+  },
+  {
+   "sku": "1BYKTMW009BE",
+   "style": "1BYKTMW009",
+   "zh": "NANO ICE 涼感短袖POLO衫（男）",
+   "color": "米色 BEIGE",
+   "price": 3080
+  },
+  {
+   "sku": "1BYKTMW009DA",
+   "style": "1BYKTMW009",
+   "zh": "NANO ICE 涼感短袖POLO衫（男）",
+   "color": "深海軍藍 D/NAVY",
+   "price": 3080
+  },
+  {
+   "sku": "1BYKTMW009DX",
+   "style": "1BYKTMW009",
+   "zh": "NANO ICE 涼感短袖POLO衫（男）",
+   "color": "深薰衣草紫 D/LAVENDER",
+   "price": 3080
+  },
+  {
+   "sku": "1BYKTMW011AP",
+   "style": "1BYKTMW011",
+   "zh": "SPITZE 條紋短袖POLO衫（男）",
+   "color": "淺粉 L/PINK",
+   "price": 3080
+  },
+  {
+   "sku": "1BYKTMW011LB",
+   "style": "1BYKTMW011",
+   "zh": "SPITZE 條紋短袖POLO衫（男）",
+   "color": "淺藍 L/BLUE",
+   "price": 3080
+  },
+  {
+   "sku": "1BYKTMW011MI",
+   "style": "1BYKTMW011",
+   "zh": "SPITZE 條紋短袖POLO衫（男）",
+   "color": "薄荷綠 MINT",
+   "price": 3080
+  },
+  {
+   "sku": "1BYKTMW504EC",
+   "style": "1BYKTMW504",
+   "zh": "花卉短袖POLO衫（女）",
+   "color": "本白 ECRU",
+   "price": 2780
+  },
+  {
+   "sku": "1BYKTMW504GB",
+   "style": "1BYKTMW504",
+   "zh": "花卉短袖POLO衫（女）",
+   "color": "灰藍 GRAYISH BLUE",
+   "price": 2780
+  },
+  {
+   "sku": "1BYKTMW504MI",
+   "style": "1BYKTMW504",
+   "zh": "花卉短袖POLO衫（女）",
+   "color": "薄荷綠 MINT",
+   "price": 2780
+  },
+  {
+   "sku": "1BYKTMW504PI",
+   "style": "1BYKTMW504",
+   "zh": "花卉短袖POLO衫（女）",
+   "color": "粉色 PINK",
+   "price": 2780
+  },
+  {
+   "sku": "1BYKTMW506DN",
+   "style": "1BYKTMW506",
+   "zh": "PIQUE 網眼短袖POLO衫（女）",
+   "color": "深棕 D/BROWN",
+   "price": 2780
+  },
+  {
+   "sku": "1BYKTMW506MI",
+   "style": "1BYKTMW506",
+   "zh": "PIQUE 網眼短袖POLO衫（女）",
+   "color": "薄荷綠 MINT",
+   "price": 2780
+  },
+  {
+   "sku": "1BYYSMW005DX",
+   "style": "1BYYSMW005",
+   "zh": "ICE DOT 涼感長袖襯衫（男）",
+   "color": "深薰衣草紫 D/LAVENDER",
+   "price": 4280
+  },
+  {
+   "sku": "1BYYSMW005WH",
+   "style": "1BYYSMW005",
+   "zh": "ICE DOT 涼感長袖襯衫（男）",
+   "color": "白色 WHITE",
+   "price": 4280
+  },
+  {
+   "sku": "1BYVSMW001K4",
+   "style": "1BYVSMW001",
+   "zh": "AIR FLY 背心（男）",
+   "color": "淺卡其綠 L/KHAKI GREEN",
+   "price": 3580
+  },
+  {
+   "sku": "1BYVSMW001SI",
+   "style": "1BYVSMW001",
+   "zh": "AIR FLY 背心（男）",
+   "color": "銀色 SILVER",
+   "price": 3580
+  },
+  {
+   "sku": "1BYVSMW001TE",
+   "style": "1BYVSMW001",
+   "zh": "AIR FLY 背心（男）",
+   "color": "藍綠 TEAL",
+   "price": 3580
+  },
+  {
+   "sku": "1BYVSMW002B0",
+   "style": "1BYVSMW002",
+   "zh": "混材網眼背心（男）",
+   "color": "灰藍 BLUE GRAY",
+   "price": 3680
+  },
+  {
+   "sku": "1BYVSMW002DA",
+   "style": "1BYVSMW002",
+   "zh": "混材網眼背心（男）",
+   "color": "深海軍藍 D/NAVY",
+   "price": 3680
+  },
+  {
+   "sku": "1BYVSMW003BK",
+   "style": "1BYVSMW003",
+   "zh": "機能多口袋背心（男）",
+   "color": "黑色 BLACK",
+   "price": 4880
+  },
+  {
+   "sku": "1BYVSMW003KN",
+   "style": "1BYVSMW003",
+   "zh": "機能多口袋背心（男）",
+   "color": "卡其綠 KHAKI GREEN",
+   "price": 4880
+  },
+  {
+   "sku": "1BYVSMW004BK",
+   "style": "1BYVSMW004",
+   "zh": "AIR FLEX 背心（男）",
+   "color": "黑色 BLACK",
+   "price": 4280
+  },
+  {
+   "sku": "1BYVSMW004GB",
+   "style": "1BYVSMW004",
+   "zh": "AIR FLEX 背心（男）",
+   "color": "灰藍 GRAYISH BLUE",
+   "price": 4280
+  },
+  {
+   "sku": "1BYVSMW004SV",
+   "style": "1BYVSMW004",
+   "zh": "AIR FLEX 背心（男）",
+   "color": "銀米 SILVER BEIGE",
+   "price": 4280
+  },
+  {
+   "sku": "1BYVSMW501EC",
+   "style": "1BYVSMW501",
+   "zh": "AIR FLY 背心（女）",
+   "color": "本白 ECRU",
+   "price": 3580
+  },
+  {
+   "sku": "1BYVSMW501MI",
+   "style": "1BYVSMW501",
+   "zh": "AIR FLY 背心（女）",
+   "color": "薄荷綠 MINT",
+   "price": 3580
+  },
+  {
+   "sku": "1BYVSMW501NA",
+   "style": "1BYVSMW501",
+   "zh": "AIR FLY 背心（女）",
+   "color": "海軍藍 NAVY",
+   "price": 3580
+  },
+  {
+   "sku": "1BYVSSW001NG",
+   "style": "1BYVSSW001",
+   "zh": "AIR SPACE 連帽背心（男）",
+   "color": "螢光綠 NEON GREEN",
+   "price": 3380
+  },
+  {
+   "sku": "1BYVSSW001SI",
+   "style": "1BYVSSW001",
+   "zh": "AIR SPACE 連帽背心（男）",
+   "color": "銀色 SILVER",
+   "price": 3380
+  },
+  {
+   "sku": "1BYZTMW007DA",
+   "style": "1BYZTMW007",
+   "zh": "NAKAR 拉鍊長袖T恤（男）",
+   "color": "深海軍藍 D/NAVY",
+   "price": 3580
+  },
+  {
+   "sku": "1BYZTMW007GB",
+   "style": "1BYZTMW007",
+   "zh": "NAKAR 拉鍊長袖T恤（男）",
+   "color": "灰藍 GRAYISH BLUE",
+   "price": 3580
+  },
+  {
+   "sku": "1BYZTMW007MG",
+   "style": "1BYZTMW007",
+   "zh": "NAKAR 拉鍊長袖T恤（男）",
+   "color": "麻花灰 MELANGE GRAY",
+   "price": 3580
+  },
+  {
+   "sku": "1BYZTMW008MG",
+   "style": "1BYZTMW008",
+   "zh": "NAKAR 拉鍊短袖T恤（男）",
+   "color": "麻花灰 MELANGE GRAY",
+   "price": 2980
+  },
+  {
+   "sku": "1BYZTMW008TE",
+   "style": "1BYZTMW008",
+   "zh": "NAKAR 拉鍊短袖T恤（男）",
+   "color": "藍綠 TEAL",
+   "price": 2980
+  },
+  {
+   "sku": "1BYZTMW009GB",
+   "style": "1BYZTMW009",
+   "zh": "健行 AIR 提花拉鍊短袖T恤（男）",
+   "color": "灰藍 GRAYISH BLUE",
+   "price": 3080
+  },
+  {
+   "sku": "1BYZTMW009SI",
+   "style": "1BYZTMW009",
+   "zh": "健行 AIR 提花拉鍊短袖T恤（男）",
+   "color": "銀色 SILVER",
+   "price": 3080
+  },
+  {
+   "sku": "1BYZTMW009TE",
+   "style": "1BYZTMW009",
+   "zh": "健行 AIR 提花拉鍊短袖T恤（男）",
+   "color": "藍綠 TEAL",
+   "price": 3080
+  },
+  {
+   "sku": "1BYZTMW502DN",
+   "style": "1BYZTMW502",
+   "zh": "DAILY 彈性纖維拉鍊短袖T恤（女）",
+   "color": "深棕 D/BROWN",
+   "price": 2380
+  },
+  {
+   "sku": "1BYZTMW502LY",
+   "style": "1BYZTMW502",
+   "zh": "DAILY 彈性纖維拉鍊短袖T恤（女）",
+   "color": "淺黃 L/YELLOW",
+   "price": 2380
+  },
+  {
+   "sku": "1BYZTMW506L6",
+   "style": "1BYZTMW506",
+   "zh": "健行 AIR 提花拉鍊短袖T恤（女）",
+   "color": "淺薰衣草紫 L/LAVENDER",
+   "price": 2480
+  },
+  {
+   "sku": "1BYZTMW506TE",
+   "style": "1BYZTMW506",
+   "zh": "健行 AIR 提花拉鍊短袖T恤（女）",
+   "color": "藍綠 TEAL",
+   "price": 2480
+  },
+  {
+   "sku": "1BYZTSW001DY",
+   "style": "1BYZTSW001",
+   "zh": "PERFORMER 提花拉鍊長袖T恤（男）",
+   "color": "深灰 D/GRAY",
+   "price": 3880
+  },
+  {
+   "sku": "1BYZTSW001SI",
+   "style": "1BYZTSW001",
+   "zh": "PERFORMER 提花拉鍊長袖T恤（男）",
+   "color": "銀色 SILVER",
+   "price": 3880
+  },
+  {
+   "sku": "1BYZTSW003DC",
+   "style": "1BYZTSW003",
+   "zh": "LOBUCHE 拉鍊長袖T恤（男）",
+   "color": "深炭灰 D/CHARCOAL",
+   "price": 3580
+  },
+  {
+   "sku": "1BYZTSW003LD",
+   "style": "1BYZTSW003",
+   "zh": "LOBUCHE 拉鍊長袖T恤（男）",
+   "color": "淺紅 L/RED",
+   "price": 3580
+  },
+  {
+   "sku": "1BYZTSW003TE",
+   "style": "1BYZTSW003",
+   "zh": "LOBUCHE 拉鍊長袖T恤（男）",
+   "color": "藍綠 TEAL",
+   "price": 3580
+  },
+  {
+   "sku": "3BYRTMW002DY",
+   "style": "3BYRTMW002",
+   "zh": "BAC 透氣圓領短袖T恤（男）",
+   "color": "深灰 D/GRAY",
+   "price": 1780
+  },
+  {
+   "sku": "3BYRTMW501DY",
+   "style": "3BYRTMW501",
+   "zh": "BAC 透氣圓領短袖T恤（女）",
+   "color": "深灰 D/GRAY",
+   "price": 1780
+  },
+  {
+   "sku": "3BYKTMW001DA",
+   "style": "3BYKTMW001",
+   "zh": "CLOAK 短袖POLO衫（男）",
+   "color": "深海軍藍 D/NAVY",
+   "price": 3080
+  },
+  {
+   "sku": "3BYKTMW501DA",
+   "style": "3BYKTMW501",
+   "zh": "CLOAK 短袖POLO衫（女）",
+   "color": "深海軍藍 D/NAVY",
+   "price": 3080
+  },
+  {
+   "sku": "1BYRTMW006BK",
+   "style": "1BYRTMW006",
+   "zh": "KINETICOOL 口袋圓領短袖T恤（男）",
+   "color": "黑色 BLACK",
+   "price": 2780
+  },
+  {
+   "sku": "1BYRTMW006GB",
+   "style": "1BYRTMW006",
+   "zh": "KINETICOOL 口袋圓領短袖T恤（男）",
+   "color": "灰藍 GRAYISH BLUE",
+   "price": 2780
+  },
+  {
+   "sku": "1BYRTMW505SV",
+   "style": "1BYRTMW505",
+   "zh": "KINETICOOL V領短袖T恤（女）",
+   "color": "銀米 SILVER BEIGE",
+   "price": 2780
+  },
+  {
+   "sku": "1BYRTMW508AP",
+   "style": "1BYRTMW508",
+   "zh": "SPEED HIKER COOL DRY 短袖T恤（女）",
+   "color": "淺粉 L/PINK",
+   "price": 2480
+  },
+  {
+   "sku": "1BYRTMW508K4",
+   "style": "1BYRTMW508",
+   "zh": "SPEED HIKER COOL DRY 短袖T恤（女）",
+   "color": "淺卡其綠 L/KHAKI GREEN",
+   "price": 2480
+  },
+  {
+   "sku": "1BYRTMW508OA",
+   "style": "1BYRTMW508",
+   "zh": "SPEED HIKER COOL DRY 短袖T恤（女）",
+   "color": "燕麥 OATMEAL",
+   "price": 2480
+  },
+  {
+   "sku": "1BYJKSW005BK",
+   "style": "1BYJKSW005",
+   "zh": "FRESH 外套（男）",
+   "color": "黑色 BLACK",
+   "price": 6280
+  },
+  {
+   "sku": "1BYJKSW005K4",
+   "style": "1BYJKSW005",
+   "zh": "FRESH 外套（男）",
+   "color": "淺卡其綠 L/KHAKI GREEN",
+   "price": 6280
+  },
+  {
+   "sku": "1BYJKSW005SV",
+   "style": "1BYJKSW005",
+   "zh": "FRESH 外套（男）",
+   "color": "銀米 SILVER BEIGE",
+   "price": 6280
+  },
+  {
+   "sku": "1BYJKSW503AP",
+   "style": "1BYJKSW503",
+   "zh": "FRESH 外套（女）",
+   "color": "淺粉 L/PINK",
+   "price": 6280
+  },
+  {
+   "sku": "1BYJKSW503EC",
+   "style": "1BYJKSW503",
+   "zh": "FRESH 外套（女）",
+   "color": "本白 ECRU",
+   "price": 6280
+  },
+  {
+   "sku": "1BYJKSW503LK",
+   "style": "1BYJKSW503",
+   "zh": "FRESH 外套（女）",
+   "color": "淺卡其 L/KHAKI",
+   "price": 6280
+  },
+  {
+   "sku": "1BYJKSW504BK",
+   "style": "1BYJKSW504",
+   "zh": "FRESH 短版外套（女）",
+   "color": "黑色 BLACK",
+   "price": 6280
+  },
+  {
+   "sku": "1BYJKSW504SV",
+   "style": "1BYJKSW504",
+   "zh": "FRESH 短版外套（女）",
+   "color": "銀米 SILVER BEIGE",
+   "price": 6280
+  },
+  {
+   "sku": "1BYKTMW001BK",
+   "style": "1BYKTMW001",
+   "zh": "ICE 涼感長袖POLO衫（男）",
+   "color": "黑色 BLACK",
+   "price": 3280
+  },
+  {
+   "sku": "1BYKTMW001SI",
+   "style": "1BYKTMW001",
+   "zh": "ICE 涼感長袖POLO衫（男）",
+   "color": "銀色 SILVER",
+   "price": 3280
+  },
+  {
+   "sku": "1BYKTMW001TE",
+   "style": "1BYKTMW001",
+   "zh": "ICE 涼感長袖POLO衫（男）",
+   "color": "藍綠 TEAL",
+   "price": 3280
+  },
+  {
+   "sku": "1BYKTMW008BK",
+   "style": "1BYKTMW008",
+   "zh": "KINETICOOL 短袖POLO衫（男）",
+   "color": "黑色 BLACK",
+   "price": 3080
+  },
+  {
+   "sku": "1BYKTMW008LX",
+   "style": "1BYKTMW008",
+   "zh": "KINETICOOL 短袖POLO衫（男）",
+   "color": "淺卡其灰 L/KHAKI GRAY",
+   "price": 3080
+  },
+  {
+   "sku": "1BYKTMW501DA",
+   "style": "1BYKTMW501",
+   "zh": "ICE 涼感長袖POLO衫（女）",
+   "color": "深海軍藍 D/NAVY",
+   "price": 3280
+  },
+  {
+   "sku": "1BYKTMW501L6",
+   "style": "1BYKTMW501",
+   "zh": "ICE 涼感長袖POLO衫（女）",
+   "color": "淺薰衣草紫 L/LAVENDER",
+   "price": 3280
+  },
+  {
+   "sku": "1BYYSMW003DC",
+   "style": "1BYYSMW003",
+   "zh": "泡泡紗印花短袖襯衫（男）",
+   "color": "深炭灰 D/CHARCOAL",
+   "price": 3980
+  },
+  {
+   "sku": "1BYYSMW003K4",
+   "style": "1BYYSMW003",
+   "zh": "泡泡紗印花短袖襯衫（男）",
+   "color": "淺卡其綠 L/KHAKI GREEN",
+   "price": 3980
+  },
+  {
+   "sku": "1BYZTMW501AP",
+   "style": "1BYZTMW501",
+   "zh": "ICE 涼感拉鍊長袖T恤（女）",
+   "color": "淺粉 L/PINK",
+   "price": 3280
+  },
+  {
+   "sku": "1BYZTMW501GB",
+   "style": "1BYZTMW501",
+   "zh": "ICE 涼感拉鍊長袖T恤（女）",
+   "color": "灰藍 GRAYISH BLUE",
+   "price": 3280
+  },
+  {
+   "sku": "3BYRTMW001BK",
+   "style": "3BYRTMW001",
+   "zh": "泡泡紗針織圓領短袖T恤（男）",
+   "color": "黑色 BLACK",
+   "price": 2780
+  },
+  {
+   "sku": "3BYKTMW002DA",
+   "style": "3BYKTMW002",
+   "zh": "泡泡紗針織長袖POLO衫（男）",
+   "color": "深海軍藍 D/NAVY",
+   "price": 3380
+  },
+  {
+   "sku": "3BYKTMW003NA",
+   "style": "3BYKTMW003",
+   "zh": "泡泡紗針織條紋短袖POLO衫（男）",
+   "color": "海軍藍 NAVY",
+   "price": 3380
+  },
+  {
+   "sku": "3BYKTMW502NA",
+   "style": "3BYKTMW502",
+   "zh": "泡泡紗針織條紋短袖POLO衫（女）",
+   "color": "海軍藍 NAVY",
+   "price": 3380
+  },
+  {
+   "sku": "1BYJKMW902BK",
+   "style": "1BYJKMW902",
+   "zh": "SPEED HIKER DYNEEMA 可拆式外套（中性）",
+   "color": "黑色 BLACK",
+   "price": 12480
+  },
+  {
+   "sku": "1BYJKMW903BK",
+   "style": "1BYJKMW903",
+   "zh": "SPEED HIKER DYNEEMA 混材外套（中性）",
+   "color": "黑色 BLACK",
+   "price": 9380
+  },
+  {
+   "sku": "1BYPDSW001BK",
+   "style": "1BYPDSW001",
+   "zh": "LAYER CORDURA PRIMALOFT 保暖外套（男）",
+   "color": "黑色 BLACK",
+   "price": 9080
+  },
+  {
+   "sku": "1BYPDSW001NG",
+   "style": "1BYPDSW001",
+   "zh": "LAYER CORDURA PRIMALOFT 保暖外套（男）",
+   "color": "螢光綠 NEON GREEN",
+   "price": 9080
+  },
+  {
+   "sku": "1BYPDSW501BK",
+   "style": "1BYPDSW501",
+   "zh": "LAYER CORDURA PRIMALOFT 保暖外套（女）",
+   "color": "黑色 BLACK",
+   "price": 9080
+  },
+  {
+   "sku": "1BYPDSW501NG",
+   "style": "1BYPDSW501",
+   "zh": "LAYER CORDURA PRIMALOFT 保暖外套（女）",
+   "color": "螢光綠 NEON GREEN",
+   "price": 9080
+  },
+  {
+   "sku": "1BYRTMW002DC",
+   "style": "1BYRTMW002",
+   "zh": "越野跑 LIGHT FLOW 短袖T恤（男）",
+   "color": "深炭灰 D/CHARCOAL",
+   "price": 2480
+  },
+  {
+   "sku": "1BYRTMW002LQ",
+   "style": "1BYRTMW002",
+   "zh": "越野跑 LIGHT FLOW 短袖T恤（男）",
+   "color": "淺水藍 L/AQUA",
+   "price": 2480
+  },
+  {
+   "sku": "1BYRTMW003C6",
+   "style": "1BYRTMW003",
+   "zh": "越野跑 FLIGHT 提花短袖T恤（男）",
+   "color": "淺可可 L/COCOA",
+   "price": 2780
+  },
+  {
+   "sku": "1BYRTMW003IV",
+   "style": "1BYRTMW003",
+   "zh": "越野跑 FLIGHT 提花短袖T恤（男）",
+   "color": "象牙白 IVORY",
+   "price": 2780
+  },
+  {
+   "sku": "1BYJKMW001DA",
+   "style": "1BYJKMW001",
+   "zh": "越野跑 LIGHT FLOW 防風外套（男）",
+   "color": "深海軍藍 D/NAVY",
+   "price": 5180
+  },
+  {
+   "sku": "1BYJKMW001FT",
+   "style": "1BYJKMW001",
+   "zh": "越野跑 LIGHT FLOW 防風外套（男）",
+   "color": "霧灰 FROST",
+   "price": 5180
+  },
+  {
+   "sku": "1BYJKMW001SB",
+   "style": "1BYJKMW001",
+   "zh": "越野跑 LIGHT FLOW 防風外套（男）",
+   "color": "天藍 SKY BLUE",
+   "price": 5180
+  },
+  {
+   "sku": "1BYJKMW002I8",
+   "style": "1BYJKMW002",
+   "zh": "越野跑 FLIGHT PERTEX 防風外套（男）",
+   "color": "火焰紅 FIERY RED",
+   "price": 7280
+  },
+  {
+   "sku": "1BYJKMW002SI",
+   "style": "1BYJKMW002",
+   "zh": "越野跑 FLIGHT PERTEX 防風外套（男）",
+   "color": "銀色 SILVER",
+   "price": 7280
+  },
+  {
+   "sku": "1BYJKMW501DA",
+   "style": "1BYJKMW501",
+   "zh": "越野跑 LIGHT FLOW 防風外套（女）",
+   "color": "深海軍藍 D/NAVY",
+   "price": 5180
+  },
+  {
+   "sku": "1BYJKMW501FT",
+   "style": "1BYJKMW501",
+   "zh": "越野跑 LIGHT FLOW 防風外套（女）",
+   "color": "霧灰 FROST",
+   "price": 5180
+  },
+  {
+   "sku": "1BYJKMW501LQ",
+   "style": "1BYJKMW501",
+   "zh": "越野跑 LIGHT FLOW 防風外套（女）",
+   "color": "淺水藍 L/AQUA",
+   "price": 5180
+  },
+  {
+   "sku": "1BYJKMW502I8",
+   "style": "1BYJKMW502",
+   "zh": "越野跑 FLIGHT PERTEX 防風外套（女）",
+   "color": "火焰紅 FIERY RED",
+   "price": 7280
+  },
+  {
+   "sku": "1BYJKMW502SI",
+   "style": "1BYJKMW502",
+   "zh": "越野跑 FLIGHT PERTEX 防風外套（女）",
+   "color": "銀色 SILVER",
+   "price": 7280
+  },
+  {
+   "sku": "1BYJKSW002DC",
+   "style": "1BYJKSW002",
+   "zh": "越野跑 FLIGHT 防水外套（男）",
+   "color": "深炭灰 D/CHARCOAL",
+   "price": 10880
+  },
+  {
+   "sku": "1BYJKSW002TU",
+   "style": "1BYJKSW002",
+   "zh": "越野跑 FLIGHT 防水外套（男）",
+   "color": "土耳其藍 TURQUOISE",
+   "price": 10880
+  },
+  {
+   "sku": "1BYJKSW501DC",
+   "style": "1BYJKSW501",
+   "zh": "越野跑 FLIGHT 防水外套（女）",
+   "color": "深炭灰 D/CHARCOAL",
+   "price": 10880
+  },
+  {
+   "sku": "1BYJKSW501TU",
+   "style": "1BYJKSW501",
+   "zh": "越野跑 FLIGHT 防水外套（女）",
+   "color": "土耳其藍 TURQUOISE",
+   "price": 10880
+  },
+  {
+   "sku": "1BYSJMW001DA",
+   "style": "1BYSJMW001",
+   "zh": "越野跑 LIGHT FLOW 運動外套（男）",
+   "color": "深海軍藍 D/NAVY",
+   "price": 5380
+  },
+  {
+   "sku": "1BYSJMW501DA",
+   "style": "1BYSJMW501",
+   "zh": "越野跑 LIGHT FLOW 運動外套（女）",
+   "color": "深海軍藍 D/NAVY",
+   "price": 5380
+  },
+  {
+   "sku": "1BYSJSW901BK",
+   "style": "1BYSJSW901",
+   "zh": "越野跑 LIGHT FLOW 梭織大學T（中性）",
+   "color": "黑色 BLACK",
+   "price": 3680
+  },
+  {
+   "sku": "1BYSJSW901DY",
+   "style": "1BYSJSW901",
+   "zh": "越野跑 LIGHT FLOW 梭織大學T（中性）",
+   "color": "深灰 D/GRAY",
+   "price": 3680
+  },
+  {
+   "sku": "1BYRTMW903BK",
+   "style": "1BYRTMW903",
+   "zh": "攀岩 可收納圓領T恤（中性）",
+   "color": "黑色 BLACK",
+   "price": 2780
+  },
+  {
+   "sku": "1BYRTMW903CV",
+   "style": "1BYRTMW903",
+   "zh": "攀岩 可收納圓領T恤（中性）",
+   "color": "鈷紫 COBALT VIOLET",
+   "price": 2780
+  },
+  {
+   "sku": "1BYJKSW003BK",
+   "style": "1BYJKSW003",
+   "zh": "基本款雨衣外套（男）",
+   "color": "黑色 BLACK",
+   "price": 8080
+  },
+  {
+   "sku": "1BYJKSW003GB",
+   "style": "1BYJKSW003",
+   "zh": "基本款雨衣外套（男）",
+   "color": "灰藍 GRAYISH BLUE",
+   "price": 8080
+  },
+  {
+   "sku": "1BYJKSW502AP",
+   "style": "1BYJKSW502",
+   "zh": "基本款雨衣外套（女）",
+   "color": "淺粉 L/PINK",
+   "price": 8080
+  },
+  {
+   "sku": "1BYJKSW502BK",
+   "style": "1BYJKSW502",
+   "zh": "基本款雨衣外套（女）",
+   "color": "黑色 BLACK",
+   "price": 8080
+  },
+  {
+   "sku": "1BYSJMW002BK",
+   "style": "1BYSJMW002",
+   "zh": "COMFY 針織套裝外套（男）",
+   "color": "黑色 BLACK",
+   "price": 4580
+  },
+  {
+   "sku": "1BYSJMW502BK",
+   "style": "1BYSJMW502",
+   "zh": "COMFY 針織套裝外套（女）",
+   "color": "黑色 BLACK",
+   "price": 4580
+  },
+  {
+   "sku": "1BYGJSW9021",
+   "style": "1BYGJSW902",
+   "zh": "DNS JAVARI GORE-TEX 3L 套頭外套（中性）",
+   "color": "鐵灰 IRON GATE",
+   "price": 12480
+  },
+  {
+   "sku": "1BYGJSW902TU",
+   "style": "1BYGJSW902",
+   "zh": "DNS JAVARI GORE-TEX 3L 套頭外套（中性）",
+   "color": "土耳其藍 TURQUOISE",
+   "price": 12480
+  },
+  {
+   "sku": "1BYPNMW901DC",
+   "style": "1BYPNMW901",
+   "zh": "可拆式寬版長褲（中性）",
+   "color": "深炭灰 D/CHARCOAL",
+   "price": 5780
+  },
+  {
+   "sku": "1BYPNMW901DX",
+   "style": "1BYPNMW901",
+   "zh": "可拆式寬版長褲（中性）",
+   "color": "深薰衣草紫 D/LAVENDER",
+   "price": 5780
+  },
+  {
+   "sku": "1BYPNSW003BK",
+   "style": "1BYPNSW003",
+   "zh": "軟殼標準版長褲（男）",
+   "color": "黑色 BLACK",
+   "price": 4280
+  },
+  {
+   "sku": "1BYPNSW503BK",
+   "style": "1BYPNSW503",
+   "zh": "軟殼標準版長褲（女）",
+   "color": "黑色 BLACK",
+   "price": 4280
+  },
+  {
+   "sku": "1BYPNMW008BH",
+   "style": "1BYPNMW008",
+   "zh": "ICE 涼感標準版長褲（男）",
+   "color": "黑炭灰 B/CHARCOAL",
+   "price": 4180
+  },
+  {
+   "sku": "1BYPNMW008BK",
+   "style": "1BYPNMW008",
+   "zh": "ICE 涼感標準版長褲（男）",
+   "color": "黑色 BLACK",
+   "price": 4180
+  },
+  {
+   "sku": "1BYPNMW008SS",
+   "style": "1BYPNMW008",
+   "zh": "ICE 涼感標準版長褲（男）",
+   "color": "銀灰 SILVER GRAY",
+   "price": 4180
+  },
+  {
+   "sku": "1BYPNMW504BK",
+   "style": "1BYPNMW504",
+   "zh": "KINETICOOL 慢跑褲（女）",
+   "color": "黑色 BLACK",
+   "price": 4280
+  },
+  {
+   "sku": "1BYPNMW504SV",
+   "style": "1BYPNMW504",
+   "zh": "KINETICOOL 慢跑褲（女）",
+   "color": "銀米 SILVER BEIGE",
+   "price": 4280
+  },
+  {
+   "sku": "1BYHPMW507DA",
+   "style": "1BYHPMW507",
+   "zh": "涼感八分褲（女）",
+   "color": "深海軍藍 D/NAVY",
+   "price": 3680
+  },
+  {
+   "sku": "1BYHPMW507OA",
+   "style": "1BYHPMW507",
+   "zh": "涼感八分褲（女）",
+   "color": "燕麥 OATMEAL",
+   "price": 3680
+  },
+  {
+   "sku": "3BYPNMW001BK",
+   "style": "3BYPNMW001",
+   "zh": "泡泡紗梭織長褲（男）",
+   "color": "黑色 BLACK",
+   "price": 3980
+  },
+  {
+   "sku": "3BYPNMW501BK",
+   "style": "3BYPNMW501",
+   "zh": "泡泡紗梭織長褲（女）",
+   "color": "黑色 BLACK",
+   "price": 3980
+  },
+  {
+   "sku": "3BYHPMW001BK",
+   "style": "3BYHPMW001",
+   "zh": "泡泡紗梭織短褲（男）",
+   "color": "黑色 BLACK",
+   "price": 2780
+  },
+  {
+   "sku": "1BYPNMW005BK",
+   "style": "1BYPNMW005",
+   "zh": "TL-3000 AIR CORDURA 標準版長褲（男）",
+   "color": "黑色 BLACK",
+   "price": 6080
+  },
+  {
+   "sku": "1BYPNMW005KG",
+   "style": "1BYPNMW005",
+   "zh": "TL-3000 AIR CORDURA 標準版長褲（男）",
+   "color": "卡其灰 K/GRAY",
+   "price": 6080
+  },
+  {
+   "sku": "1BYPNMW503BK",
+   "style": "1BYPNMW503",
+   "zh": "TL-3000 AIR CORDURA 喇叭褲（女）",
+   "color": "黑色 BLACK",
+   "price": 6080
+  },
+  {
+   "sku": "1BYPNMW503KG",
+   "style": "1BYPNMW503",
+   "zh": "TL-3000 AIR CORDURA 喇叭褲（女）",
+   "color": "卡其灰 K/GRAY",
+   "price": 6080
+  },
+  {
+   "sku": "1BYPNMW902BK",
+   "style": "1BYPNMW902",
+   "zh": "SPEED HIKER DYNEEMA 可拆式長褲（中性）",
+   "color": "黑色 BLACK",
+   "price": 7780
+  },
+  {
+   "sku": "1BYHPMW005B0",
+   "style": "1BYHPMW005",
+   "zh": "TL-2000 輕量短褲（男）",
+   "color": "灰藍 BLUE GRAY",
+   "price": 3680
+  },
+  {
+   "sku": "1BYHPMW005DY",
+   "style": "1BYHPMW005",
+   "zh": "TL-2000 輕量短褲（男）",
+   "color": "深灰 D/GRAY",
+   "price": 3680
+  },
+  {
+   "sku": "1BYHPMW008C6",
+   "style": "1BYHPMW008",
+   "zh": "SPEED HIKER 短褲（男）",
+   "color": "淺可可 L/COCOA",
+   "price": 3380
+  },
+  {
+   "sku": "1BYHPMW505BH",
+   "style": "1BYHPMW505",
+   "zh": "SPEED HIKER 短褲（女）",
+   "color": "黑炭灰 B/CHARCOAL",
+   "price": 3380
+  },
+  {
+   "sku": "1BYHPMW506BK",
+   "style": "1BYHPMW506",
+   "zh": "SPEED HIKER 百慕達短褲（款式取消）（女）",
+   "color": "黑色 BLACK",
+   "price": 3680
+  },
+  {
+   "sku": "1BYSBMW001DA",
+   "style": "1BYSBMW001",
+   "zh": "越野跑 LIGHT FLOW 運動長褲（男）",
+   "color": "深海軍藍 D/NAVY",
+   "price": 3880
+  },
+  {
+   "sku": "1BYSBMW501DA",
+   "style": "1BYSBMW501",
+   "zh": "越野跑 LIGHT FLOW 運動長褲（女）",
+   "color": "深海軍藍 D/NAVY",
+   "price": 3880
+  },
+  {
+   "sku": "1BYSBSW001BK",
+   "style": "1BYSBSW001",
+   "zh": "越野跑 LIGHT FLOW 長褲（男）",
+   "color": "黑色 BLACK",
+   "price": 3680
+  },
+  {
+   "sku": "1BYSBSW001DY",
+   "style": "1BYSBSW001",
+   "zh": "越野跑 LIGHT FLOW 長褲（男）",
+   "color": "深灰 D/GRAY",
+   "price": 3680
+  },
+  {
+   "sku": "1BYSBSW501BK",
+   "style": "1BYSBSW501",
+   "zh": "越野跑 LIGHT FLOW 長褲（女）",
+   "color": "黑色 BLACK",
+   "price": 3680
+  },
+  {
+   "sku": "1BYSBSW501DY",
+   "style": "1BYSBSW501",
+   "zh": "越野跑 LIGHT FLOW 長褲（女）",
+   "color": "深灰 D/GRAY",
+   "price": 3680
+  },
+  {
+   "sku": "1BYHPMW001C6",
+   "style": "1BYHPMW001",
+   "zh": "越野跑 FLIGHT 短褲（男）",
+   "color": "淺可可 L/COCOA",
+   "price": 3080
+  },
+  {
+   "sku": "1BYHPMW001TU",
+   "style": "1BYHPMW001",
+   "zh": "越野跑 FLIGHT 短褲（男）",
+   "color": "土耳其藍 TURQUOISE",
+   "price": 3080
+  },
+  {
+   "sku": "1BYHPMW002DC",
+   "style": "1BYHPMW002",
+   "zh": "越野跑 FLIGHT 二合一短褲（男）",
+   "color": "深炭灰 D/CHARCOAL",
+   "price": 3680
+  },
+  {
+   "sku": "1BYHPMW002I8",
+   "style": "1BYHPMW002",
+   "zh": "越野跑 FLIGHT 二合一短褲（男）",
+   "color": "火焰紅 FIERY RED",
+   "price": 3680
+  },
+  {
+   "sku": "1BYHPMW501C6",
+   "style": "1BYHPMW501",
+   "zh": "越野跑 FLIGHT 短褲（女）",
+   "color": "淺可可 L/COCOA",
+   "price": 3080
+  },
+  {
+   "sku": "1BYHPMW501TU",
+   "style": "1BYHPMW501",
+   "zh": "越野跑 FLIGHT 短褲（女）",
+   "color": "土耳其藍 TURQUOISE",
+   "price": 3080
+  },
+  {
+   "sku": "1BYHPMW502DC",
+   "style": "1BYHPMW502",
+   "zh": "越野跑 FLIGHT 二合一短褲（女）",
+   "color": "深炭灰 D/CHARCOAL",
+   "price": 3680
+  },
+  {
+   "sku": "1BYHPMW502I8",
+   "style": "1BYHPMW502",
+   "zh": "越野跑 FLIGHT 二合一短褲（女）",
+   "color": "火焰紅 FIERY RED",
+   "price": 3680
+  },
+  {
+   "sku": "1BYPNMW002BE",
+   "style": "1BYPNMW002",
+   "zh": "攀岩 HOLD MASTER 工作褲（男）",
+   "color": "米色 BEIGE",
+   "price": 5480
+  },
+  {
+   "sku": "1BYPNMW002DC",
+   "style": "1BYPNMW002",
+   "zh": "攀岩 HOLD MASTER 工作褲（男）",
+   "color": "深炭灰 D/CHARCOAL",
+   "price": 5480
+  },
+  {
+   "sku": "1BYHPMW004BK",
+   "style": "1BYHPMW004",
+   "zh": "攀岩 機能短褲（男）",
+   "color": "黑色 BLACK",
+   "price": 3680
+  },
+  {
+   "sku": "1BYHPMW503BK",
+   "style": "1BYHPMW503",
+   "zh": "攀岩 機能短褲（女）",
+   "color": "黑色 BLACK",
+   "price": 3680
+  },
+  {
+   "sku": "1BYSBMW002BK",
+   "style": "1BYSBMW002",
+   "zh": "COMFY 針織套裝長褲（男）",
+   "color": "黑色 BLACK",
+   "price": 3680
+  },
+  {
+   "sku": "1BYSBMW502BK",
+   "style": "1BYSBMW502",
+   "zh": "COMFY 針織套裝長褲（女）",
+   "color": "黑色 BLACK",
+   "price": 3680
+  },
+  {
+   "sku": "1BYPNSW5061",
+   "style": "1BYPNSW506",
+   "zh": "DNS LUNAG G2 GORE-TEX 長褲（女）",
+   "color": "鐵灰 IRON GATE",
+   "price": 12480
+  },
+  {
+   "sku": "1BYETMW004BK",
+   "style": "1BYETMW004",
+   "zh": "ICE 涼感高領長袖排汗衣（男）",
+   "color": "黑色 BLACK",
+   "price": 1780
+  },
+  {
+   "sku": "1BYETMW004WH",
+   "style": "1BYETMW004",
+   "zh": "ICE 涼感高領長袖排汗衣（男）",
+   "color": "白色 WHITE",
+   "price": 1780
+  },
+  {
+   "sku": "1BYETMW503BK",
+   "style": "1BYETMW503",
+   "zh": "ICE 涼感高領長袖排汗衣（女）",
+   "color": "黑色 BLACK",
+   "price": 1780
+  },
+  {
+   "sku": "1BYETMW503LQ",
+   "style": "1BYETMW503",
+   "zh": "ICE 涼感高領長袖排汗衣（女）",
+   "color": "淺水藍 L/AQUA",
+   "price": 1780
+  },
+  {
+   "sku": "1BYETMW503WH",
+   "style": "1BYETMW503",
+   "zh": "ICE 涼感高領長袖排汗衣（女）",
+   "color": "白色 WHITE",
+   "price": 1780
+  },
+  {
+   "sku": "1BYETMW504BK",
+   "style": "1BYETMW504",
+   "zh": "ICE 涼感圓領長袖排汗衣（女）",
+   "color": "黑色 BLACK",
+   "price": 1780
+  },
+  {
+   "sku": "1BYETMW504LQ",
+   "style": "1BYETMW504",
+   "zh": "ICE 涼感圓領長袖排汗衣（女）",
+   "color": "淺水藍 L/AQUA",
+   "price": 1780
+  },
+  {
+   "sku": "1BYETMW504WH",
+   "style": "1BYETMW504",
+   "zh": "ICE 涼感圓領長袖排汗衣（女）",
+   "color": "白色 WHITE",
+   "price": 1780
+  },
+  {
+   "sku": "1BYETMW505EC",
+   "style": "1BYETMW505",
+   "zh": "花卉高領長袖排汗衣（女）",
+   "color": "本白 ECRU",
+   "price": 2080
+  },
+  {
+   "sku": "1BYETMW505GB",
+   "style": "1BYETMW505",
+   "zh": "花卉高領長袖排汗衣（女）",
+   "color": "灰藍 GRAYISH BLUE",
+   "price": 2080
+  },
+  {
+   "sku": "2BYGVMW902CH",
+   "style": "2BYGVMW902",
+   "zh": "AIR DOT 長指手套",
+   "color": "炭灰 CHARCOAL",
+   "price": 1480
+  },
+  {
+   "sku": "2BYGVMW905CH",
+   "style": "2BYGVMW905",
+   "zh": "AIR DOT 半指手套",
+   "color": "炭灰 CHARCOAL",
+   "price": 1280
+  },
+  {
+   "sku": "2BYGVMW906AP",
+   "style": "2BYGVMW906",
+   "zh": "網眼半指手套",
+   "color": "淺粉 L/PINK",
+   "price": 1280
+  },
+  {
+   "sku": "2BYHTMW501LK",
+   "style": "2BYHTMW501",
+   "zh": "女款 UV防曬帽",
+   "color": "淺卡其 L/KHAKI",
+   "price": 2380
+  },
+  {
+   "sku": "2BYHTMW903CH",
+   "style": "2BYHTMW903",
+   "zh": "AIR DOT 遮陽帽",
+   "color": "炭灰 CHARCOAL",
+   "price": 1380
+  },
+  {
+   "sku": "2BYHTXW501AP",
+   "style": "2BYHTXW501",
+   "zh": "女款 馬尾帽",
+   "color": "淺粉 L/PINK",
+   "price": 2080
+  },
+  {
+   "sku": "2BYHTXW907CH",
+   "style": "2BYHTXW907",
+   "zh": "AIR DOT 輕量棒球帽",
+   "color": "炭灰 CHARCOAL",
+   "price": 1480
+  },
+  {
+   "sku": "2BYHTXW907EC",
+   "style": "2BYHTXW907",
+   "zh": "AIR DOT 輕量棒球帽",
+   "color": "本白 ECRU",
+   "price": 1480
+  },
+  {
+   "sku": "2BYXXMW908TP",
+   "style": "2BYXXMW908",
+   "zh": "BERMUDA 圍巾",
+   "color": "灰褐 TAUPE",
+   "price": 1180
+  },
+  {
+   "sku": "2BYXXXW901XX",
+   "style": "2BYXXXW901",
+   "zh": "YAK 腰帶",
+   "color": "기타3",
+   "price": 1480
+  },
+  {
+   "sku": "2BYXXXW905XX",
+   "style": "2BYXXXW905",
+   "zh": "防熊鈴",
+   "color": "기타3",
+   "price": 440
+  },
+  {
+   "sku": "2BYXXXW906XX",
+   "style": "2BYXXXW906",
+   "zh": "髕骨護帶",
+   "color": "기타3",
+   "price": 1280
+  },
+  {
+   "sku": "2BYXXXW907BK",
+   "style": "2BYXXXW907",
+   "zh": "護膝（左）",
+   "color": "黑色 BLACK",
+   "price": 1280
+  },
+  {
+   "sku": "2BYXXXW908BK",
+   "style": "2BYXXXW908",
+   "zh": "護膝（右）",
+   "color": "黑色 BLACK",
+   "price": 1280
+  },
+  {
+   "sku": "2BYXXXW909XX",
+   "style": "2BYXXXW909",
+   "zh": "三折傘",
+   "color": "기타3",
+   "price": 1480
+  },
+  {
+   "sku": "2BYXXXW910BK",
+   "style": "2BYXXXW910",
+   "zh": "長柄傘",
+   "color": "黑色 BLACK",
+   "price": 1980
+  },
+  {
+   "sku": "2BYXXXW912XX",
+   "style": "2BYXXXW912",
+   "zh": "YAK 迷你露營椅",
+   "color": "기타3",
+   "price": 1780
+  },
+  {
+   "sku": "2BYSGXW901XX",
+   "style": "2BYSGXW901",
+   "zh": "全框太陽眼鏡",
+   "color": "기타3",
+   "price": 4680
+  },
+  {
+   "sku": "2BYSGXW902XX",
+   "style": "2BYSGXW902",
+   "zh": "無框太陽眼鏡",
+   "color": "기타3",
+   "price": 4080
+  },
+  {
+   "sku": "2BYSGXW903XX",
+   "style": "2BYSGXW903",
+   "zh": "折疊式太陽眼鏡",
+   "color": "기타3",
+   "price": 4080
+  },
+  {
+   "sku": "2BYABXW902CH",
+   "style": "2BYABXW902",
+   "zh": "TRICK 腰包",
+   "color": "炭灰 CHARCOAL",
+   "price": 5280
+  },
+  {
+   "sku": "2BYKSXW902BK",
+   "style": "2BYKSXW902",
+   "zh": "COLLINE 20L 背包（待確認是否生產）",
+   "color": "黑色 BLACK",
+   "price": 4080
+  },
+  {
+   "sku": "2BYKSXW902DG",
+   "style": "2BYKSXW902",
+   "zh": "COLLINE 20L 背包（待確認是否生產）",
+   "color": "深綠 D/GREEN",
+   "price": 4080
+  },
+  {
+   "sku": "2BYKSXW904GP",
+   "style": "2BYKSXW904",
+   "zh": "MODELO LT 24L 背包",
+   "color": "灰粉 GRAYISH PINK",
+   "price": 5280
+  },
+  {
+   "sku": "2BYKSXW911DB",
+   "style": "2BYKSXW911",
+   "zh": "COLLINE LT 20L 背包",
+   "color": "深藍 D/BLUE",
+   "price": 4080
+  },
+  {
+   "sku": "2BYKSXW912SS",
+   "style": "2BYKSXW912",
+   "zh": "背心式背包 FL 18L",
+   "color": "銀灰 SILVER GRAY",
+   "price": 4980
+  },
+  {
+   "sku": "2BYKSXW916BK",
+   "style": "2BYKSXW916",
+   "zh": "DELTA 70L 背包",
+   "color": "黑色 BLACK",
+   "price": 14580
+  },
+  {
+   "sku": "2BYKSXW917BK",
+   "style": "2BYKSXW917",
+   "zh": "TRACKER 30L 背包",
+   "color": "黑色 BLACK",
+   "price": 6380
+  },
+  {
+   "sku": "2BYKSXW917GR",
+   "style": "2BYKSXW917",
+   "zh": "TRACKER 30L 背包",
+   "color": "綠色 GREEN",
+   "price": 6380
+  },
+  {
+   "sku": "2BYKSXW918BK",
+   "style": "2BYKSXW918",
+   "zh": "TRACKER 20L 背包",
+   "color": "黑色 BLACK",
+   "price": 5880
+  },
+  {
+   "sku": "2BYKSXW918GR",
+   "style": "2BYKSXW918",
+   "zh": "TRACKER 20L 背包",
+   "color": "綠色 GREEN",
+   "price": 5880
+  },
+  {
+   "sku": "2BYKSXW919BK",
+   "style": "2BYKSXW919",
+   "zh": "KARIN 15L 背包",
+   "color": "黑色 BLACK",
+   "price": 4080
+  },
+  {
+   "sku": "2BYKSXW919GR",
+   "style": "2BYKSXW919",
+   "zh": "KARIN 15L 背包",
+   "color": "綠色 GREEN",
+   "price": 4080
+  },
+  {
+   "sku": "2BYLTXW901XX",
+   "style": "2BYLTXW901",
+   "zh": "露營燈 400",
+   "color": "기타3",
+   "price": 1780
+  },
+  {
+   "sku": "2BYLTXW902XX",
+   "style": "2BYLTXW902",
+   "zh": "輕量露營燈",
+   "color": "기타3",
+   "price": 1780
+  },
+  {
+   "sku": "2BYSTXW904BK",
+   "style": "2BYSTXW904",
+   "zh": "五節折疊杜拉鋁登山杖組 120",
+   "color": "黑色 BLACK",
+   "price": 4980
+  },
+  {
+   "sku": "2BYSTXW905BK",
+   "style": "2BYSTXW905",
+   "zh": "五節折疊杜拉鋁登山杖組 130",
+   "color": "黑色 BLACK",
+   "price": 4980
+  },
+  {
+   "sku": "1BYETMW001C6",
+   "style": "1BYETMW001",
+   "zh": "越野跑 FLIGHT 提花背心（男）",
+   "color": "淺可可 L/COCOA",
+   "price": 2780
+  },
+  {
+   "sku": "1BYETMW001TU",
+   "style": "1BYETMW001",
+   "zh": "越野跑 FLIGHT 提花背心（男）",
+   "color": "土耳其藍 TURQUOISE",
+   "price": 2780
+  },
+  {
+   "sku": "1BYETMW501C6",
+   "style": "1BYETMW501",
+   "zh": "越野跑 FLIGHT 提花背心（女）",
+   "color": "淺可可 L/COCOA",
+   "price": 2780
+  },
+  {
+   "sku": "1BYETMW501IV",
+   "style": "1BYETMW501",
+   "zh": "越野跑 FLIGHT 提花背心（女）",
+   "color": "象牙白 IVORY",
+   "price": 2780
+  },
+  {
+   "sku": "2BYABXW913DC",
+   "style": "2BYABXW913",
+   "zh": "越野跑 登山杖收納袋",
+   "color": "深炭灰 D/CHARCOAL",
+   "price": 1480
+  },
+  {
+   "sku": "2BYKSXW921DC",
+   "style": "2BYKSXW921",
+   "zh": "越野跑背心包 DASH 5",
+   "color": "深炭灰 D/CHARCOAL",
+   "price": 5280
+  },
+  {
+   "sku": "2BYKSXW922DC",
+   "style": "2BYKSXW922",
+   "zh": "越野跑背心包 DASH 2",
+   "color": "深炭灰 D/CHARCOAL",
+   "price": 3480
+  },
+  {
+   "sku": "2BYKSXW922I8",
+   "style": "2BYKSXW922",
+   "zh": "越野跑背心包 DASH 2",
+   "color": "火焰紅 FIERY RED",
+   "price": 3480
+  },
+  {
+   "sku": "2BYXXXW911XX",
+   "style": "2BYXXXW911",
+   "zh": "軟式水壺",
+   "color": "기타3",
+   "price": 940
+  },
+  {
+   "sku": "2BYSCXW905AQ",
+   "style": "2BYSCXW905",
+   "zh": "DASH 中筒襪",
+   "color": "水藍 AQUA BLUE",
+   "price": 540
+  },
+  {
+   "sku": "1BYETMW002BK",
+   "style": "1BYETMW002",
+   "zh": "攀岩 機能無袖上衣（男）",
+   "color": "黑色 BLACK",
+   "price": 2480
+  },
+  {
+   "sku": "1BYETMW502BK",
+   "style": "1BYETMW502",
+   "zh": "攀岩 機能無袖上衣（女）",
+   "color": "黑色 BLACK",
+   "price": 2480
+  },
+  {
+   "sku": "1BYETMW901C6",
+   "style": "1BYETMW901",
+   "zh": "攀岩 CREW 無袖上衣（中性）",
+   "color": "淺可可 L/COCOA",
+   "price": 1780
+  },
+  {
+   "sku": "1BYETMW901MI",
+   "style": "1BYETMW901",
+   "zh": "攀岩 CREW 無袖上衣（中性）",
+   "color": "薄荷綠 MINT",
+   "price": 1780
+  },
+  {
+   "sku": "2BYABXW903WH",
+   "style": "2BYABXW903",
+   "zh": "DNS 收納包 S",
+   "color": "白色 WHITE",
+   "price": 2780
+  },
+  {
+   "sku": "2BYABXW904WH",
+   "style": "2BYABXW904",
+   "zh": "DNS 收納包 L",
+   "color": "白色 WHITE",
+   "price": 3080
+  },
+  {
+   "sku": "2BYKSXW914WH",
+   "style": "2BYKSXW914",
+   "zh": "DNS SL50 背包",
+   "color": "白色 WHITE",
+   "price": 18380
+  },
+  {
+   "sku": "2BYKSXW9150",
+   "style": "2BYKSXW915",
+   "zh": "DNS UL30 背包",
+   "color": "深黑 BLACK BEAUTY",
+   "price": 18380
+  },
+  {
+   "sku": "2BYKSXW925CH",
+   "style": "2BYKSXW925",
+   "zh": "BCC Stone Crew 後背包 27L",
+   "color": "炭灰 CHARCOAL",
+   "price": 4680
+  },
+  {
+   "sku": "2BYKSXW926CV",
+   "style": "2BYKSXW926",
+   "zh": "BCC 輕量後背包",
+   "color": "鈷紫 COBALT VIOLET",
+   "price": 3480
+  },
+  {
+   "sku": "ABYSHXW504CR",
+   "style": "ABYSHXW504",
+   "zh": "HYPER PULSE 2 D GORE-TEX 健行鞋（女）",
+   "color": "珊瑚 CORAL",
+   "price": 8380
+  }
+ ],
+ "imgadded": [
+  "1BYRTMW907LG",
+  "1BYRTMW907KH",
+  "1BYRTMW907DA",
+  "1BYPNMW001DM",
+  "1BYYSMW001DO",
+  "1BYYSMW001SB",
+  "1BYYSMW001NA",
+  "1BYRTMW905WH",
+  "1BYRTMW905YE",
+  "1BYRTMW905BX",
+  "1BYRTMW905BK",
+  "1BYJKSW010TU",
+  "1BYZTSW004NA",
+  "1BYRTMW004BK",
+  "2BYKSXW907TU",
+  "2BYKSXW908CH",
+  "2BYKSXW908I8",
+  "2BYKSXW905BK",
+  "2BYKSXW905DG",
+  "2BYKSXW905PU",
+  "2BYKSXW501BK",
+  "2BYKSXW909DK",
+  "2BYKSXW903BK",
+  "2BYKSXW903DG",
+  "2BYKSXW903SV",
+  "2BYKSXW904BK",
+  "2BYKSXW904DG",
+  "2BYKSXW901BK",
+  "2BYKSXW901DG",
+  "2BYKSXW910BK",
+  "2BYKSXW910SI",
+  "2BYKSXW911BK",
+  "2BYKSXW911SI",
+  "2BYKSXW912BK",
+  "2BYABXW905BK",
+  "2BYABXW905DG",
+  "2BYABXW909BK",
+  "2BYABXW909SI",
+  "2BYABXW906BK",
+  "2BYABXW906SI",
+  "2BYABXW910BK",
+  "2BYABXW910DG",
+  "2BYKSXW921I8",
+  "2BYABXW913I8",
+  "2BYABXW914BK",
+  "2BYABXW912DC",
+  "2BYKSXW925BK",
+  "2BYKSXW926BK",
+  "2BYKSXW926MI",
+  "2BYHTXW901BK",
+  "2BYHTXW901DG",
+  "2BYHTXW901EC",
+  "2BYHTXW902BK",
+  "2BYHTXW902BH",
+  "2BYHTXW904BK",
+  "2BYHTXW904TE",
+  "2BYHTXW904SV",
+  "2BYHTXW906BK",
+  "2BYHTXW906BH",
+  "2BYHTMW901BH",
+  "2BYHTMW901KN",
+  "2BYHTMW902BK",
+  "2BYHTMW902LM",
+  "2BYHTMW902C6",
+  "2BYHTXW908SI",
+  "2BYHTXW908BK",
+  "2BYHTXW909BK",
+  "2BYHTXW909SV",
+  "2BYHTXW910DA",
+  "2BYHTXW910K4",
+  "2BYHTXW911BK",
+  "2BYHTXW911GB",
+  "2BYHTMW904SV",
+  "2BYHTMW904DK",
+  "2BYHTMW905SS",
+  "2BYHTMW905BK",
+  "2BYHTMW906DK",
+  "2BYHTMW906SV",
+  "2BYHTMW501AP",
+  "2BYHTXW501LE",
+  "2BYHTMW908CH",
+  "2BYHTMW908GY",
+  "2BYHTMW910GG",
+  "2BYHTMW910CH",
+  "2BYHTMW911BK",
+  "2BYHTMW911B0",
+  "2BYHTXW915LE",
+  "2BYHTXW915BK",
+  "2BYGVMW901BK",
+  "2BYGVMW901SI",
+  "2BYGVMW902EC",
+  "2BYGVMW902NA",
+  "2BYGVMW903NA",
+  "2BYGVMW903SS",
+  "2BYGVMW903LO",
+  "2BYGVMW904BK",
+  "2BYGVMW904SI",
+  "2BYGVMW906NA",
+  "2BYGVMW906SS",
+  "2BYXXMW901GB",
+  "2BYXXMW901BK",
+  "2BYXXMW902WH",
+  "2BYXXMW902BK",
+  "2BYXXMW903BK",
+  "2BYXXMW903WH",
+  "2BYXXMW903LT",
+  "2BYXXMW904BK",
+  "2BYXXMW904WH",
+  "2BYXXMW906GB",
+  "2BYXXMW906BK",
+  "2BYXXMW906LD",
+  "2BYXXMW907BK",
+  "2BYXXMW907SI",
+  "2BYXXMW908BK",
+  "2BYXXXW902LM",
+  "2BYXXXW902PI",
+  "2BYSCXW902EC",
+  "2BYSCXW902AP",
+  "2BYSCXW902GB",
+  "2BYSCXW902LM",
+  "2BYSCXW902BK",
+  "2BYSCXW904TU",
+  "2BYSCXW904RE",
+  "2BYSCXW905WH",
+  "2BYSCXW905C6",
+  "2BYSCXW906XX",
+  "2BYSCXW907XX",
+  "2BYSCXW909BH",
+  "2BYSCXW909MG",
+  "2BYSCXW909WH",
+  "2BYSCXW910BK",
+  "2BYSCXW910WH",
+  "2BYSTXW901BK",
+  "2BYSTXW901WH",
+  "2BYSTXW902LK",
+  "2BYSTXW903NA",
+  "2BYSTXW904SI",
+  "2BYSTXW905SI",
+  "2BYSTXW906DC",
+  "2BYSTXW907DC"
+ ]
+}
