@@ -75,6 +75,17 @@ def put_img(row):
     return h
 items, report = [], {'kept': [], 'newcolor': [], 'newstyle': [], 'skipped': [], 'dropped': [], 'imgadded': []}
 seen = set()
+# 2026-12-18：原廠表尺寸寫「컬러확인」或空白時，用同款其他顏色的尺寸；整款都沒有就用下面的補值（同類款的尺寸段）
+SZ_FIX = {'1BYZTMW502': '90, 95, 100, 105'}   # 女款拉鍊T：原表三色都沒填，比照其他女款拉鍊T
+GEN_FIX = {'9BYPDSW003': 'WOMEN'}              # 原表性別寫 MEN，但品名 #2、尺寸 160–175 是女款
+_sib = {}
+for _f in F:
+    if _f['SIZE RANGE'] not in (None, '', '컬러확인'): _sib.setdefault(_f['STYLE CODE'], _f['SIZE RANGE'])
+for _f in F:
+    if _f['SIZE RANGE'] in (None, '', '컬러확인') and _f['STYLE CODE'] and str(_f.get('CATEGORY2')) != 'TREKKING POLES':
+        _v = SZ_FIX.get(_f['STYLE CODE']) or _sib.get(_f['STYLE CODE'])
+        if _v: _f['SIZE RANGE'] = _v
+    if _f['STYLE CODE'] in GEN_FIX: _f['GENDER'] = GEN_FIX[_f['STYLE CODE']]
 for f in F:
     sku, sty = str(f['CODE&COLOR']), f['STYLE CODE']
     if not sty or sty in (0, '0') or sku in seen:
