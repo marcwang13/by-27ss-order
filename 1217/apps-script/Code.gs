@@ -1,12 +1,15 @@
 /**
- * BLACK YAK 27SS 線上訂貨（原廠 12.17 新版，網站 by-27ss-order/1217/）：收單程式（Google Apps Script，綁在 Google 試算表上）
+ * BLACK YAK 27SS 經銷訂貨（原廠 12.17 版，網站 by-27ss-order/1217/，DSTC 架構）：收單程式（Google Apps Script，綁在 Google 試算表上）
  *
- * 安裝：
- * 1. 新增一個 Google 試算表 → 選單「擴充功能」→「Apps Script」
+ * 安裝（2026-12-17 建在系統帳號 emerswhlsystem.marc@gmail.com 名下）：
+ * 1. 新增 Google 試算表「BLACK YAK 27SS 線上訂單（12.17 新版）」→ 選單「擴充功能」→「Apps Script」
  * 2. 把這個檔案的內容整份貼上取代原本的程式碼，儲存
  * 3. 右上「部署」→「新增部署作業」→ 類型選「網頁應用程式」
  *    執行身分：我；誰可以存取：所有人 → 部署 → 依畫面授權
- * 4. 複製「網頁應用程式網址」，貼到網站的 config.js 的 SUBMIT_URL
+ * 4. 複製「網頁應用程式網址」（…/exec），貼到網站的 config.js 的 SUBMIT_URL
+ * 指令碼屬性：都不用手動設（同 DSTC／WAAC）。AUTH_SECRET 第一次寄驗證碼時自動產生；
+ *   PREORDER_SSO_SECRET 沒設時訂單彙整票券改請 Early Buy 收單程式代驗（SSO_PROXY_URL）；ADMIN_KEY 沒設＝舊的 key 管理入口關閉。
+ *   測試期間可加 NOTIFY_TO_TEST（例：系統信箱），內部通知信改寄這裡、不寄會員群組；測完刪掉這個屬性即恢復寄 NOTIFY_TO。
  *
  * 每張訂單會寫入兩個分頁：
  * - 訂單：一張單一列（同一個訂單編號再次送出會覆蓋舊資料）
@@ -31,12 +34,11 @@
  */
 
 const LOGO_URL = 'https://emerswhl-restock.surge.sh/brand/logo-full.png';
-const NOTIFY_TO = 'emerswhl-members@googlegroups.com';   // 11/11 起寄 EMERS WHL 會員群組（所有會員，排除只有體系權限）
+const NOTIFY_TO = 'emerswhl-members@googlegroups.com';   // 系統帳號名下，寄 EMERS WHL 會員群組（同舊 BLACK YAK 27SS）
 const REPLY_TO = 'emerswhlsystem.marc@gmail.com';   // 客人回信寄到系統信箱（群組只有系統能發文，不能當回信地址）
 
-const SHOW_PRICE = true; // 台灣售價已確定（2026/11/12），通知信與 Excel 顯示金額
 const ORDER_HEAD = ['送出時間', '訂單編號', '經銷商／店名', '聯絡人', '電話', 'Email', '訂單備註', '款色數', '件數', '零售金額', '分店數', '分店', '狀態', '帳號 Email', '最後修改'];
-const LINE_HEAD = ['送出時間', '訂單編號', '經銷商／店名', '分店', '分頁', '月份', '款號', '色碼 SKU', '英文品名', '中文品名', '顏色', '尺寸', '數量', '台灣建議售價', '零售金額', '上市月'];
+const LINE_HEAD = ['送出時間', '訂單編號', '經銷商／店名', '分店', '分頁', '到倉日期', '款號', '色碼 SKU', '英文品名', '中文品名', '顏色', '尺寸', '數量', '建議售價(NT$)', '零售金額'];
 
 // 管理者金鑰存在「專案設定 → 指令碼屬性」的 ADMIN_KEY（不寫在程式裡）
 function adminOk_(key) {
@@ -46,8 +48,21 @@ function adminOk_(key) {
 // 會員票券（內部站核發）。密鑰只在指令碼屬性 PREORDER_SSO_SECRET，與帳號後台同一組，不寫在這裡。
 function ssoPad_(s){ const m = s.length % 4; return m ? s + '===='.slice(m) : s; }
 function ssoB64_(data){ return Utilities.base64EncodeWebSafe(data).replace(/=+$/, ''); }
+// 沒設 PREORDER_SSO_SECRET 時，改請 Early Buy 收單程式（同一組密鑰）代為驗票，密鑰不用複製到這裡
+const SSO_PROXY_URL = 'https://script.google.com/macros/s/AKfycbzsqRbmJYu8EsA6bD4E7uGDt8gIIdAiMv0ifNaPvfeZN_iuPxt4hNYyo0M0y-_UGbK_ng/exec';
+function memberViaProxy_(ticket){
+  const c = CacheService.getScriptCache(), ck = 'sso:' + Utilities.base64EncodeWebSafe(Utilities.computeDigest(Utilities.DigestAlgorithm.SHA_256, ticket));
+  if (c.get(ck) === '1') return true;
+  try {
+    const r = UrlFetchApp.fetch(SSO_PROXY_URL, { method: 'post', contentType: 'text/plain;charset=utf-8', payload: JSON.stringify({ action: 'member', ticket: ticket }), muteHttpExceptions: true, followRedirects: true });
+    const ok = !!(JSON.parse(r.getContentText()) || {}).ok;
+    if (ok) c.put(ck, '1', 300);
+    return ok;
+  } catch (err) { return false; }
+}
 function memberOk_(ticket){
   const secret = PropertiesService.getScriptProperties().getProperty('PREORDER_SSO_SECRET');
+  if (!secret && ticket) return memberViaProxy_(String(ticket));
   ticket = String(ticket || '');
   const i = ticket.lastIndexOf('.');
   if (!secret || i < 1) return false;
@@ -71,7 +86,7 @@ function doGet(e) {
     if (!adminOk_(p.key)) return json_({ error: 'forbidden' });
     return json_({ orders: listOrders_(SpreadsheetApp.getActiveSpreadsheet()) });
   }
-  return ContentService.createTextOutput('BLACK YAK 27SS 12.17 新版收單程式運作中');
+  return ContentService.createTextOutput('BLACK YAK 27SS 經銷訂貨 收單程式 v3 運作中');
 }
 
 function json_(o) {
@@ -88,7 +103,7 @@ function listOrders_(ss) {
   const byOid = {};
   (ln < 2 ? [] : ls.getRange(2, 1, ln - 1, LINE_HEAD.length).getValues()).forEach(r => {
     (byOid[String(r[1])] = byOid[String(r[1])] || []).push({ branch: String(r[3] || ''), sheet: r[4], mon: r[5], style: r[6], sku: r[7], en: r[8], zh: r[9],
-      color: r[10], size: String(r[11]), qty: Number(r[12] || 0), price: Number(r[13] || 0), launch: String(r[15] || '') });
+      color: r[10], size: String(r[11]), qty: Number(r[12] || 0), price: Number(r[13] || 0) });
   });
   return os.getRange(2, 1, on - 1, ORDER_HEAD.length).getValues().filter(o => o[1]).map(o => ({
     oid: String(o[1]), submittedAt: iso(o[0]), store: String(o[2] || ''), contact: String(o[3] || ''), phone: String(o[4] || ''),
@@ -131,7 +146,7 @@ function doPost(e) {
     if (d && d.action === 'list') { if (!staffOk_(d)) return out_(JSON.stringify({ error: 'forbidden' })); return out_(JSON.stringify({ orders: listOrders_(SpreadsheetApp.getActiveSpreadsheet()) })); }
     if (d && d.action === 'admin_delete' && d.oid) return out_(staffOk_(d) ? cancel_(SpreadsheetApp.getActiveSpreadsheet(), String(d.oid), '', true) : 'forbidden');
     if (d && d.action === 'status' && d.oid) return out_(staffOk_(d) ? setStatus_(SpreadsheetApp.getActiveSpreadsheet(), String(d.oid), String(d.status || '已確認')) : 'forbidden');
-    // 從舊系統轉單（不寄信）：保留原訂單編號、送出時間、帳號 Email、狀態
+    // 從舊 27SS 系統轉單（不寄信）：保留原訂單編號、送出時間、帳號 Email、狀態
     if (d && d.action === 'admin_import') {
       if (!staffOk_(d)) return out_('forbidden');
       if (!d.oid || !Array.isArray(d.lines)) return out_('invalid');
@@ -189,7 +204,7 @@ function saveOrder_(ss, d, acct, byAdmin, silent) {
   const push = (branch, l, qty) => {
     const x = info[l.k] || l;
     rows.push([t, d.oid, d.store || '', branch, x.sheet || '', x.mon || '', x.style || '', x.sku || '', x.en || '', x.zh || '', x.color || '',
-      l.size, qty, x.price || 0, qty * (x.price || 0), x.launch || '']);
+      l.size, qty, x.price || 0, qty * (x.price || 0)]);
   };
   if (branches.length) {
     branches.forEach(b => (b.lines || []).forEach(l => push(b.name, l, l.qty)));
@@ -203,7 +218,7 @@ function saveOrder_(ss, d, acct, byAdmin, silent) {
   } catch (err) { console.error('order tab failed: ' + err); }
   d.account = acct;
   let att = null;
-  try { if (d._xlsx) att = Utilities.newBlob(Utilities.base64Decode(d._xlsx), 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet', String(d._xlsxName || ('BLACKYAK_27SS_訂單本_' + d.oid + '.xlsx'))); } catch (err) { console.error('xlsx decode failed: ' + err); }
+  try { if (d._xlsx) att = Utilities.newBlob(Utilities.base64Decode(d._xlsx), 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet', String(d._xlsxName || ('BLACKYAK_27SS_1217_訂單本_' + d.oid + '.xlsx'))); } catch (err) { console.error('xlsx decode failed: ' + err); }
   if (silent) {
     // 轉單：不寄信
   } else if (byAdmin) {
@@ -220,11 +235,11 @@ function sheet_(ss, name, head) {
   let sh = ss.getSheetByName(name);
   if (!sh) {
     sh = ss.insertSheet(name);
-    sh.getRange(1, 1, 1, head.length).setValues([head]).setFontWeight('bold').setBackground('#141414').setFontColor('#ffffff');
+    sh.getRange(1, 1, 1, head.length).setValues([head]).setFontWeight('bold').setBackground('#111111').setFontColor('#ffffff');
     sh.setFrozenRows(1);
   } else if (sh.getLastColumn() < head.length) {
     const from = sh.getLastColumn() + 1;
-    sh.getRange(1, from, 1, head.length - from + 1).setValues([head.slice(from - 1)]).setFontWeight('bold').setBackground('#141414').setFontColor('#ffffff');
+    sh.getRange(1, from, 1, head.length - from + 1).setValues([head.slice(from - 1)]).setFontWeight('bold').setBackground('#111111').setFontColor('#ffffff');
   }
   return sh;
 }
@@ -253,7 +268,8 @@ function removeOid_(sh, oid) {
 }
 
 // ── 每張訂單一個分頁（分頁名＝經銷商／店名）──────────────────────────
-const SIZE_ORDER = ['XXS', 'XS', 'S', 'M', 'L', 'XL', '2XL', 'XXL', '3XL', '4XL', 'FREE', 'FREE SIZE', 'F'];
+// BLACK YAK 尺寸順序：字母在前，數字照大小排（sizeCmp_ 數字分組），配件 F 最後
+const SIZE_ORDER = ['XS', 'S', 'M', 'L', 'XL', '2XL', '3XL'];
 const RESERVED_TABS = ['訂單', '明細', '_紀錄'];
 
 function sizeCmp_(a, b) {
@@ -286,7 +302,7 @@ function tabName_(ss, log, oid, store) {
   return name;
 }
 
-// rows 欄位同 LINE_HEAD：0時間 1編號 2店名 3分店 4分頁 5月份 6款號 7SKU 8英文 9中文 10顏色 11尺寸 12數量 13售價 14金額 15上市月
+// rows 欄位同 LINE_HEAD：0時間 1編號 2店名 3分店 4分頁 5Drop 6款號 7SKU 8英文 9中文 10顏色 11尺寸 12數量 13售價 14金額
 function writeOrderTab_(ss, log, oid, m, rows) {
   const name = tabName_(ss, log, oid, m.store);
   const sh = ss.getSheetByName(name) || ss.insertSheet(name, ss.getNumSheets());
@@ -306,26 +322,26 @@ function writeOrderTab_(ss, log, oid, m, rows) {
   const hasBranch = rows.some(r => r[3]);
 
   const info = [
-    ['BLACK YAK 27SS 訂單', ''],
+    ['BLACK YAK 27SS 經銷訂貨 訂單', ''],
     ['訂單編號', oid],
     ['送出時間', m.t || ''],
     ['經銷商／店名', m.store || ''],
     ['聯絡人', [m.contact, m.phone, m.email].filter(Boolean).join('  ')],
     ['分店', m.branches || ''],
     ['備註', m.note || ''],
-    ['合計', `${m.styles || order.length} 款色、${m.qty || 0} 件` + (SHOW_PRICE ? `、零售金額 NT$${Number(m.amount || 0).toLocaleString('en-US')}` : '')],
+    ['合計', `${m.styles || order.length} 款色、${m.qty || 0} 件（台灣定價待定）`],
     ['狀態', m.status || ''],
   ];
   sh.getRange(1, 1, info.length, 2).setValues(info);
-  sh.getRange(1, 1).setFontSize(14).setFontWeight('bold').setFontColor('#141414');
+  sh.getRange(1, 1).setFontSize(14).setFontWeight('bold').setFontColor('#111111');
   sh.getRange(2, 1, info.length - 1, 1).setFontColor('#666666');
   sh.getRange(8, 2).setFontWeight('bold');
 
   const top = info.length + 2;
-  const head = (hasBranch ? ['分店'] : []).concat(['分頁', '月份', '上市月', '款號', '色碼 SKU', '中文品名', '英文品名', '顏色'], sizes, ['件數', '台灣建議售價', '零售金額']);
+  const head = (hasBranch ? ['分店'] : []).concat(['分頁', '到倉日期', '款號', '色碼 SKU', '中文品名', '英文品名', '顏色'], sizes, ['件數', '建議售價(NT$)', '零售金額']);
   const body = order.map(k => {
     const g = groups[k], r = g.r;
-    return (hasBranch ? [r[3]] : []).concat([r[4], r[5], r[15] || '', r[6], r[7], r[9], r[8], r[10]], sizes.map(s => g.q[s] || ''), [g.qty, r[13], g.amt]);
+    return (hasBranch ? [r[3]] : []).concat([r[4], r[5], r[6], r[7], r[9], r[8], r[10]], sizes.map(s => g.q[s] || ''), [g.qty, r[13], g.amt]);
   });
   const tq = order.reduce((s, k) => s + groups[k].qty, 0), ta = order.reduce((s, k) => s + groups[k].amt, 0);
   const foot = head.map((_, i) => '');
@@ -335,15 +351,14 @@ function writeOrderTab_(ss, log, oid, m, rows) {
 
   const all = [head].concat(body, [foot]);
   sh.getRange(top, 1, all.length, head.length).setValues(all);
-  sh.getRange(top, 1, 1, head.length).setFontWeight('bold').setBackground('#141414').setFontColor('#ffffff');
-  sh.getRange(top + all.length - 1, 1, 1, head.length).setFontWeight('bold').setBackground('#f3e6e6');
+  sh.getRange(top, 1, 1, head.length).setFontWeight('bold').setBackground('#111111').setFontColor('#ffffff');
+  sh.getRange(top + all.length - 1, 1, 1, head.length).setFontWeight('bold').setBackground('#eeeeee');
   sh.getRange(top, 1, all.length, head.length).setBorder(true, true, true, true, true, true, '#dddddd', SpreadsheetApp.BorderStyle.SOLID);
   const firstSize = head.length - 3 - sizes.length + 1;
   sh.getRange(top, firstSize, all.length, sizes.length + 1).setHorizontalAlignment('center');
   sh.getRange(top + 1, head.length - 1, all.length - 1, 2).setNumberFormat('#,##0');
   sh.setFrozenRows(top);
   sh.autoResizeColumns(1, head.length);
-  if (!SHOW_PRICE) sh.hideColumns(head.length - 1, 2);
 }
 
 // 用「訂單」＋「明細」把每張訂單的分頁重建一次（第一次安裝或手動整理時在編輯器執行）
@@ -409,11 +424,11 @@ function orderHtml_(d, rows, title, intro, footer) {
     groups[key].sizes.push(`${r[11]}×${r[12]}`); groups[key].qty += Number(r[12]); groups[key].amt += Number(r[14]); });
   const list = Object.values(groups);
   const hasBranch = list.some(g => g.branch);
-  const tr = list.map(g => `<tr>${hasBranch ? `<td>${esc(g.branch)}</td>` : ''}<td>${esc(g.style)}<br><span style="color:#888">${esc(g.sku)}</span></td><td>${esc(g.zh)}</td><td>${esc(g.color)}</td><td>${esc(g.sizes.join('  '))}</td><td style="text-align:right">${g.qty}</td>${SHOW_PRICE ? `<td style="text-align:right">${fmt(g.amt)}</td>` : ''}</tr>`).join('');
-  const th = s => `<th style="background:#141414;color:#fff;padding:6px 8px;text-align:left;font-weight:600">${s}</th>`;
+  const tr = list.map(g => `<tr>${hasBranch ? `<td>${esc(g.branch)}</td>` : ''}<td>${esc(g.style)}<br><span style="color:#888">${esc(g.sku)}</span></td><td>${esc(g.zh)}</td><td>${esc(g.color)}</td><td>${esc(g.sizes.join('  '))}</td><td style="text-align:right">${g.qty}</td><td style="text-align:right">${fmt(g.amt)}</td></tr>`).join('');
+  const th = s => `<th style="background:#111111;color:#fff;padding:6px 8px;text-align:left;font-weight:600">${s}</th>`;
   return `<div style="font-family:Arial,'Microsoft JhengHei',sans-serif;font-size:14px;color:#222">
   <div style="background:#15181c;padding:18px 22px"><img src="https://emerswhl-restock.surge.sh/brand/logo-full.png" alt="EMERS-WHL TW" width="220" style="height:auto;width:220px;display:block;border:0"></div>
-  <h2 style="color:#141414;margin:0 0 8px">BLACK YAK 27SS ${esc(title)}</h2>
+  <h2 style="color:#111111;margin:0 0 8px">BLACK YAK 27SS 經銷訂貨 ${esc(title)}</h2>
   ${intro ? `<p style="margin:0 0 12px">${intro}</p>` : ''}
   <table style="border-collapse:collapse;margin-bottom:12px">
   <tr><td style="color:#666;padding:2px 12px 2px 0">訂單編號</td><td><b>${esc(d.oid)}</b></td></tr>
@@ -422,20 +437,27 @@ function orderHtml_(d, rows, title, intro, footer) {
   ${d.account ? `<tr><td style="color:#666;padding:2px 12px 2px 0">下單帳號</td><td>${esc(d.account)}</td></tr>` : ''}
   ${d.note ? `<tr><td style="color:#666;padding:2px 12px 2px 0">備註</td><td>${esc(d.note)}</td></tr>` : ''}
   ${(d.branches || []).length ? `<tr><td style="color:#666;padding:2px 12px 2px 0">分店</td><td>${esc(d.branches.map(b => b.name).join('、'))}</td></tr>` : ''}
-  <tr><td style="color:#666;padding:2px 12px 2px 0">合計</td><td><b>${fmt(d.styles)} 款色、${fmt(d.qty)} 件${SHOW_PRICE ? `、零售金額 NT$${fmt(d.amount)}` : ''}</b></td></tr>
+  <tr><td style="color:#666;padding:2px 12px 2px 0">合計</td><td><b>${fmt(d.styles)} 款色、${fmt(d.qty)} 件（台灣定價待定）</b></td></tr>
   </table>
   ${list.length ? `<table style="border-collapse:collapse;font-size:13px" border="1" bordercolor="#ddd" cellpadding="6">
-  <tr>${hasBranch ? th('分店') : ''}${th('款號')}${th('品名')}${th('顏色')}${th('尺寸×數量')}${th('件數')}${SHOW_PRICE ? th('零售金額') : ''}</tr>${tr}</table>` : ''}
+  <tr>${hasBranch ? th('分店') : ''}${th('款號')}${th('品名')}${th('顏色')}${th('尺寸×數量')}${th('件數')}${th('零售金額')}</tr>${tr}</table>` : ''}
   ${footer || ''}</div>`;
 }
 
+// 內部通知收件人：指令碼屬性 NOTIFY_TO_TEST 有值時（測試期間）改寄那裡，不寄會員群組
+function notifyTo_() {
+  const t = String(PropertiesService.getScriptProperties().getProperty('NOTIFY_TO_TEST') || '').trim();
+  return t || NOTIFY_TO;
+}
+
 function notify_(ss, d, rows, isEdit, kindOverride, att) {
-  if (!NOTIFY_TO) return;
+  const to = notifyTo_();
+  if (!to) return;
   const fmt = n => Number(n || 0).toLocaleString('en-US');
   const kind = kindOverride || (isEdit ? '訂單修改' : '新訂單');
-  const subject = `【BLACK YAK 27SS 新版 ${kind}】${d.store || '（未填店名）'}｜${fmt(d.qty)} 件${SHOW_PRICE ? `｜NT$${fmt(d.amount)}` : ''}`;
-  const html = orderHtml_(d, rows, kind, '', `<p><a href="${ss.getUrl()}" style="color:#141414">開啟 Google 試算表看完整訂單</a></p>`);
-  const msg = { to: NOTIFY_TO, subject: subject, htmlBody: html, name: 'BLACK YAK 27SS 線上訂貨' };
+  const subject = `【BLACK YAK 27SS 經銷訂貨 ${kind}】${d.store || '（未填店名）'}｜${fmt(d.qty)} 件`;
+  const html = orderHtml_(d, rows, kind, '', `<p><a href="${ss.getUrl()}" style="color:#111111">開啟 Google 試算表看完整訂單</a></p>`);
+  const msg = { to: to, subject: subject, htmlBody: html, name: 'BLACK YAK 27SS 經銷訂貨' };
   if (att) msg.attachments = [att];
   MailApp.sendEmail(msg);
 }
@@ -451,7 +473,7 @@ function customerMail_(d, rows, kind, to, att) {
     ? `BLACK YAK 業務已依雙方討論調整這張訂單，以下是調整後的內容。${att ? '最新的 Excel 訂單本在附件。' : ''}如有疑問請直接回覆此信。`
     : `感謝您的訂購，${kind === '訂單已更新' ? '訂單已更新為以下內容' : '我們已收到您的訂單'}。${att ? '完整的 Excel 訂單本在附件。' : ''}如需修改或刪除，請到下單網站的「我的訂單」操作。`;
   const html = orderHtml_(d, rows, kind, intro, '<p style="color:#888;font-size:12px">此信由系統自動寄出，有任何問題請直接回覆此信或聯絡 BLACK YAK 業務。</p>');
-  const msg = { to: to, subject: `【BLACK YAK 27SS】${kind}｜${d.oid}`, htmlBody: html, name: 'BLACK YAK 台灣', replyTo: REPLY_TO };
+  const msg = { to: to, subject: `【BLACK YAK 27SS 經銷訂貨】${kind}｜${d.oid}`, htmlBody: html, name: 'BLACK YAK 台灣', replyTo: REPLY_TO };
   if (att) msg.attachments = [att];
   MailApp.sendEmail(msg);
 }
@@ -484,8 +506,8 @@ function otpSend_(email) {
   c.put('otp:' + em, code, 600);
   c.put('otptry:' + em, '0', 600);
   c.put('otpwait:' + em, '1', 60);
-  MailApp.sendEmail({ to: em, subject: `BLACK YAK 27SS 線上訂貨 登入驗證碼：${code}`, name: 'BLACK YAK 台灣',
-    htmlBody: `<div style="font-family:Arial,'Microsoft JhengHei',sans-serif;font-size:14px;color:#222"><div style="background:#15181c;padding:18px 22px"><img src="https://emerswhl-restock.surge.sh/brand/logo-full.png" alt="EMERS-WHL TW" width="220" style="height:auto;width:220px;display:block;border:0"></div><h2 style="color:#141414;margin:0 0 8px">BLACK YAK 27SS 線上訂貨</h2><p>您的登入驗證碼是：</p><p style="font-size:28px;font-weight:bold;letter-spacing:6px;margin:8px 0">${code}</p><p style="color:#666">10 分鐘內有效。如果不是您本人要登入，請忽略這封信。</p></div>` });
+  MailApp.sendEmail({ to: em, subject: `BLACK YAK 27SS 經銷訂貨 登入驗證碼：${code}`, name: 'BLACK YAK 台灣',
+    htmlBody: `<div style="font-family:Arial,'Microsoft JhengHei',sans-serif;font-size:14px;color:#222"><div style="background:#15181c;padding:18px 22px"><img src="https://emerswhl-restock.surge.sh/brand/logo-full.png" alt="EMERS-WHL TW" width="220" style="height:auto;width:220px;display:block;border:0"></div><h2 style="color:#111111;margin:0 0 8px">BLACK YAK 27SS 經銷訂貨</h2><p>您的登入驗證碼是：</p><p style="font-size:28px;font-weight:bold;letter-spacing:6px;margin:8px 0">${code}</p><p style="color:#666">10 分鐘內有效。如果不是您本人要登入，請忽略這封信。</p></div>` });
   return 'ok';
 }
 function otpVerify_(email, code) {

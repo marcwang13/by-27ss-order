@@ -132,9 +132,9 @@ for it in items:
     for s in it['sizes']:
         if s not in r: r.append(s)
     runs[it['run']] = [s for s in szo if s in r]
-out = os.path.join(ROOT, '1217'); os.makedirs(out, exist_ok=True)
+out = os.path.join(ROOT, 'tools/v1217'); os.makedirs(out, exist_ok=True)
 rest_tail = REST[cfg_i:].split(';\n', 1)[1] if ';\n' in REST[cfg_i:] else ''
-with open(os.path.join(out, 'data.js'), 'w') as fh:
+with open(os.path.join(out, '_by_format_data.js'), 'w') as fh:
     fh.write('window.SDR_ITEMS=' + json.dumps(items, ensure_ascii=False) + ';\n')
     fh.write('window.BY_RUNS=' + json.dumps(runs, ensure_ascii=False) + ';\n')
     fh.write('window.BY_CFG=' + json.dumps(cfg, ensure_ascii=False) + ';\n' + rest_tail)
@@ -142,7 +142,7 @@ need = set()
 for it in items:
     for h in [it.get('doll')] + (it.get('photos') or []) + ((it.get('krp') or {}).get('p') or []) + (it.get('prods') or []):
         if h: need.add(h)
-with open(os.path.join(out, 'imgs.js'), 'w') as fh:
+with open(os.path.join(ROOT, '1217', 'imgs.js'), 'w') as fh:
     fh.write('window.SDR_IMG=' + json.dumps({h: IMG[h] for h in need if h in IMG}) + ';')
 json.dump(report, open(os.path.join(ROOT, 'tools/v1217/report.json'), 'w'), ensure_ascii=False, indent=1)
 print({k: len(v) for k, v in report.items()}, 'items', len(items), 'imgs', len(need), 'noimg', sum(1 for it in items if not it.get('doll') and not it.get('photos')), 'noprice', sum(1 for it in items if not it.get('price')))

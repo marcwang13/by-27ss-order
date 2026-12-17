@@ -5,4 +5,6 @@
   - 舊站有、12.17 表沒有的 271 色已拿掉，清單在 tools/v1217/report.json（dropped）
 - 後台：新的 Google 試算表＋Apps Script（`1217/apps-script/Code.gs`，多了 `admin_import` 轉單動作，不寄信）
 - 舊站（根目錄）與舊後台保留不動
-- 樹狀圖：`tools/tree/cfg/by27ss_1217.py`
+- 架構：DSTC（照 PXG FW27 的 index.html 改，`tools/v1217/adapt_from_pxg.py`），不放過往銷售數據
+- 重產順序：build.py → to_dstc.py（data.js／rp.js／pc.js）→ story_conv.py → adapt_from_pxg.py（index.html）
+- 樹狀圖：`tools/tree/cfg/by27ss_1217.py`（REPO 指向一個有 data.js、big/、story.js 的資料夾）

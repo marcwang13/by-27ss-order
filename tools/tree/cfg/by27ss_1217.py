@@ -6,10 +6,10 @@ ROOT='BLACK YAK 27SS'; ROOTSUB='2027 春夏'; COLS=3
 FOOT='資料來源：BLACK YAK 27SS 訂貨系統（原廠 27SS 訂單本、27SS Visual Strategy 中文版），原廠 12.17 版。建議售價＝台灣建議售價（NTD）。角色標籤依台灣氣候與通路建議、款色數判斷，為艾盟仕內部整理，供選貨參考。'
 ST=story('/home/claude/by-27ss-order/1217'); intro=mk_intro(ST)
 def series(x):
-    if x['sheet'] in ('上身','下身'): return x['theme']
+    if x['div']=='APP': return x['sheet']
     if x['sheet']=='配件': return {'太陽眼鏡':'太陽眼鏡／燈具','燈具':'太陽眼鏡／燈具'}.get(x['cat'],x['cat'])
-    return x['theme']
-APP=lambda x:x['sheet'] in ('上身','下身')
+    return x['cat']
+APP=lambda x:x['div']=='APP'
 BOOKS=[
  dict(k='app',t='服裝',sub='上身＋下身',season='27SS',col='#2d4a3e',lines=[
    dict(name='都會日常',series=['日常機能','涼感透氣'],t='日常與郊山兩用的機能服，春季洋蔥式穿搭、夏季涼感速乾。'),
