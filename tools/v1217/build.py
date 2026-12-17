@@ -54,8 +54,16 @@ def mon_of(f, sheet):
 def ymd(v):
     m = re.match(r'(\d{4})-(\d{2})-(\d{2})', str(v or ''))
     return f'{int(m.group(2))}/{int(m.group(3))}' if m else ''
+# 浮動圖（drawing1.xml，第 9 欄 PICTURE），儲存格內嵌圖沒有時用
+FLOAT = {}
+_dx = os.path.join(os.path.dirname(MEDIA.rstrip('/')), 'drawings')
+if os.path.exists(os.path.join(_dx, 'drawing1.xml')):
+    _d = open(os.path.join(_dx, 'drawing1.xml')).read(); _r = open(os.path.join(_dx, '_rels', 'drawing1.xml.rels')).read()
+    _t = dict(re.findall(r'Id="(rId\d+)"[^>]*Target="([^"]+)"', _r)) or {a: b for b, a in re.findall(r'Target="([^"]+)"[^>]*Id="(rId\d+)"', _r)}
+    for c, r, rid in re.findall(r'<xdr:from><xdr:col>(\d+)</xdr:col>.*?<xdr:row>(\d+)</xdr:row>.*?r:embed="(rId\d+)"', _d, re.S):
+        if c == '8': FLOAT.setdefault(f'I{int(r) + 1}', _t[rid])
 def put_img(row):
-    p = CI.get(f'I{row}')
+    p = CI.get(f'I{row}') or FLOAT.get(f'I{row}')
     if not p: return None
     fn = os.path.join(MEDIA, os.path.basename(p))
     raw = open(fn, 'rb').read(); h = hashlib.md5(raw).hexdigest()[:12]

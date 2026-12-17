@@ -2,6 +2,8 @@
 用法：python3 tools/v1217/to_dstc.py <form_full.json>   （在 repo 根目錄執行；先跑 build.py）
 """
 import json, sys, os, re, collections
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import zh_text as Z
 from PIL import Image
 ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 src = open(os.path.join(ROOT, 'tools/v1217/_by_format_data.js')).read()
@@ -17,6 +19,12 @@ def eta(f):
     m = re.match(r'(\d{4})-(\d{2})-(\d{2})', str(f.get('WAREHOUSE ETA') or ''))
     return (int(m.group(2)), f'{m.group(1)}/{int(m.group(2))}/{int(m.group(3))}') if m else (None, '')
 HERO = {'HERO': '原廠主推 HERO', 'MUST ORDER': '原廠必訂 MUST ORDER'}
+_U = json.load(open('/home/claude/form/uniq.json')) if os.path.exists('/home/claude/form/uniq.json') else {'desc': []}
+DZH = dict(zip(_U['desc'], Z.DESC))
+def fabzh(t):
+    t = str(t or '').strip()
+    for a, b in Z.FAB: t = re.sub(r'\b' + re.escape(a) + r'\b', b, t)
+    return t.replace(' / ', '／').replace(': ', '：').replace(', ', '、')
 out, RP, RPS = [], {}, {}
 for n, d in enumerate(D, 1):
     f = F.get(d['sku'], {})
@@ -26,21 +34,34 @@ for n, d in enumerate(D, 1):
     sizes = [LBL.get(z, z) for z in d['sizes']]
     div = 'FTW' if d['sheet'] == '鞋款' else 'ACC' if d['sheet'] == '配件' else 'APP'
     info = (d.get('info') or '').strip()
+    if not re.search(r'[\u4e00-\u9fff]', info): info = ''   # 新款 info 是原廠英文說明，改用下面的中文翻譯
     desc = str(f.get('PRODUCT DESCRIPTION') or '').strip()
-    feat = str(f.get('PRODUCT FEATURE') or '').strip()
-    tags = [HERO[x] for x in [str(f.get('MUST ORDER  / HERO / CO') or '').strip()] if x in HERO]
+    dzh = DZH.get(desc, desc)
+    featr = str(f.get('PRODUCT FEATURE') or '').strip(); feat = Z.FEAT.get(featr, featr)
+    tagr = str(f.get('MUST ORDER  / HERO / CO') or '').strip()
+    tags = [HERO[x] for x in [tagr] if x in HERO]
     if d.get('icon'): tags.append(d['icon'])
+    c1, c2 = Z.CAT1.get(f.get('CATEGORY1') or '', f.get('CATEGORY1') or ''), Z.CAT2.get(f.get('CATEGORY2') or '', f.get('CATEGORY2') or '')
+    l1, l2 = Z.LINE1.get(f.get('LINE1') or '', f.get('LINE1') or ''), Z.LINE2.get(f.get('LINE2') or '', f.get('LINE2') or '')
+    line = '｜'.join(x for x in [l1, l2] if x and x != l1) if l1 else l2
+    line = (l1 + ('｜' + l2 if l2 and l2 not in l1 else '')) if l1 else l2
+    org = Z.ORIGIN.get(str(f.get('ORIGIN') or '').upper(), str(f.get('ORIGIN') or ''))
+    logo = str(f.get('WORKBOOK LOGO') or '').strip()
+    etd = (lambda v: f'{v[:4]}/{int(v[5:7])}/{int(v[8:10])}' if re.match(r'\d{4}-\d{2}-\d{2}', v) else '')(str(f.get('FACTORY ETD') or ''))
+    dt = '\n'.join(x for x in [dzh, ('原廠重點：' + feat) if feat else '', ('簡報重點：' + info) if info else '', d.get('tech') or ''] if x)
+    fab = '\n'.join(x for x in [('材質：' + fabzh(f['FABRIC COMPOSITION'])) if f.get('FABRIC COMPOSITION') else (d.get('fab') or ''), ('標示：' + logo) if logo else '', ('產地：' + org) if org else ''] if x)
+    oi = '\n'.join(x for x in [('原廠分類：' + c1 + ('／' + c2 if c2 else '')) if c1 else '', ('原廠產品線：' + line) if line else '', ('原廠標記：' + Z.TAG.get(tagr, tagr)) if tagr else '',
+                              ('原廠尺寸：' + str(f.get('SIZE RANGE'))) if f.get('SIZE RANGE') not in (None, '') else '', ('原廠樣品號：' + str(f['SAMPLE CODE'])) if f.get('SAMPLE CODE') else '',
+                              ('工廠出貨 ETD：' + etd) if etd else '', ('原廠到倉 ETA：' + ed) if ed else '', ('季節：' + {'SPRING': '春', 'SUMMER': '夏', 'OFF-SEASOON': '四季（鞋款）'}.get(str(f.get('SEASON')), str(f.get('SEASON') or ''))) if f.get('SEASON') else ''] if x)
     it = {'id': d['id'], 'sheet': tab(d), 'no': str(n), 'mon': f'ETA {m}月' if m else '到倉待定',
-          'theme': d['cat'] if div != 'APP' else '', 'series': ' ｜ '.join(x for x in [f.get('LINE1') or '', f.get('LINE2') or ''] if x),
+          'theme': d['cat'] if div != 'APP' else '', 'series': line,
           'drop': '', 'cat': d['cat'], 'gen': d['gen'], 'style': d['style'], 'zh': d['zh'], 'en': d['en'] or str(f.get('PRODUCT NAME') or ''),
-          'color': d['color'], 'cc': d['cc'], 'sku': d['sku'],
-          'fab': '\n'.join(x for x in [('材質：' + str(f['FABRIC COMPOSITION'])) if f.get('FABRIC COMPOSITION') else (d.get('fab') or ''), ('主布料：' + str(f['MAIN FABRIC'])) if f.get('MAIN FABRIC') else ''] if x),
-          'tech': d.get('tech') or '', 'ov': (feat and '原廠重點：' + feat) or d.get('ov') or '',
-          'dt': info or (('原廠說明（英文）：' + desc) if desc else ''), 'icon': '・'.join(tags),
+          'color': d['color'], 'cc': d['cc'], 'sku': d['sku'], 'fab': fab, 'tech': '', 'ov': ('原廠重點：' + feat) if feat else '',
+          'dt': dt, 'oi': oi, 'icon': '・'.join(tags), 'tag': {'HERO': 'HERO', 'MUST ORDER': 'MUST ORDER', 'CO': 'CO'}.get(tagr, '未標示'),
+          'line': line or '未標示', 'c2': c2 or d['cat'],
           'seg': '', 'launch': ed, 'price': d.get('price'), 'sizes': sizes, 'doll': d.get('doll') or '',
           'part': 'bottom' if d['sheet'] == '下身' else 'top', 'run': d['style'], 'div': div,
-          'note': d.get('note') or '', 'sample': str(f.get('SAMPLE CODE') or ''), 'origin': str(f.get('ORIGIN') or ''),
-          'etd': (lambda v: f'{v[:4]}/{int(v[5:7])}/{int(v[8:10])}' if re.match(r'\d{4}-\d{2}-\d{2}', v) else '')(str(f.get('FACTORY ETD') or ''))}
+          'note': d.get('note') or '', 'sample': str(f.get('SAMPLE CODE') or ''), 'origin': org, 'etd': etd}
     k = d.get('krp')
     if k and k.get('p') and d['style'] not in RPS:
         ps = []

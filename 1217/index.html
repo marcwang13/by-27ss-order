@@ -44,6 +44,8 @@
 .ct[aria-pressed="true"] svg{color:var(--acc)}
 .ct[disabled]{opacity:.4;cursor:default}
 #tabs.tabs{flex-wrap:wrap;overflow:visible;gap:8px;min-width:0}
+.fxs.tabs{flex-wrap:wrap;overflow:visible;gap:6px;min-width:0}.fxs .tab{padding:4px 10px;font-size:12.5px}.fxs .tab[aria-pressed="true"]{background:var(--acc);border-color:var(--acc);color:var(--acc-ink)}
+.detail .oi p{white-space:pre-line;color:var(--muted)}
 #tabs .tab{border-radius:6px;border-width:1px;padding:7px 14px;font-size:14px;font-weight:600;letter-spacing:.04em}
 #tabs .tab small{font-size:12px}
 #tabs .tab[aria-pressed="true"]{background:var(--acc);border-color:var(--acc);color:var(--acc-ink)}
@@ -711,6 +713,9 @@ tfoot td{font-weight:700;background:var(--sunk)}
       <div class="lv lv-gen"><span class="lv-l">性別</span><div class="seg" id="gens" role="toolbar" aria-label="性別"></div></div>
       <div class="lv lv-cg"><span class="lv-l">大類</span><div class="cgs" id="cgs" role="toolbar" aria-label="大類"></div></div>
       <div class="lv lv-sr"><span class="lv-l">系列</span><div class="tabs" id="tabs" role="toolbar" aria-label="系列"></div></div>
+      <div class="lv lv-fx"><span class="lv-l">原廠標記</span><div class="tabs fxs" id="fx-tag" role="toolbar" aria-label="原廠標記"></div></div>
+      <div class="lv lv-fx"><span class="lv-l">原廠產品線</span><div class="tabs fxs" id="fx-line" role="toolbar" aria-label="原廠產品線"></div></div>
+      <div class="lv lv-fx"><span class="lv-l">原廠品類</span><div class="tabs fxs" id="fx-c2" role="toolbar" aria-label="原廠品類"></div></div>
       <div id="subtabs" hidden></div>
       <div class="row2">
         <input class="search" id="q" type="search" placeholder="搜尋品名、款號、序號、色碼、顏色">
@@ -903,7 +908,7 @@ const CGI={'':'<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="4" wid
  '配件':'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 8h12l1 12H5z"/><path d="M9 8V6a3 3 0 0 1 6 0v2"/></svg>',
  '鞋類':'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 17v-5c3 0 4-1 5-3l3 2c1 .6 2 .8 3 .8 2.5 0 5 1.2 6 3.2v3z"/><path d="M3 19.5h18"/></svg>'};
 function renderTabs(){
-  const t=totals(); const inG=i=>!S.gens.size||S.gens.has(i.gen), inCg=i=>!S.cgs.size||S.cgs.has(cgOf(i));
+  const t=totals(); const inG=i=>(!S.gens.size||S.gens.has(i.gen))&&inFx(i), inCg=i=>!S.cgs.size||S.cgs.has(cgOf(i));
   const seg=(v,l,n,on)=>`<button class="sg" data-gn="${v}" aria-pressed="${on}"${n||!v?'':' disabled'}>${l}<small>${n}</small></button>`;
   const ct=(v,l,n,on)=>`<button class="ct" data-cg="${v}" aria-pressed="${on}"${n||!v?'':' disabled'}>${CGI[v]}<span>${l}</span><small>${n}</small></button>`;
   $('#gens').innerHTML = seg('','全部',ITEMS.length,S.gens.size===0)+GEN_ORDER.map(g=>seg(g,g,ITEMS.filter(i=>i.gen===g).length,S.gens.has(g))).join('');
@@ -912,9 +917,21 @@ function renderTabs(){
   const isSub=s=>/^(ACC|FTW)/.test(s);
   const btn=(s,cls)=>{ const n=gI.filter(i=>i.sheet===s&&inCg(i)).length; const d=t.bySheet[s]; return `<button class="${cls}" data-s="${s}" aria-pressed="${S.sheet===s}"${n?'':' disabled'}>${s}<small>${n}</small>${d?`<span class="dot">${d}</span>`:''}</button>`; };
   $('#tabs').innerHTML = TAB_ORDER.map(s=>btn(s,'tab')).join('');
+  renderFx();
 }
+// 原廠訂單表篩選：原廠標記（HERO／MUST ORDER／CO）、原廠產品線（LINE1｜LINE2）、原廠品類（CATEGORY2），單選
+const FX_KEYS=[['tag','#fx-tag',['HERO','MUST ORDER','CO','未標示']],['line','#fx-line',null],['c2','#fx-c2',null]];
+const FX_LBL={HERO:'HERO 原廠主推','MUST ORDER':'MUST ORDER 必訂',CO:'CO 延續款','未標示':'未標示'};
+S.fx={tag:'',line:'',c2:''};
+function inFx(i,skip){ return FX_KEYS.every(([k])=>k===skip||!S.fx[k]||i[k]===S.fx[k]); }
+function renderFx(){ const inG=i=>!S.gens.size||S.gens.has(i.gen), inCg=i=>!S.cgs.size||S.cgs.has(cgOf(i));
+  for(const [k,sel,ord] of FX_KEYS){ const base=ITEMS.filter(i=>inG(i)&&inCg(i)&&inFx(i,k)); const cnt={}; base.forEach(i=>{ cnt[i[k]]=(cnt[i[k]]||0)+1; });
+    const vals=ord?ord.filter(v=>cnt[v]):Object.keys(cnt).sort((a,b)=>cnt[b]-cnt[a]);
+    const b=(v,l,n)=>`<button class="tab" data-fx="${k}" data-v="${esc(v)}" aria-pressed="${S.fx[k]===v}">${esc(l)}<small>${n}</small></button>`;
+    $(sel).innerHTML=b('','全部',base.length)+vals.map(v=>b(v,FX_LBL[v]||v,cnt[v])).join(''); } }
+document.addEventListener('click',e=>{ const b=e.target.closest('[data-fx]'); if(!b) return; S.fx[b.dataset.fx]=b.dataset.v; fixSel(); renderTabs(); renderList(); toListTop(); });
 // 性別／大類：上方膠囊列，單選；目前大類在新性別下沒有商品就回到全部大類，目前分頁沒有符合的就跳到第一個有的分頁
-function fixSel(){ const inG=i=>!S.gens.size||S.gens.has(i.gen); if(S.cgs.size&&!ITEMS.some(i=>inG(i)&&S.cgs.has(cgOf(i)))) S.cgs.clear();
+function fixSel(){ const inG=i=>(!S.gens.size||S.gens.has(i.gen))&&inFx(i); if(S.cgs.size&&!ITEMS.some(i=>inG(i)&&S.cgs.has(cgOf(i)))) S.cgs.clear();
   const ok=x=>ITEMS.some(i=>i.sheet===x&&inG(i)&&(!S.cgs.size||S.cgs.has(cgOf(i)))); if(!ok(S.sheet)){ const s2=TAB_ORDER.find(ok); if(s2) S.sheet=s2; } }
 const onSheet=e=>{ const b=e.target.closest('[data-s]'); if(!b||b.disabled) return; S.sheet=b.dataset.s; renderTabs(); renderList(); window.scrollTo({top:$('.rail').offsetTop-1}); };
 $('#tabs').addEventListener('click',onSheet); $('#subtabs').addEventListener('click',onSheet);
@@ -1046,7 +1063,7 @@ function itemHTML(it){
       ${it.ov?`<p class="ov">${esc(it.ov)}</p>`:''}
       ${webNote(it)?`<div class="note">${esc(webNote(it))}</div>`:''}
       <div class="btnrow">${(it.dt||it.tech||it.fab)?`<button class="more${open?' on':''}" data-more>${open?'收合':'看商品細節與材質'}</button>`:''}</div>
-      ${open?`<div class="detail">${it.dt?`<div><h4>商品特色與機能</h4><p>${esc(it.dt)}</p></div>`:''}${it.fab?`<div><h4>材質與版型</h4><p>${esc(it.fab)}</p></div>`:''}</div>`:''}
+      ${open?`<div class="detail">${it.dt?`<div><h4>商品特色與機能</h4><p>${esc(it.dt)}</p></div>`:''}${it.fab?`<div><h4>材質與版型</h4><p>${esc(it.fab)}</p></div>`:''}${it.oi?`<div class="oi"><h4>原廠訂單表資訊</h4><p>${esc(it.oi)}</p></div>`:''}</div>`:''}
     </div>
         <div class="order">
       <div class="ordtop"><div class="price">${priceHTML(it)}</div><div class="sub" data-sub>${subHTML(it)}</div></div>
@@ -1085,7 +1102,7 @@ function groupHTML(its){
       <div class="code">${esc(it.style||'')}${whenOf(it)?' ／ '+esc(whenOf(it)):''}</div>
       ${it.ov?`<p class="ov">${esc(it.ov)}</p>`:''}
       <div class="btnrow">${(it.dt||it.tech||it.fab)?`<button class="more${open?' on':''}" data-more>${open?'收合':'看商品細節與材質'}</button>`:''}</div>
-      ${open?`<div class="detail">${it.dt?`<div><h4>商品特色與機能</h4><p>${esc(it.dt)}</p></div>`:''}${it.fab?`<div><h4>材質與版型</h4><p>${esc(it.fab)}</p></div>`:''}</div>`:''}
+      ${open?`<div class="detail">${it.dt?`<div><h4>商品特色與機能</h4><p>${esc(it.dt)}</p></div>`:''}${it.fab?`<div><h4>材質與版型</h4><p>${esc(it.fab)}</p></div>`:''}${it.oi?`<div class="oi"><h4>原廠訂單表資訊</h4><p>${esc(it.oi)}</p></div>`:''}</div>`:''}
           </div>
     ${its.map(rowHTML).join('')}
     <div class="sg-tot" data-gtot>${grpTotHTML(it)}</div>
@@ -1100,7 +1117,8 @@ function filtered(){
     else if(i.sheet!==S.sheet) return false;
     if(S.cgs.size && !S.cgs.has(cgOf(i))) return false;
     if(S.gens.size && !S.gens.has(i.gen)) return false;
-    if(S.q){ const hay=[i.zh,i.en,i.style,i.sku,i.color,i.cc,i.cat,i.drop,i.series,i.no?'#'+i.no:''].join(' ').toLowerCase(); if(!hay.includes(S.q)) return false; }
+    if(!inFx(i)) return false;
+    if(S.q){ const hay=[i.zh,i.en,i.style,i.sku,i.color,i.cc,i.cat,i.drop,i.series,i.tag,i.line,i.c2,i.sample,i.no?'#'+i.no:''].join(' ').toLowerCase(); if(!hay.includes(S.q)) return false; }
     return true;
   });
 }
@@ -2441,7 +2459,7 @@ renderAll();
   function pressed(sel){ return document.querySelector(sel+' [aria-pressed="true"]'); }
   function update(){
     var path=[], filtered=false;
-    ['#gens','#cgs'].forEach(function(id){ var b=pressed(id); if(b){ var t=lab(b); if(t&&t!=='全部'){ path.push(t); filtered=true; } } });
+    ['#gens','#cgs','#fx-tag','#fx-line','#fx-c2'].forEach(function(id){ var b=pressed(id); if(b){ var t=lab(b); if(t&&t!=='全部'){ path.push(t); filtered=true; } } });
     var only=document.getElementById('only'), q=document.getElementById('q');
     if(only&&only.checked){ path.push('只看已下單'); }
     else { var s=pressed('#tabs')||pressed('#subtabs'); if(s) path.push(lab(s)); }
@@ -2453,7 +2471,7 @@ renderAll();
     if(crumbX) crumbX.hidden=!filtered;
   }
   var tmr=null; function later(){ clearTimeout(tmr); tmr=setTimeout(update,40); }
-  ['list','tabs','subtabs','gens','cgs'].forEach(function(id){ var el=document.getElementById(id); if(el) new MutationObserver(later).observe(el,{childList:true,subtree:true}); });
+  ['list','tabs','subtabs','gens','cgs','fx-tag','fx-line','fx-c2'].forEach(function(id){ var el=document.getElementById(id); if(el) new MutationObserver(later).observe(el,{childList:true,subtree:true}); });
   ['only','q'].forEach(function(id){ var el=document.getElementById(id); if(el){ el.addEventListener('input',later); el.addEventListener('change',later); } });
   function fold(v,save){ rail.classList.toggle('folded',v); tg.setAttribute('aria-expanded',String(!v)); tg.querySelector('.tx').textContent=v?'展開篩選':'收合'; if(save){ try{ sessionStorage.setItem('railFold',v?'1':'0'); }catch(e){} } }
   function toggle(){ fold(!rail.classList.contains('folded'),true); }
@@ -2463,7 +2481,7 @@ renderAll();
   if(document.getElementById('gens')) document.addEventListener('click',function(e){
     if(!mq.matches) return; var b=e.target.closest&&e.target.closest('#tabs [data-s],#subtabs [data-s]'); if(b&&!b.disabled) fold(true,true);
   });
-  if(crumbX) crumbX.addEventListener('click',function(){ ['[data-gn=""]','[data-cg=""]'].forEach(function(s){ var b=document.querySelector(s); if(b&&b.getAttribute('aria-pressed')!=='true') b.click(); }); });
+  if(crumbX) crumbX.addEventListener('click',function(){ ['[data-fx="tag"][data-v=""]','[data-fx="line"][data-v=""]','[data-fx="c2"][data-v=""]','[data-gn=""]','[data-cg=""]'].forEach(function(s){ var b=document.querySelector(s); if(b&&b.getAttribute('aria-pressed')!=='true') b.click(); }); });
   update();
 })();
 </script>
