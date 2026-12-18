@@ -86,7 +86,11 @@ for it in out:
         it['doll'] = _sty[it['style']]; it['imgShared'] = 1
 O = os.path.join(ROOT, '1217')
 open(os.path.join(O, 'data.js'), 'w').write('/* BLACK YAK 27SS 經銷訂貨（原廠 12.17 ORDER FORM）商品資料：tools/v1217/build.py＋to_dstc.py 產生。一筆＝一個款色。price＝台灣建議售價（沿用 27SS 舊站，新款比照同品名；沒有就是定價待定）。 */\nwindow.SDR_ITEMS=' + json.dumps(out, ensure_ascii=False) + ';\nwindow.BY_RUNS=' + json.dumps(RUNS, ensure_ascii=False) + ';\n')
-open(os.path.join(O, 'rp.js'), 'w').write('// BLACK YAK 27SS 舊款實拍（韓國相似款），沿用 27SS 舊站 krp。BY_RP: 圖檔鍵 → [寬,高]（../big/<鍵>.jpg）；BY_RPS: 款號 → 同款參考照\nwindow.BY_RP=' + json.dumps(RP) + ';\nwindow.BY_RPI={};window.BY_RPB={};window.BY_RPN={};\nwindow.BY_RPS=' + json.dumps(RPS, ensure_ascii=False) + ';\n')
+# 2026-12-18：韓國官方圖庫的實體圖（tools/v1217/web_photos.py 產生）
+_wf = os.path.join(os.path.dirname(os.path.abspath(__file__)), 'web', 'web_rp.json')
+WEB = json.load(open(_wf)) if os.path.exists(_wf) else {'RP': {}, 'RPI': {}, 'RPN': {}}
+RP.update(WEB['RP'])
+open(os.path.join(O, 'rp.js'), 'w').write('// BLACK YAK 27SS 舊款實拍（韓國相似款），沿用 27SS 舊站 krp。BY_RP: 圖檔鍵 → [寬,高]（../big/<鍵>.jpg）；BY_RPS: 款號 → 同款參考照\nwindow.BY_RP=' + json.dumps(RP) + ';\nwindow.BY_RPI=' + json.dumps(WEB['RPI'], ensure_ascii=False) + ';window.BY_RPB={};window.BY_RPN=' + json.dumps(WEB['RPN'], ensure_ascii=False) + ';\nwindow.BY_RPS=' + json.dumps(RPS, ensure_ascii=False) + ';\n')
 open(os.path.join(O, 'pc.js'), 'w').write('window.BY_PC={};\n')
 allsz = []
 for it in out:
