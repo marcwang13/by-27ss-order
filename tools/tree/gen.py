@@ -47,7 +47,7 @@ def sdata(name):
             if not os.path.exists(OUT + f):
                 im = Image.open(R + 'big/' + h + '.jpg').convert('RGB'); im.thumbnail((200, 200)); im.save(OUT + f, quality=80)
         pp = sorted({x['price'] for x in xs if x.get('price') and not PEND(x['price'])})
-        sty.append(dict(no=k, zh=xs[0].get('zh') or xs[0].get('en', ''), c=len(xs), p=[pp[0], pp[-1]] if pp else None, img=f, cat=xs[0].get('cat', ''), gen=xs[0].get('gen', '')))
+        sty.append(dict(no=k, zh=xs[0].get('zh') or xs[0].get('en', ''), c=len(xs), p=[pp[0], pp[-1]] if pp else None, img=f, cat=xs[0].get('cat', ''), gen=xs[0].get('gen', ''), tg=xs[0].get('tag', '')))
     return dict(sty=sty, name=name, styles=len({x['style'] for x in v}), colors=len(v), fa=0,
                 pmin=min(ps) if ps else None, pmax=max(ps) if ps else None, pend=sum(1 for x in v if not x.get('price') or PEND(x['price'])),
                 bag=p.get('scope', 0), inmap=p.get('map', 0), role=p['role'], tag2=p.get('tag2', ''), ctx=p.get('ctx', 0), tier=p.get('tier', 0),

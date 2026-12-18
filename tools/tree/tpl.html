@@ -23,7 +23,11 @@ h1{margin:8px 0 0;font-size:22px}
 .chip.off{opacity:.35}
 .flt{display:flex;flex-direction:column;gap:8px;width:100%}
 .fr{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
-.fr .lab{font-size:12px;color:var(--ink3);width:40px}
+.fr .lab{font-size:12px;color:var(--ink3);width:52px}
+.fb small{font-weight:500;opacity:.7;margin-left:4px;font-size:11px}
+.st .otb{display:inline-block;width:auto;border-radius:3px;padding:1px 6px;margin-bottom:3px;font-size:10.5px;font-weight:800;letter-spacing:.02em;line-height:1.4;border:1.2px solid transparent}
+.st .otb.hero{background:#b3261e;color:#fff}.st .otb.mo{background:#1d1d1b;color:#fff}.st .otb.co{color:#1d1d1b;border-color:#1d1d1b}
+.st.off{display:none}.leaf.tgoff{display:none}
 .fb{border:1.5px solid var(--line);background:#fff;border-radius:999px;padding:5px 14px;font:inherit;font-weight:600;cursor:pointer;color:var(--ink)}
 .fb.on{color:#fff;border-color:transparent}
 [hidden]{display:none!important}
@@ -151,6 +155,8 @@ function bars(L,col){if(!L.length)return'';const mx=Math.max(...L.map(x=>x[1]));
 (function(){const el=document.getElementById('tops');if(!CFG.tops||!CFG.tops.length){el.remove();return;}el.innerHTML=CFG.tops.map(x=>`<div class="sales"><h4><b>${esc(x.name)}</b>${x.period} 品類銷售佔比</h4>${bars(x.top.map(z=>[z[0],z[2]]),x.col)}</div>`).join('');})();
 function lineSales(l,b){const s=l.sales;if(!s)return'';const mcn={APP:'服裝',ACC:'配件',FTW:'鞋款'}[s.mc]||'';
  return `<div class="lsales"><b>${s.share<0.995?`佔${mcn} ${Math.round(s.share*100)}%`:'品類佔比'}</b>${l.snote?`<small>（${esc(l.snote)}）</small>`:''}<span class="mix">${s.top.map(([k,a,p])=>`<span><i style="width:${Math.round(p*60)}px;background:${b.col}"></i>${esc(k)} ${Math.round(p*100)}%</span>`).join('')}</span></div>`;}
+const OT=[['HERO','HERO 原廠主推','hero'],['MUST ORDER','MUST ORDER 必訂','mo'],['CO','CO 延續款','co'],['未標示','未標示','']];
+const OTB=t=>{const o=OT.find(x=>x[0]===t&&x[2]);return o?`<span class="otb ${o[2]}">${o[1]}</span>`:'';};
 function leaf(s,col){
   const [m,...t]=s.img;
   return `<div class="leaf" style="border-left-color:${col}" data-bag="${s.bag}" data-role="${esc(s.role)}">
@@ -158,7 +164,7 @@ function leaf(s,col){
    <div class="lb"><div class="lf1"><span class="nm" style="color:${col}">${esc(s.name)}</span><span class="role" style="background:${ROLE_C[s.role]}">${esc(s.role)}</span>${s.tag2?`<span class="t2" style="color:${col}">${esc(s.tag2)}</span>`:''}${s.bag&&CFG.scope?`<span class="bagtag">${CFG.scope}</span>`:''}<span class="meta">${s.styles} 款・${s.colors} 色</span></div>
    <div class="srp">建議售價 ${srp(s)}</div><div class="pos">${esc(s.pos)}</div>
    
-   <div class="sty">${(s.sty||[]).map(x=>`<div class="st">${x.img?`<img src="${x.img}" loading="lazy">`:''}<b>${esc(x.zh)}</b><span>${x.c} 色${x.p?`・NT$${nt(x.p[0])}${x.p[1]!==x.p[0]?'–'+nt(x.p[1]):''}`:''}</span></div>`).join('')}</div><div class="more">${esc(s.intro)}${s.key?`<br><b>主打：</b>${esc(s.key)}`:''}${s.fa?`<br>F28 秋冬色 ${s.fa} 款色`:''}</div></div></div>`;
+   <div class="sty">${(s.sty||[]).map(x=>`<div class="st" data-tg="${esc(x.tg||'未標示')}">${x.img?`<img src="${x.img}" loading="lazy">`:''}${OTB(x.tg)}<b>${esc(x.zh)}</b><span>${x.c} 色${x.p?`・NT$${nt(x.p[0])}${x.p[1]!==x.p[0]?'–'+nt(x.p[1]):''}`:''}</span></div>`).join('')}</div><div class="more">${esc(s.intro)}${s.key?`<br><b>主打：</b>${esc(s.key)}`:''}${s.fa?`<br>F28 秋冬色 ${s.fa} 款色`:''}</div></div></div>`;
 }
 document.getElementById('books').innerHTML=B.map(b=>{
   const all=b.lines.flatMap(l=>l.series);
@@ -168,21 +174,28 @@ document.getElementById('books').innerHTML=B.map(b=>{
 }).join('');
 (function(){const bk=document.getElementById('books');bk.style.gridTemplateColumns=`repeat(${CFG.cols},1fr)`;if(CFG.cols==1)bk.classList.add('one');const ns=[...bk.querySelectorAll('.bnode')];requestAnimationFrame(()=>{const r0=bk.getBoundingClientRect();const xs=ns.map(n=>{const r=n.getBoundingClientRect();return r.left+r.width/2-r0.left;});const h=document.createElement('div');h.className='hbar';h.style.left=Math.min(...xs)+'px';h.style.width=(Math.max(...xs)-Math.min(...xs))+'px';bk.appendChild(h);});})();
 function apply(){document.querySelectorAll('.leaf').forEach(e=>e.classList.toggle('dim',(mode==='bag'&&e.dataset.bag!=='1')||off.has(e.dataset.role)));
- document.querySelectorAll('.line').forEach(l=>l.style.display=[...l.querySelectorAll('.leaf')].some(x=>!x.classList.contains('dim'))?'':'none');}
+ document.querySelectorAll('.line').forEach(l=>l.style.display=[...l.querySelectorAll('.leaf')].some(x=>!x.classList.contains('dim'))?'':'none');tagF();}
 document.getElementById('seg').onclick=e=>{const b=e.target.closest('button');if(!b)return;mode=b.dataset.v;document.querySelectorAll('#seg button').forEach(x=>x.classList.toggle('on',x===b));apply();};
 document.getElementById('legend').onclick=e=>{const c=e.target.closest('.chip');if(!c)return;const r=c.dataset.r;off.has(r)?off.delete(r):off.add(r);c.classList.toggle('off');apply();};
 document.getElementById('books').onclick=e=>{const l=e.target.closest('.leaf');if(l&&!e.target.closest('.st'))l.classList.toggle('shut');};
-const F={b:null,l:null};
+const F={b:null,l:null,t:null};
 function drawF(){const el=document.getElementById('flt');
  let h=`<div class="fr"><span class="lab">大類</span><button class="fb${F.b?'':' on'}" style="${F.b?'':'background:#1d1d1b'}" data-fb="">全部</button>${B.map(b=>`<button class="fb${F.b===b.k?' on':''}" style="${F.b===b.k?'background:'+b.col:''}" data-fb="${esc(b.k)}">${esc(b.t)}</button>`).join('')}</div>`;
  const bb=B.find(b=>b.k===F.b);
  if(bb&&bb.lines.length>1) h+=`<div class="fr"><span class="lab">產品線</span><button class="fb${F.l?'':' on'}" style="${F.l?'':'background:'+bb.col}" data-fl="">全部</button>${bb.lines.map(l=>`<button class="fb${F.l===l.name?' on':''}" style="${F.l===l.name?'background:'+bb.col:''}" data-fl="${esc(l.name)}">${esc(l.name)}</button>`).join('')}</div>`;
+ const TC={};B.forEach(b=>{if(F.b&&b.k!==F.b)return;b.lines.forEach(l=>{if(F.l&&b.k===F.b&&l.name!==F.l)return;l.series.forEach(s=>(s.sty||[]).forEach(x=>{const k=x.tg||'未標示';TC[k]=(TC[k]||0)+1;}));});});
+ h+=`<div class="fr"><span class="lab">原廠標記</span><button class="fb${F.t?'':' on'}" style="${F.t?'':'background:#1d1d1b'}" data-ft="">全部<small>${Object.values(TC).reduce((a,b)=>a+b,0)}</small></button>${OT.filter(o=>TC[o[0]]).map(o=>`<button class="fb${F.t===o[0]?' on':''}" style="${F.t===o[0]?'background:'+(o[2]==='hero'?'#b3261e':'#1d1d1b'):''}" data-ft="${esc(o[0])}">${esc(o[1])}<small>${TC[o[0]]}</small></button>`).join('')}</div>`;
  el.innerHTML=h;
  const bk=document.getElementById('books');bk.classList.toggle('solo',!!F.b);
  bk.querySelectorAll('.book').forEach(x=>x.style.display=!F.b||x.dataset.b===F.b?'':'none');
  bk.querySelectorAll('.line').forEach(x=>{if(F.l&&x.closest('.book').dataset.b===F.b)x.style.display=x.dataset.l===F.l?'':'none';else x.style.display='';});
+ tagF();
 }
-document.getElementById('flt').onclick=e=>{const b=e.target.closest('[data-fb]'),l=e.target.closest('[data-fl]');if(b){F.b=b.dataset.fb||null;F.l=null;}else if(l){F.l=l.dataset.fl||null;}else return;drawF();};
+// 原廠標記篩選（2026-12-18）：只留符合的款，沒款的系列、產品線收起來
+function tagF(){document.querySelectorAll('.st').forEach(x=>x.classList.toggle('off',!!F.t&&x.dataset.tg!==F.t));
+ document.querySelectorAll('.leaf').forEach(l=>l.classList.toggle('tgoff',!!F.t&&!l.querySelector('.st:not(.off)')));
+ document.querySelectorAll('.line').forEach(l=>{if(F.t&&l.style.display!=='none'&&!l.querySelector('.leaf:not(.tgoff)'))l.style.display='none';});}
+document.getElementById('flt').onclick=e=>{const b=e.target.closest('[data-fb]'),l=e.target.closest('[data-fl]'),t=e.target.closest('[data-ft]');if(b){F.b=b.dataset.fb||null;F.l=null;}else if(l){F.l=l.dataset.fl||null;}else if(t){F.t=t.dataset.ft||null;}else return;drawF();};
 drawF();
 (function(){
   const SHORT=Object.assign({'SURFBOARD BAGS - TRAVEL':'衝浪旅行板袋','SURFBOARD BAGS - DAY USE':'日常單板袋','SURFBOARD SOCKS':'板襪','BIKE BACKPACKS WOMENS & YOUTH':'女款／兒童單車背包','BIKE BACKPACKS':'單車水袋背包','BIKE HIP PACKS':'單車腰包','BIKE TRAVEL':'載車墊／托運袋','BUILDER PACKS & ACCESSORIES':'Builder 步道背包','SURF BAGS':'乾濕分離包','SMALL ACCESSORIES':'筆袋／便當袋','GROM | MISSION':'Grom／Mission','VALUE CHANNEL':'Value Channel','EQ DUFFLE':'EQ 旅行袋','NEO COATED TRAVEL':'Neo Coated 旅行','SPLIT FRANCHISE':'Split 旅行','365 TRAVEL':'365 旅行箱','TRAVEL KITS':'盥洗包','HIP PACKS':'腰包','TOTES':'托特包','STREET（96 HELI／MISSION）':'Street 街頭版','CAMPUS 週年／PREMIUM':'Campus 週年／Premium','MISSION（雪地背包）':'Mission 雪地背包','HELI DAYPACK LT':'Heli Daypack LT','J-CONNECTION 2.0':'J-Connection 2.0','RENOVATION 2.0':'Renovation 2.0','ATLAS 2.0':'Atlas 2.0','EDUCATED':'Educated','METHOD':'Method','VERGE':'Verge','HELI 2.0':'Heli 2.0 野雪','POACHER 2.0':'Poacher 2.0'},CFG.short||{});

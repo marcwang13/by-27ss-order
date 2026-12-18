@@ -8,3 +8,4 @@
 - 架構：DSTC（照 PXG FW27 的 index.html 改，`tools/v1217/adapt_from_pxg.py`），不放過往銷售數據
 - 重產順序：build.py → to_dstc.py（data.js／rp.js／pc.js）→ story_conv.py → adapt_from_pxg.py（index.html）
 - 樹狀圖：`tools/tree/cfg/by27ss_1217.py`（REPO 指向一個有 data.js、big/、story.js 的資料夾）
+- 2026-12-18：篩選拿掉「季節」「產地」，加「台灣出貨月份」（原廠到倉 ETA＋30 天，index.html 讀入時算 `i.tw`）；商品卡原廠標記改成品名旁的徽章；下單分析（網頁＋Excel）加「依台灣出貨月份」「台灣出貨月份 × 大類」，網頁另有各月到貨明細；樹狀圖每款加原廠標記徽章與「原廠標記」篩選（tools/tree/tpl.html、gen.py 帶 `tg`）
