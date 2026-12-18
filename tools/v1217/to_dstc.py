@@ -90,7 +90,10 @@ open(os.path.join(O, 'data.js'), 'w').write('/* BLACK YAK 27SS 經銷訂貨（�
 _wf = os.path.join(os.path.dirname(os.path.abspath(__file__)), 'web', 'web_rp.json')
 WEB = json.load(open(_wf)) if os.path.exists(_wf) else {'RP': {}, 'RPI': {}, 'RPN': {}}
 RP.update(WEB['RP'])
-open(os.path.join(O, 'rp.js'), 'w').write('// BLACK YAK 27SS 舊款實拍（韓國相似款），沿用 27SS 舊站 krp。BY_RP: 圖檔鍵 → [寬,高]（../big/<鍵>.jpg）；BY_RPS: 款號 → 同款參考照\nwindow.BY_RP=' + json.dumps(RP) + ';\nwindow.BY_RPI=' + json.dumps(WEB['RPI'], ensure_ascii=False) + ';window.BY_RPB={};window.BY_RPN=' + json.dumps(WEB['RPN'], ensure_ascii=False) + ';\nwindow.BY_RPS=' + json.dumps(RPS, ensure_ascii=False) + ';\n')
+_cf = os.path.join(os.path.dirname(os.path.abspath(__file__)), 'web', 'cref.json')
+CREF = json.load(open(_cf)) if os.path.exists(_cf) else {'RP': {}, 'CREF': {}}
+RP.update(CREF['RP'])
+open(os.path.join(O, 'rp.js'), 'w').write('// BLACK YAK 27SS 舊款實拍（韓國相似款），沿用 27SS 舊站 krp。BY_RP: 圖檔鍵 → [寬,高]（../big/<鍵>.jpg）；BY_RPS: 款號 → 同款參考照\nwindow.BY_RP=' + json.dumps(RP) + ';\nwindow.BY_RPI=' + json.dumps(WEB['RPI'], ensure_ascii=False) + ';window.BY_RPB={};window.BY_CREF=' + json.dumps(CREF['CREF'], ensure_ascii=False) + ';window.BY_RPN=' + json.dumps(WEB['RPN'], ensure_ascii=False) + ';\nwindow.BY_RPS=' + json.dumps(RPS, ensure_ascii=False) + ';\n')
 open(os.path.join(O, 'pc.js'), 'w').write('window.BY_PC={};\n')
 allsz = []
 for it in out:

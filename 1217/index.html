@@ -236,6 +236,7 @@ main{padding-block:12px}
 .pic .sw{left:4px;right:4px;bottom:4px;gap:3px}
 .pic .sw button{flex:1;border:1.5px solid #111111;font-size:11px;padding:2px 4px;border-radius:4px;background:#fff;color:#111111;font-weight:600;cursor:zoom-in}
 .pic .sw button:hover{background:#111111;color:#fff}
+.crefb{position:absolute;top:4px;right:4px;z-index:2;border:1.5px solid #111111;font-size:10px;line-height:1.4;padding:1px 6px;border-radius:10px;background:#fff;color:#111111;font-weight:600;cursor:zoom-in;white-space:nowrap}.crefb:hover{background:#111111;color:#fff}
 .pic .sw button[aria-pressed="true"]{background:var(--acc)}
 .pic .sw button[disabled]{border-color:#c4c7cf;color:#a3a7b0;background:#f3f4f6;cursor:default}
 .pic .sw button[disabled]:hover{background:#f3f4f6;color:#a3a7b0}
@@ -852,6 +853,8 @@ ITEMS.forEach(i=>{ if(i.hasRP&&RPN[i.id]) i.rpNote=RPN[i.id]; const s=RPS[i.styl
   if(s.pri||!i.rpBorrow){ const old=i.ph0||[]; i.photos=[...old,...s.p.map(x=>x[0])]; i.phcap=[...old.map(()=>'原廠配色照'),...s.p.map(x=>x[1])]; i.rpBorrow=note; i.rpBorrowOnly=!old.length; }
   else { i.photos=[...i.photos,...s.p.map(x=>x[0])]; i.phcap=[...i.phcap,...s.p.map(x=>x[1])]; i.rpBorrow+='\n另附同款樣品照：'+note; } });
 const hasImg = h=>!!(h&&(IMG[h]||RP[h]));
+const CREF = window.BY_CREF || {}; ITEMS.forEach(i=>{ if(CREF[i.id]) i.cref=CREF[i.id]; });
+const CREF_NOTE='顏色參考：這張是 BLACK YAK 其他款、同色碼的官網照片，只用來看顏色，款式不是本款';
 const BY = Object.fromEntries(ITEMS.map(i=>[i.id,i]));
 // 單色款式圖：有裁切框的款色，款式圖（卡片、放大、Excel）只顯示該色。it.photos 只放實體圖（配色照），沒有就顯示「實體圖待更新」
 const PC = window.BY_PC || {};
@@ -964,7 +967,7 @@ function picHTML(it){
   const ph=it.photos||[];
   const h = it.doll||ph[0];
   const src = h && IMG[h];
-  const sw = `<div class="sw">${it.doll?'<button data-pic="doll">款式圖</button>':''}<button data-pic="photo"${ph.length?'':' disabled title="沒有實體圖"'}${(it.rpBorrow||it.rpNote)?` title="${esc(it.rpBorrow||it.rpNote)}"`:''}>${it.rpBorrowOnly?'同款實體圖':'實體圖'}${ph.length>1?' '+ph.length:''}</button></div>`;
+  const sw = `<div class="sw">${it.doll?'<button data-pic="doll">款式圖</button>':''}<button data-pic="photo"${ph.length?'':' disabled title="沒有實體圖"'}${(it.rpBorrow||it.rpNote)?` title="${esc(it.rpBorrow||it.rpNote)}"`:''}>${it.rpBorrowOnly?'同款實體圖':'實體圖'}${ph.length>1?' '+ph.length:''}</button></div>${it.cref?`<button class="crefb" data-pic="cref" title="${esc(it.cref[1])}">顏色參考</button>`:''}`;
   if(!h&&!src) return `<span class="none">圖片待補</span>`;
   const pc=(PC[it.id]&&h&&h===it.doll)?` data-pc="${esc(it.id)}"`:'';
   const fb=src?` onerror="this.onerror=null;this.src='${src}'"`:'';
@@ -990,12 +993,12 @@ async function zmDownload(){ const im=document.querySelector('#overlay .zm-img i
   document.addEventListener('pointerup',()=>{ if(!drag) return; drag=null; const zi=document.querySelector('#overlay .zm-img'); if(zi) zi.classList.remove('drag'); });
   document.addEventListener('wheel',e=>{ const zi=e.target.closest('#overlay .zm-img'); if(!zi) return; e.preventDefault(); zmSet(ZM.s*(e.deltaY<0?1.15:1/1.15)); },{passive:false});
   document.addEventListener('dblclick',e=>{ if(!e.target.closest('#overlay .zm-img')||e.target.closest('.zm-tools,.zm-arrow')) return; ZM.s>1?zmReset():zmSet(2.5); }); }
-function openLB(id,kind,ev){ const it=BY[id]; const ph=it.photos||[]; if(kind==='photo'&&!ph.length) kind='doll'; if(kind==='doll'&&!it.doll) kind='photo'; LB={id,kind,i:0,ox:ev?ev.clientX:null,oy:ev?ev.clientY:null}; zmBig(false); renderLB(true); zmReset(); }
+function openLB(id,kind,ev){ const it=BY[id]; const ph=it.photos||[]; if(kind==='cref'&&!it.cref) kind='photo'; if(kind==='photo'&&!ph.length) kind='doll'; if(kind==='doll'&&!it.doll) kind=ph.length?'photo':(it.cref?'cref':'photo'); LB={id,kind,i:0,ox:ev?ev.clientX:null,oy:ev?ev.clientY:null}; zmBig(false); renderLB(true); zmReset(); }
 // 實體圖放大：圖片區高度沿用娃娃圖圖框高度（min(76vh,620px)），照片 contain 填滿高度；視窗寬度依照片比例收窄貼合（上下左右只留 8px 內距），
 // 最窄 300px 讓標題列／切換鈕／借圖說明可讀（文字換行），最寬 min(94vw,960px)；寬度不夠（手機）時改縮視窗高度貼合。用照片原始寬高（rp.js）同步計算，切換不閃動。直接用 2000px 原檔由瀏覽器縮小
 function fitPhoto(){ const z=document.querySelector('#overlay .zm'); if(!z) return; const zi=z.querySelector('.zm-img');
-  if(!LB||LB.kind!=='photo'){ z.style.width=''; z.style.height=''; return; }
-  const it=BY[LB.id], h=(it.photos||[])[LB.i], d=RP[h]; if(!d||!zi){ z.style.width=''; z.style.height=''; return; }
+  if(!LB||(LB.kind!=='photo'&&LB.kind!=='cref')){ z.style.width=''; z.style.height=''; return; }
+  const it=BY[LB.id], h=LB.kind==='cref'?it.cref[0]:(it.photos||[])[LB.i], d=RP[h]; if(!d||!zi){ z.style.width=''; z.style.height=''; return; }
   const ar=d[0]/d[1], P=16, vw=document.documentElement.clientWidth, vh=window.innerHeight;
   const H0=Math.min(vh*.76,620), maxW=Math.min(vw*.94,960), minW=Math.min(300,maxW);
   z.style.height=H0+'px';
@@ -1005,18 +1008,20 @@ function fitPhoto(){ const z=document.querySelector('#overlay .zm'); if(!z) retu
     const nw=Math.max(minW,Math.round(iw)); z.style.width=nw+'px'; z.style.height=Math.round(chrome+ih)+'px'; if(Math.abs(nw-w)<2) break; w=nw; } }
 window.addEventListener('resize',()=>fitPhoto());
 function renderLB(anim){
-  const it=BY[LB.id]; const ph=it.photos||[]; const isP=LB.kind==='photo';
-  const h=isP?ph[LB.i]:it.doll;
-  const img=h?`<img src="${big(h)}" alt="${esc(it.en+' '+it.color)}"${(!isP&&PC[it.id])?` data-pc="${esc(it.id)}"`:''}${IMG[h]?` onerror="this.onerror=null;this.src='${IMG[h]}'"`:''}>`:'<span class="none">尚無圖片</span>';
-  const cap=(isP&&it.phcap&&it.phcap[LB.i])?`<span class="zm-cap">${esc(it.phcap[LB.i])}</span>`:'';
+  const it=BY[LB.id]; const ph=it.photos||[]; const isC=LB.kind==='cref'; const isP=LB.kind==='photo';
+  const h=isC?it.cref[0]:isP?ph[LB.i]:it.doll;
+  const img=h?`<img src="${big(h)}" alt="${esc(it.en+' '+it.color)}"${(!isP&&!isC&&PC[it.id])?` data-pc="${esc(it.id)}"`:''}${IMG[h]?` onerror="this.onerror=null;this.src='${IMG[h]}'"`:''}>`:'<span class="none">尚無圖片</span>';
+  const cap=isC?`<span class="zm-cap">${esc(it.cref[1])}</span>`:(isP&&it.phcap&&it.phcap[LB.i])?`<span class="zm-cap">${esc(it.phcap[LB.i])}</span>`:'';
+  const noteTxt=isC?CREF_NOTE:(it.rpBorrow||it.rpNote||'');
 
   const arrows=(isP&&ph.length>1)?`<button class="zm-arrow l" data-lb="-1" aria-label="上一張">‹</button><button class="zm-arrow r" data-lb="1" aria-label="下一張">›</button>`:'';
-  const tabs=(it.doll&&ph.length)?`<div class="zm-tabs"><button data-lbk="doll" aria-pressed="${!isP}">款式圖</button><button data-lbk="photo" aria-pressed="${isP}">實體圖</button></div>`:'';
+  const tb=[it.doll?['doll','款式圖']:null,ph.length?['photo','實體圖']:null,it.cref?['cref','顏色參考']:null].filter(Boolean);
+  const tabs=tb.length>1?`<div class="zm-tabs">${tb.map(([k,t])=>`<button data-lbk="${k}" aria-pressed="${LB.kind===k}">${t}</button>`).join('')}</div>`:'';
   const cnt=(isP&&ph.length>1)?`<span class="zm-count">${LB.i+1}/${ph.length}</span>`:'';
   const style=(anim&&LB.ox!=null)?` style="transform-origin:${LB.ox}px ${LB.oy}px"`:'';
   const existing=document.querySelector('#overlay .zm');
-  if(existing && !anim){ existing.className='zm '+(isP?'photo':'doll'); const zi=existing.querySelector('.zm-img'); zi.innerHTML=img+zmTools(); zmReset(); existing.querySelector('.zm-nav').innerHTML=arrows; existing.querySelector('.zm-bar').innerHTML=`<span class="nm">${esc(it.zh||it.en)} ・ ${esc(it.color)}</span>${cap}${cnt}${tabs}`; fitPhoto(); return; }
-  $('#overlay').innerHTML=`<div class="zm-scrim" data-close><div class="zm ${isP?'photo':'doll'}" role="dialog" aria-label="商品圖片"${style}><button class="zm-x" data-close aria-label="關閉">×</button><div class="zm-img">${img}${zmTools()}</div><div class="zm-nav">${arrows}</div>${(it.rpBorrow||it.rpNote)?`<div class="zm-note">${esc(it.rpBorrow||it.rpNote)}</div>`:''}<div class="zm-bar"><span class="nm">${esc(it.zh||it.en)} ・ ${esc(it.color)}</span>${cap}${cnt}${tabs}</div></div></div>`;
+  if(existing && !anim){ existing.className='zm '+((isP||isC)?'photo':'doll'); { const on=existing.querySelector('.zm-note'); if(on) on.remove(); if(noteTxt) existing.querySelector('.zm-bar').insertAdjacentHTML('beforebegin',`<div class="zm-note">${esc(noteTxt)}</div>`); } const zi=existing.querySelector('.zm-img'); zi.innerHTML=img+zmTools(); zmReset(); existing.querySelector('.zm-nav').innerHTML=arrows; existing.querySelector('.zm-bar').innerHTML=`<span class="nm">${esc(it.zh||it.en)} ・ ${esc(it.color)}</span>${cap}${cnt}${tabs}`; fitPhoto(); return; }
+  $('#overlay').innerHTML=`<div class="zm-scrim" data-close><div class="zm ${(isP||isC)?'photo':'doll'}" role="dialog" aria-label="商品圖片"${style}><button class="zm-x" data-close aria-label="關閉">×</button><div class="zm-img">${img}${zmTools()}</div><div class="zm-nav">${arrows}</div>${noteTxt?`<div class="zm-note">${esc(noteTxt)}</div>`:''}<div class="zm-bar"><span class="nm">${esc(it.zh||it.en)} ・ ${esc(it.color)}</span>${cap}${cnt}${tabs}</div></div></div>`;
   fitPhoto();
   if(anim&&LB.ox!=null){ const z=$('#overlay .zm'); const r=z.getBoundingClientRect(); z.style.transformOrigin=`${LB.ox-r.left}px ${LB.oy-r.top}px`; }
 }
