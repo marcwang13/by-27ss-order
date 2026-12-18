@@ -143,3 +143,4 @@ print('ok; PXG 剩', len(left), '處：', [s[max(0, i - 40):i + 30].replace('\n'
 
 # 款數顯示（2026-12-18）
 import subprocess; subprocess.run([sys.executable if 'sys' in dir() else 'python3', os.path.join(ROOT, 'tools/v1217/patch_style_count.py')], check=True)
+subprocess.run([sys.executable if 'sys' in dir() else 'python3', os.path.join(ROOT, 'tools/v1217/patch_admin_amount.py')], check=True)
