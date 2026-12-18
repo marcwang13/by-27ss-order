@@ -835,6 +835,8 @@ tfoot td{font-weight:700;background:var(--sunk)}
 const ITEMS = window.SDR_ITEMS || [];
 // 台灣出貨月份＝原廠到倉 ETA（launch）＋30 天（2026-12-18 Marc）；沒有 ETA 的寫「未定」
 ITEMS.forEach(i=>{ const m=/^(\d{4})\/(\d{1,2})\/(\d{1,2})/.exec(i.launch||''); if(!m){ i.tw='未定'; i.twk=999999; return; } const d=new Date(+m[1],+m[2]-1,+m[3]+30); i.tw=d.getFullYear()+'年'+(d.getMonth()+1)+'月'; i.twk=d.getFullYear()*100+d.getMonth()+1; });
+// 原廠 ETA 早於 2026/12 的款色（2026-12-18 Marc：備註寫就好）
+ITEMS.forEach(i=>{ if(i.twk<202612){ const t='原廠到倉 ETA '+i.launch+' 已過，可能是現貨，實際出貨時間請再跟業務確認'; i.note=i.note?i.note+'；'+t:t; } });
 const TW_ORD=[...new Map(ITEMS.slice().sort((a,b)=>a.twk-b.twk).map(i=>[i.tw,1])).keys()];
 const IMG = window.SDR_IMG || {};
 // 實體圖（rp.js）：BY_RPI 款色 id → [[圖檔鍵, 說明]]，圖檔在 big/<鍵>.jpg（長邊 2000px）；RP 記寬高。放大檢視圖框與娃娃圖相同，照片限制在娃娃圖顯示範圍內 contain
