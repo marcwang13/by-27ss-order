@@ -743,7 +743,7 @@ tfoot td{font-weight:700;background:var(--sunk)}
   <div class="wrap">
     <div class="stat"><small>款</small><b class="num" id="t-sty">0</b></div>
     <div class="stat"><small id="t-qtyl">件數</small><b class="num" id="t-qty">0</b></div>
-    <div class="stat" hidden><small>零售金額</small><b class="num" id="t-amt">0</b></div>
+    <div class="stat"><small>零售金額 TWD</small><b class="num" id="t-amt">0</b></div>
     <div class="stat" id="t-br" hidden><small id="t-brn">本店</small><b class="num" id="t-brq">0</b></div>
     <div class="stat" id="t-edit" hidden><small>編輯中</small><b class="num" id="t-eid" style="font-size:13px"></b></div>
     <div class="act">
@@ -907,7 +907,7 @@ function recalcAgg(){ if(!S.chain) return; const a={}; for(const b of S.br){ con
 function curQ(){ return S.chain?(S.bq[S.cur]=S.bq[S.cur]||{}):S.qty; }
 function brId(){ return 'b'+Math.random().toString(36).slice(2,8); }
 function brStats(b){ const m=S.bq[b.id]||{}; let sty=0,qty=0,amt=0; const st=new Set(); for(const id in m){ let q=0; for(const z in m[id]) q+=m[id][z]||0; if(q){ sty++; BY[id]&&st.add(BY[id].style); qty+=q; amt+=q*((BY[id]&&BY[id].price)||0); } } return {sty:st.size,qty,amt}; }
-function branchTableHTML(){ if(!S.chain||!S.br.length) return ''; const rows=S.br.map(b=>{ const t=brStats(b); return `<tr><td>${esc(b.name)}</td><td class="r num">${t.sty}</td><td class="r num">${fmt(t.qty)}</td></tr>`; }).join(''); const T=totals(); return `<div class="tbl"><table><thead><tr><th>分店</th><th class="r">款</th><th class="r">件數</th></tr></thead><tbody>${rows}</tbody><tfoot><tr><td>合計</td><td class="r num">${T.nst}</td><td class="r num">${fmt(T.qty)}</td></tr></tfoot></table></div>`; }
+function branchTableHTML(){ if(!S.chain||!S.br.length) return ''; const rows=S.br.map(b=>{ const t=brStats(b); return `<tr><td>${esc(b.name)}</td><td class="r num">${t.sty}</td><td class="r num">${fmt(t.qty)}</td><td class="r num">${fmt(t.amt)}</td></tr>`; }).join(''); const T=totals(); return `<div class="tbl"><table><thead><tr><th>分店</th><th class="r">款</th><th class="r">件數</th><th class="r">零售金額</th></tr></thead><tbody>${rows}</tbody><tfoot><tr><td>合計</td><td class="r num">${T.nst}</td><td class="r num">${fmt(T.qty)}</td><td class="r num">${fmt(T.amt)}</td></tr></tfoot></table></div>`; }
 function branchesForExport(){ return (S.chain&&S.br.length)?S.br.map(b=>({name:b.name,qty:S.bq[b.id]||{}})):null; }
 function branchesFromOrder(o){ return (o.branches&&o.branches.length)?o.branches.map(b=>({name:b.name,qty:qtyFromLines(b.lines)})):null; }
 function itemQty(id){ const m=S.qty[id]; if(!m) return 0; let t=0; for(const k in m) t+=m[k]||0; return t; }
@@ -1308,7 +1308,7 @@ function applyMode(){ renderAcct(); $('#offbar').hidden=!OFF; $('#b-review').tex
 // ---------- review & submit ----------
 // ---------- order overview (category pies) ----------
 const OV_COL=['#141414','#c2410c','#fb923c','#fed7aa','#1f6f78','#5fb3b3','#c08a2e','#e2bf7d','#6b6f7a','#b0b5bf'];
-function catRows(lines){ const m={}; for(const l of lines){ const c=(BY[l.k]&&BY[l.k].cat)||l.cat||'其他'; const r=m[c]=m[c]||{cat:c,qty:0,amt:0}; r.qty+=l.qty; r.amt+=l.qty*(l.price||0); } return Object.values(m); }
+function catRows(lines){ const m={}; for(const l of lines){ const c=(BY[l.k]&&BY[l.k].cat)||l.cat||'其他'; const r=m[c]=m[c]||{cat:c,qty:0,amt:0}; r.qty+=l.qty; r.amt+=l.qty*(l.price||(BY[l.k]&&BY[l.k].price)||0); } return Object.values(m); }
 function topN(rows,key){ rows=[...rows].sort((a,b)=>b[key]-a[key]); if(rows.length<=9) return rows; const top=rows.slice(0,8); const rest=rows.slice(8).reduce((o,r)=>({cat:'其他',qty:o.qty+r.qty,amt:o.amt+r.amt}),{cat:'其他',qty:0,amt:0}); return [...top,rest]; }
 function pie(rows,key,label){
   const tot=rows.reduce((a,r)=>a+r[key],0); const R=52, C=2*Math.PI*R; let off=0;
@@ -1317,7 +1317,7 @@ function pie(rows,key,label){
 }
 const GEN_COL={'男':'#2f3e52','女':'#d8656c','中性':'#a48a6b'};
 const genOf=l=>(BY[l.k]&&BY[l.k].gen)||'中性';
-function genRows(lines){ const m={}; for(const l of lines){ const g=genOf(l); const r=m[g]=m[g]||{cat:g,qty:0,amt:0}; r.qty+=l.qty; r.amt+=l.qty*(l.price||0); } return ['男','女','中性'].filter(g=>m[g]).map(g=>m[g]); }
+function genRows(lines){ const m={}; for(const l of lines){ const g=genOf(l); const r=m[g]=m[g]||{cat:g,qty:0,amt:0}; r.qty+=l.qty; r.amt+=l.qty*(l.price||(BY[l.k]&&BY[l.k].price)||0); } return ['男','女','中性'].filter(g=>m[g]).map(g=>m[g]); }
 function ovCard(rows,key,title,colors){ const rs=colors?rows:topN(rows,key); const tot=rs.reduce((a,r)=>a+r[key],0); const col=(r,i)=>colors?colors[r.cat]:OV_COL[i%OV_COL.length];
   const R=52, C=2*Math.PI*R; let off=0;
   const segs=tot?rs.map((r,i)=>{ const f=r[key]/tot; const len=f*C; const el=`<circle r="${R}" cx="66" cy="66" fill="none" stroke="${col(r,i)}" stroke-width="22" stroke-dasharray="${len} ${C-len}" stroke-dashoffset="${-off}" transform="rotate(-90 66 66)"><title>${esc(r.cat)} ${Math.round(f*1000)/10}%</title></circle>`; off+=len; return el; }).join(''):'';
@@ -1327,8 +1327,8 @@ function ovCard(rows,key,title,colors){ const rs=colors?rows:topN(rows,key); con
 const OVSTORE={}; let ovN=0;
 function ovInner(lines,g){ const gr=genRows(lines); const sub=g==='all'?lines:lines.filter(l=>genOf(l)===g); const cr=catRows(sub);
   const tabs=`<div class="zm-tabs ov-g">${[['all','全部'],...gr.map(r=>[r.cat,r.cat])].map(([k,n])=>`<button data-ovg="${k}" aria-pressed="${k===g}">${n}</button>`).join('')}</div>`;
-  return `<div class="ov-sec">依性別</div><div class="ov-wrap">${ovCard(gr,'qty','性別件數佔比',GEN_COL)}</div>
-  <div class="ov-sec">依品類 ${tabs}</div>${cr.length?`<div class="ov-wrap">${ovCard(cr,'qty',(g==='all'?'':g+'・')+'品類件數佔比')}</div>`:'<div class="ov-empty">這個性別沒有下單。</div>'}`; }
+  return `<div class="ov-sec">依性別</div><div class="ov-wrap">${ovCard(gr,'qty','性別件數佔比',GEN_COL)}${ovCard(gr,'amt','性別金額佔比（零售）',GEN_COL)}</div>
+  <div class="ov-sec">依品類 ${tabs}</div>${cr.length?`<div class="ov-wrap">${ovCard(cr,'qty',(g==='all'?'':g+'・')+'品類件數佔比')}${ovCard(cr,'amt',(g==='all'?'':g+'・')+'品類金額佔比（零售）')}</div>`:'<div class="ov-empty">這個性別沒有下單。</div>'}`; }
 function overviewHTML(lines){
   if(!lines.length) return '<div class="ov-empty">還沒有數量。填了尺寸數量後，這裡會依性別和品類顯示件數和金額佔比。</div>';
   const k='ov'+(++ovN); OVSTORE[k]=lines; return `<div class="ov" data-ovk="${k}">${ovInner(lines,'all')}</div>`; }
@@ -1336,7 +1336,7 @@ document.addEventListener('click',e=>{ const b=e.target.closest('[data-ovg]'); i
 function openOverview(){
   const L=lines(S.qty); const t=totals();
   $('#overlay').innerHTML=`<div class="scrim"><div class="panel" role="dialog" aria-label="下單總覽"><div class="phead"><h2>下單總覽</h2><button class="btn sm x" data-close>關閉</button></div>
-  <div class="kpis"><div class="kpi"><small>款</small><b>${t.nst}</b></div><div class="kpi"><small>件數</small><b>${fmt(t.qty)}</b></div><div class="kpi"><small>品類數</small><b>${catRows(L).length}</b></div></div>
+  <div class="kpis"><div class="kpi"><small>款</small><b>${t.nst}</b></div><div class="kpi"><small>件數</small><b>${fmt(t.qty)}</b></div><div class="kpi"><small>零售金額 TWD</small><b>${fmt(t.amt)}</b></div><div class="kpi"><small>品類數</small><b>${catRows(L).length}</b></div></div>
   ${overviewHTML(L)}${branchTableHTML()}</div></div>`;
 }
 $('#b-review').addEventListener('click',openReview);
@@ -1344,13 +1344,13 @@ $('#b-ov').addEventListener('click',openOverview);
 $('#b-an').addEventListener('click',()=>openAnalysis(S.qty,branchesForExport()||[],S.dealer.store||''));
 function openReview(){
   const L=lines(S.qty); const t=totals();
-  const rows=L.map(l=>`<tr><td>${esc(l.zh||l.en)}<div class="code">${esc(l.style)} ／ ${esc(l.sku)}</div></td><td>${esc(l.color)}</td><td>${esc(l.size)}</td><td class="r num">${l.qty}</td></tr>`).join('');
+  const rows=L.map(l=>`<tr><td>${esc(l.zh||l.en)}<div class="code">${esc(l.style)} ／ ${esc(l.sku)}</div></td><td>${esc(l.color)}</td><td>${esc(l.size)}</td><td class="r num">${l.qty}</td><td class="r num">${fmt(l.qty*(l.price||0))}</td></tr>`).join('');
   $('#overlay').innerHTML=`<div class="scrim"><div class="panel" role="dialog" aria-label="檢視訂單">
     <div class="phead"><h2>${adminEditing()?'業務編輯訂單':S.editing?'更新訂單':'檢視訂單'}</h2><button class="btn sm x" data-close>關閉</button></div>
-    <div class="kpis"><div class="kpi"><small>款</small><b>${t.nst}</b></div><div class="kpi"><small>件數</small><b>${fmt(t.qty)}</b></div><div class="kpi"><small>經銷商</small><b style="font-family:var(--f-body);font-size:15px">${esc(S.dealer.store||'—')}</b></div></div>
+    <div class="kpis"><div class="kpi"><small>款</small><b>${t.nst}</b></div><div class="kpi"><small>件數</small><b>${fmt(t.qty)}</b></div><div class="kpi"><small>零售金額 TWD</small><b>${fmt(t.amt)}</b></div><div class="kpi"><small>經銷商</small><b style="font-family:var(--f-body);font-size:15px">${esc(S.dealer.store||'—')}</b></div></div>
     ${overviewHTML(L)}
     ${branchTableHTML()}
-    <div class="tbl"><table><thead><tr><th>品名</th><th>顏色</th><th>尺寸</th><th class="r">數量</th></tr></thead><tbody>${rows}</tbody><tfoot><tr><td colspan="3">合計</td><td class="r num">${fmt(t.qty)}</td></tr></tfoot></table></div>
+    <div class="tbl"><table><thead><tr><th>品名</th><th>顏色</th><th>尺寸</th><th class="r">數量</th><th class="r">零售金額</th></tr></thead><tbody>${rows}</tbody><tfoot><tr><td colspan="3">合計</td><td class="r num">${fmt(t.qty)}</td><td class="r num">${fmt(t.amt)}</td></tr></tfoot></table></div>
     ${adminEditing()?`<label class="chk"><input type="checkbox" id="ae-notify" checked><span>寄「訂單已由業務調整」通知和新的 Excel 訂單本給客人${S.admin.account?'（'+esc(S.admin.account)+'）':''}。不勾就只更新試算表，通知信只寄給你。</span></label>`:''}
     <div id="sub-msg"></div>
     <div style="display:flex;gap:8px;justify-content:flex-end;flex-wrap:wrap">
@@ -1608,7 +1608,7 @@ function analyzeLines(lines){
     const size=String(l.size||'');
     let c=colors.get(ck);
     if(!c){ c={sheet:it?it.sheet:(l.sheet||'其他'),series:anSeries(it),group:anGroupOf(it),qty:0,amt:0,sizes:new Set()}; colors.set(ck,c); }
-    const price=Number(l.price!=null&&l.price!==''?l.price:(it&&it.price)||0);
+    const price=lp(l);
     c.qty+=qty; c.amt+=qty*price;
     if(size) c.sizes.add(ck+'|'+size);
   }
@@ -1621,6 +1621,7 @@ function analyzeLines(lines){
   }
   return {tot,bySheet,bySeries,byGroup};
 }
+function lp(l){ const p=Number(l&&l.price); if(p>0) return p; const it=anItem(l); return Number(it&&it.price)||0; }
 function anPct(n,d){ return d?(Math.round(n/d*1000)/10).toFixed(1)+'%':'–'; }
 function anGroupRows(a){
   const rows=[], seen=new Set(AN_GROUPS.map(g=>g[0]));
@@ -1637,8 +1638,8 @@ function anSheetRows(a){
 function anSeriesRows(a){ return [...a.bySeries.values()].sort((x,y)=>y.amt-x.amt||y.qty-x.qty||String(x.key).localeCompare(String(y.key),'zh-Hant')); }
 function anTable(title,label,rows,tot,note){
   if(!rows.length) return '';
-  const body=rows.map(r=>`<tr><td>${esc(r.key)}</td><td class="r num">${fmt(r.colors)}</td><td class="r num">${fmt(r.sizes)}</td><td class="r num">${fmt(r.qty)}</td><td class="r num">${anPct(r.qty,tot.qty)}</td></tr>`).join('');
-  return `<div><h3>${esc(title)}</h3><div class="tbl"><table><thead><tr><th>${esc(label)}</th><th class="r">款色數</th><th class="r">尺寸數</th><th class="r">件數</th><th class="r">件數佔比</th></tr></thead><tbody>${body}</tbody><tfoot><tr><td>合計</td><td class="r num">${fmt(tot.colors)}</td><td class="r num">${fmt(tot.sizes)}</td><td class="r num">${fmt(tot.qty)}</td><td class="r num">100%</td></tr></tfoot></table></div>${note?`<p class="subnote">${note}</p>`:''}</div>`;
+  const body=rows.map(r=>`<tr><td>${esc(r.key)}</td><td class="r num">${fmt(r.colors)}</td><td class="r num">${fmt(r.sizes)}</td><td class="r num">${fmt(r.qty)}</td><td class="r num">${anPct(r.qty,tot.qty)}</td><td class="r num">${fmt(r.amt)}</td><td class="r num">${anPct(r.amt,tot.amt)}</td></tr>`).join('');
+  return `<div><h3>${esc(title)}</h3><div class="tbl"><table><thead><tr><th>${esc(label)}</th><th class="r">款色數</th><th class="r">尺寸數</th><th class="r">件數</th><th class="r">件數佔比</th><th class="r">零售金額</th><th class="r">金額佔比</th></tr></thead><tbody>${body}</tbody><tfoot><tr><td>合計</td><td class="r num">${fmt(tot.colors)}</td><td class="r num">${fmt(tot.sizes)}</td><td class="r num">${fmt(tot.qty)}</td><td class="r num">100%</td><td class="r num">${fmt(tot.amt)}</td><td class="r num">100%</td></tr></tfoot></table></div>${note?`<p class="subnote">${note}</p>`:''}</div>`;
 }
 function anTables(a,notes){
   if(!a.tot.qty) return '';
@@ -1658,7 +1659,7 @@ function anAdminHTML(os){
   for(const o of live){ const n=storeName(o); if(!byStore.has(n)) byStore.set(n,[]); byStore.get(n).push(o); }
   const cust=[...byStore.entries()].map(([name,list])=>{ const x=analyzeLines(list.flatMap(o=>o.lines||[])); return {key:name,n:list.length,...x.tot}; }).sort((x,y)=>y.amt-x.amt||y.qty-x.qty||x.key.localeCompare(y.key,'zh-Hant'));
   const qty=cust.reduce((t,r)=>t+r.qty,0), amt=cust.reduce((t,r)=>t+r.amt,0);
-  const custHTML=cust.length?`<div><h3>依經銷商</h3><div class="tbl"><table><thead><tr><th>經銷商</th><th class="r">訂單</th><th class="r">款色數</th><th class="r">尺寸數</th><th class="r">件數</th><th class="r">件數佔比</th></tr></thead><tbody>${cust.map(r=>`<tr><td>${esc(r.key)}</td><td class="r num">${r.n}</td><td class="r num">${fmt(r.colors)}</td><td class="r num">${fmt(r.sizes)}</td><td class="r num">${fmt(r.qty)}</td><td class="r num">${anPct(r.qty,qty)}</td></tr>`).join('')}</tbody><tfoot><tr><td>合計</td><td class="r num">${cust.reduce((t,r)=>t+r.n,0)}</td><td class="r num">–</td><td class="r num">–</td><td class="r num">${fmt(qty)}</td><td class="r num">100%</td></tr></tfoot></table></div><p class="subnote">同一款色若好幾家都有下，各家各算 1，所以款色數和尺寸數不能把各家相加。要看全部一共幾款，把上面的範圍改回「全部」。</p></div>`:'';
+  const custHTML=cust.length?`<div><h3>依經銷商</h3><div class="tbl"><table><thead><tr><th>經銷商</th><th class="r">訂單</th><th class="r">款色數</th><th class="r">尺寸數</th><th class="r">件數</th><th class="r">件數佔比</th><th class="r">零售金額</th><th class="r">金額佔比</th></tr></thead><tbody>${cust.map(r=>`<tr><td>${esc(r.key)}</td><td class="r num">${r.n}</td><td class="r num">${fmt(r.colors)}</td><td class="r num">${fmt(r.sizes)}</td><td class="r num">${fmt(r.qty)}</td><td class="r num">${anPct(r.qty,qty)}</td><td class="r num">${fmt(r.amt)}</td><td class="r num">${anPct(r.amt,amt)}</td></tr>`).join('')}</tbody><tfoot><tr><td>合計</td><td class="r num">${cust.reduce((t,r)=>t+r.n,0)}</td><td class="r num">–</td><td class="r num">–</td><td class="r num">${fmt(qty)}</td><td class="r num">100%</td><td class="r num">${fmt(amt)}</td><td class="r num">100%</td></tr></tfoot></table></div><p class="subnote">同一款色若好幾家都有下，各家各算 1，所以款色數和尺寸數不能把各家相加。要看全部一共幾款，把上面的範圍改回「全部」。</p></div>`:'';
   const note=`款色數是有下單的款號加顏色，同一個色碼算 1。尺寸數是再把有填數量的尺寸分開算，同一款色下了三個尺寸就計 3。上面的圓餅圖仍是性別和品類的件數、金額；這裡補的是下了幾款，並依大類、分頁和系列分開。對不到商品的明細，大類和系列標成「找不到商品」。作廢訂單不計入。${voidN?`這次有 ${voidN} 張作廢，已排除。`:''}`;
   const empty=!a.tot.qty?'<div class="ov-empty">這個範圍還沒有可計算的數量。</div>':'';
   return `<p class="an-note">${note}</p><div class="an-bar"><label for="an-scope">看哪一家</label><select id="an-scope">${['all',...stores].map(s=>`<option value="${esc(s)}"${s===anScope?' selected':''}>${s==='all'?'全部':esc(s)}</option>`).join('')}</select><span class="sub">${scoped.length} 張訂單</span></div><div class="an">${empty}${anTables(a,true)}${custHTML}</div>`;
@@ -1692,10 +1693,10 @@ function orderDetailHTML(o){
     for(const l of bk.lines){ const key=l.k||(l.sku+'|'+l.color); if(!g[key]){ g[key]={l,q:{},qty:0}; ord.push(key); } g[key].q[l.size]=(g[key].q[l.size]||0)+l.qty; g[key].qty+=l.qty; if(!sizes.includes(l.size)) sizes.push(l.size); }
     sizes.sort((a,b)=>{ const x=rank(a),y=rank(b); return x[0]-y[0]||x[1]-y[1]; });
     ord.sort((a,b)=>SHEETS.indexOf(g[a].l.sheet)-SHEETS.indexOf(g[b].l.sheet));
-    const tq=ord.reduce((t,k)=>t+g[k].qty,0), ta=ord.reduce((t,k)=>t+g[k].qty*(g[k].l.price||0),0);
+    const tq=ord.reduce((t,k)=>t+g[k].qty,0), ta=ord.reduce((t,k)=>t+g[k].qty*lp(g[k].l),0);
     const ba=bk.name?analyzeLines(bk.lines):null;
     const head=bk.name?`<div style="font-weight:700;margin:12px 0 6px">分店：${esc(bk.name)}<span class="sub" style="font-weight:400">　${fmt(ba.tot.colors)} 款色、${fmt(ba.tot.sizes)} 尺寸、${fmt(ba.tot.qty)} 件</span></div>`:'';
-    return `${head}<div class="tbl" style="margin-top:10px"><table><thead><tr><th>分頁</th><th>品名</th><th>顏色</th>${sizes.map(z=>`<th class="r">${esc(z)}</th>`).join('')}<th class="r">件數</th></tr></thead><tbody>${ord.map(k=>{ const x=g[k], l=x.l; return `<tr><td>${esc(l.sheet)}</td><td>${esc(l.zh||l.en)}<div class="code">${esc(l.style)} ／ ${esc(l.sku)}</div></td><td>${esc(l.color)}</td>${sizes.map(z=>`<td class="r num">${x.q[z]||''}</td>`).join('')}<td class="r num"><b>${x.qty}</b></td></tr>`; }).join('')}<tr><td colspan="3"><b>合計</b></td>${sizes.map(z=>`<td class="r num">${ord.reduce((t,k)=>t+(g[k].q[z]||0),0)||''}</td>`).join('')}<td class="r num"><b>${tq}</b></td></tr></tbody></table></div>`;
+    return `${head}<div class="tbl" style="margin-top:10px"><table><thead><tr><th>分頁</th><th>品名</th><th>顏色</th>${sizes.map(z=>`<th class="r">${esc(z)}</th>`).join('')}<th class="r">件數</th><th class="r">零售金額</th></tr></thead><tbody>${ord.map(k=>{ const x=g[k], l=x.l; return `<tr><td>${esc(l.sheet)}</td><td>${esc(l.zh||l.en)}<div class="code">${esc(l.style)} ／ ${esc(l.sku)}</div></td><td>${esc(l.color)}</td>${sizes.map(z=>`<td class="r num">${x.q[z]||''}</td>`).join('')}<td class="r num"><b>${x.qty}</b></td><td class="r num">${fmt(x.qty*lp(l))}</td></tr>`; }).join('')}<tr><td colspan="3"><b>合計</b></td>${sizes.map(z=>`<td class="r num">${ord.reduce((t,k)=>t+(g[k].q[z]||0),0)||''}</td>`).join('')}<td class="r num"><b>${tq}</b></td><td class="r num"><b>${fmt(ta)}</b></td></tr></tbody></table></div>`;
   }).join('');
   return `<div class="det">${orderAnalysisHTML(o)}${body}</div>`;
 }
