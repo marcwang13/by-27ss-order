@@ -3,7 +3,7 @@ REPO='/home/claude/t1217'; KEY='by-27ss-1217'
 TITLE='BLACK YAK 27SS 12/18 系列樹狀圖'; WM='BLACK YAK'; H1='27SS 12/18 系列樹狀圖'
 LINK='https://marcwang13.github.io/by-27ss-order/1217/'; PDF='BLACKYAK_27SS_系列樹狀圖.pdf'
 ROOT='BLACK YAK 27SS'; ROOTSUB='2027 春夏'; COLS=3
-FOOT='資料來源：BLACK YAK 27SS 訂貨系統（原廠 27SS 訂單本、27SS Visual Strategy 中文版），原廠 12.17 版。建議售價＝台灣建議售價（NTD）。角色標籤依台灣氣候與通路建議、款色數判斷，為艾盟仕內部整理，供選貨參考。'
+FOOT='資料來源：BLACK YAK 27SS 訂貨系統（品牌 27SS 訂單本、27SS Visual Strategy 中文版），品牌 12.17 版。建議售價＝台灣建議售價（NTD）。角色標籤依台灣氣候與通路建議、款色數判斷，為艾盟仕內部整理，供選貨參考。'
 ST=story('/home/claude/by-27ss-order/1217'); intro=mk_intro(ST)
 def series(x):
     if x['div']=='APP': return x['sheet']
@@ -44,6 +44,6 @@ P={
 '健行鞋':dict(role='主力',pos='快速健行鞋，台灣郊山與步道最實用，鞋款主力。'),
 '越野跑鞋':dict(role='專業機能',pos='Vibram 大底越野跑鞋，依性能分級。'),
 '登山鞋':dict(role='高單形象',pos='YAK LOAD 高階登山鞋，形象款。'),
-'涼拖鞋':dict(role='試單觀察',pos='夏季涼鞋與運動後恢復拖鞋，12.17 原廠新增，建議少量試單。'),
+'涼拖鞋':dict(role='試單觀察',pos='夏季涼鞋與運動後恢復拖鞋，12.17 品牌新增，建議少量試單。'),
 }
 SHORT={'GORE-TEX／防水':'GORE-TEX／防水','DNS 頂規線':'DNS 頂規線'}

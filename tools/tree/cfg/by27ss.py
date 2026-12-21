@@ -3,7 +3,7 @@ REPO='/home/claude/by-27ss-order'; KEY='by-27ss'
 TITLE='BLACK YAK 27SS 系列樹狀圖'; WM='BLACK YAK'; H1='27SS 系列樹狀圖'
 LINK='https://marcwang13.github.io/by-27ss-order/'; PDF='BLACKYAK_27SS_系列樹狀圖.pdf'
 ROOT='BLACK YAK 27SS'; ROOTSUB='2027 春夏'; COLS=3
-FOOT='資料來源：BLACK YAK 27SS 訂貨系統（原廠 27SS 訂單本、27SS Visual Strategy 中文版），2026/12 版。建議售價＝台灣建議售價（NTD）。角色標籤依台灣氣候與通路建議、款色數判斷，為艾盟仕內部整理，供選貨參考。'
+FOOT='資料來源：BLACK YAK 27SS 訂貨系統（品牌 27SS 訂單本、27SS Visual Strategy 中文版），2026/12 版。建議售價＝台灣建議售價（NTD）。角色標籤依台灣氣候與通路建議、款色數判斷，為艾盟仕內部整理，供選貨參考。'
 ST=story(REPO); intro=mk_intro(ST)
 def series(x):
     if x['sheet'] in ('上身','下身'): return x['theme']
