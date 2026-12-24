@@ -771,7 +771,7 @@ tfoot td{font-weight:700;background:var(--sunk)}
 
 <div id="overlay"></div>
 
-<script src="config.js?v=20261224p"></script>
+<script src="config.js?v=20261224q"></script>
 <script>
 /* GitHub Pages 版：以本機模擬原本 Claude 頁面的能力；送單改送到 Google Apps Script */
 (function(){
@@ -859,7 +859,7 @@ tfoot td{font-weight:700;background:var(--sunk)}
   window.claude={ use:async n=> n==='downloads'?downloads : n==='user'?user : n==='db'?(URL_?db:null) : null };
 })();
 </script>
-<script src="data.js?v=20261224p"></script>
+<script src="data.js?v=20261224q"></script>
 <script src="imgs.js?v=20261217a"></script>
 <script src="pc.js?v=20261217a"></script>
 <script src="rp.js?v=20261217a"></script>
@@ -1561,7 +1561,7 @@ function storyHTML(){
 }
 function openStory(){ $('#overlay').innerHTML=`<div class="scrim"><div class="panel" role="dialog" aria-label="季節商品資訊"><div class="phead"><h2>${esc((window.BY_STORY&&window.BY_STORY.season.title)||'季節商品資訊')}</h2><button class="btn sm x" data-close>關閉</button></div>${storyHTML()}</div></div>`; }
 $('#v-story').addEventListener('click',openStory);
-$('#v-tree').addEventListener('click',()=>window.open('tree/?v=20261224p','_blank'));
+$('#v-tree').addEventListener('click',()=>window.open('tree/?v=20261224q','_blank'));
 
 /* 2026-12-21 下單指南（config.js GUIDE＋GUIDE_TITLE）：頁首入口；每次進站（同一分頁一次）先跳出指南，按關閉才開始下單。tools/guide/patch_guide.py 套用 */
 (function(){ const C=window.SDR_CONFIG||{}, G=C.GUIDE; if(!G||!document.querySelector('#v-tree')) return;
