@@ -9,3 +9,4 @@
 - 重產順序：build.py → to_dstc.py（data.js／rp.js／pc.js）→ story_conv.py → adapt_from_pxg.py（index.html）
 - 樹狀圖：`tools/tree/cfg/by27ss_1217.py`（REPO 指向一個有 data.js、big/、story.js 的資料夾）
 - 2026-12-18：篩選拿掉「季節」「產地」，加「台灣出貨月份」（原廠到倉 ETA＋30 天，index.html 讀入時算 `i.tw`）；商品卡原廠標記改成品名旁的徽章；下單分析（網頁＋Excel）加「依台灣出貨月份」「台灣出貨月份 × 大類」，網頁另有各月到貨明細；樹狀圖每款加原廠標記徽章與「原廠標記」篩選（tools/tree/tpl.html、gen.py 帶 `tg`）
+- 2026-12-24：台灣建議售價換成 2026/12/23 新定價（281 色，`data.js`）；9BYJKSW004、9BYJKSW501、9BYKTMW501、9BYPDSW002、9BYPDSW003、9BYRTMW505、9BYRTMW506 仍定價待定。`toPageOrder()` 讀訂單時改用現在的售價算金額，後台試算表要等訂單再存檔一次才會寫入新價。樹狀圖、下單指南已重產。
