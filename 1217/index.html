@@ -804,11 +804,12 @@ tfoot td{font-weight:700;background:var(--sunk)}
     },200);
   }
   let ACACHE={};
-  function toPageOrder(o){ const IT=window.SDR_ITEMS||[]; const key=l=>{ const it=IT.find(i=>i.sku===l.sku&&i.sheet===l.sheet)||IT.find(i=>i.sku===l.sku); return it?it.id:('x:'+l.sku+'|'+l.color); };
+  // 2026-12-24 新定價：已送出的訂單也用現在的台灣建議售價算，存檔後後台才會寫入新價
+  function toPageOrder(o){ const IT=window.SDR_ITEMS||[]; const NP=l=>{ const it=IT.find(i=>i.sku===l.sku); return (it&&Number(it.price))||l.price; }; const key=l=>{ const it=IT.find(i=>i.sku===l.sku&&i.sheet===l.sheet)||IT.find(i=>i.sku===l.sku); return it?it.id:('x:'+l.sku+'|'+l.color); };
     const agg={}; const br={}; const brOrder=[];
-    for(const l of o.lines||[]){ const k=key(l); const a=agg[k+'|'+l.size]=agg[k+'|'+l.size]||{k,sheet:l.sheet,mon:l.mon,style:l.style,sku:l.sku,en:l.en,zh:l.zh,color:l.color,size:l.size,qty:0,price:l.price}; a.qty+=l.qty;
+    for(const l of o.lines||[]){ const k=key(l); const a=agg[k+'|'+l.size]=agg[k+'|'+l.size]||{k,sheet:l.sheet,mon:l.mon,style:l.style,sku:l.sku,en:l.en,zh:l.zh,color:l.color,size:l.size,qty:0,price:NP(l)}; a.qty+=l.qty;
       if(l.branch){ if(!br[l.branch]){ br[l.branch]=[]; brOrder.push(l.branch); } br[l.branch].push({k,size:l.size,qty:l.qty}); } }
-    return {...o,uid:o.oid,lines:Object.values(agg),branches:brOrder.map(n=>({name:n,lines:br[n]}))}; }
+    const LN=Object.values(agg); return {...o,uid:o.oid,amount:LN.length?LN.reduce((t,l)=>t+l.qty*(l.price||0),0):o.amount,lines:LN,branches:brOrder.map(n=>({name:n,lines:br[n]}))}; }
   async function adminList(){ await memberGate; if(!ADMIN){ const err=new Error('forbidden'); err.code='forbidden'; throw err; } const raw=await post({action:'list',ticket:ADMIN}); let j; try{ j=JSON.parse(raw); }catch(e){ j={error:'bad'}; } if(j.error){ const err=new Error(j.error==='forbidden'?'訂單彙整權限無效或已過期':j.error); err.code=j.error; throw err; } ACACHE={}; (j.orders||[]).forEach(o=>{ ACACHE[o.oid]=toPageOrder(o); }); return Object.values(ACACHE); }
   let dev=null; try{ dev=localStorage.getItem('byn-dev'); if(!dev){ dev='d'+Math.random().toString(36).slice(2,10); localStorage.setItem('byn-dev',dev); } }catch(e){ dev='d'+Math.random().toString(36).slice(2,10); }
   const hist=()=>{ try{ return JSON.parse(localStorage.getItem(HKEY)||'[]'); }catch(e){ return []; } };
@@ -858,7 +859,7 @@ tfoot td{font-weight:700;background:var(--sunk)}
   window.claude={ use:async n=> n==='downloads'?downloads : n==='user'?user : n==='db'?(URL_?db:null) : null };
 })();
 </script>
-<script src="data.js?v=20261217a"></script>
+<script src="data.js?v=20261224p"></script>
 <script src="imgs.js?v=20261217a"></script>
 <script src="pc.js?v=20261217a"></script>
 <script src="rp.js?v=20261217a"></script>
@@ -903,7 +904,7 @@ const whenOf=it=>it.launch?`原廠到倉 ${it.launch} ／ 台灣出貨 ${it.tw}`
 function dataNotes(web){
   const nNoP=NS(ITEMS.filter(i=>!i.price)), nNoImg=NS(ITEMS.filter(i=>!i.doll)), nCN=NS(ITEMS.filter(i=>/^9BY/.test(i.style)&&!i.price)), nRPS=NS(ITEMS.filter(i=>i.rpBorrow));
   const L=['商品清單：原廠 BLACKYAK_27SS ORDER FORM_EMERS（2026/12/17），共 '+NS(ITEMS)+' 款（'+ITEMS.length+' 個顏色）；舊訂單有、這份訂單表沒有的款色已拿掉',
-    '台灣建議售價沿用舊訂單；原廠新增款比照同品名舊款'+(nNoP?`，還有 ${nNoP} 款定價待定（含中國專屬款 ${nCN} 款，原廠尚未提供售價）`:''),
+    '台灣建議售價：2026/12/23 新定價'+(nNoP?`，還有 ${nNoP} 款定價待定（含中國專屬款 ${nCN} 款，原廠尚未提供售價）`:''),
     '尺寸依原廠訂單表 SIZE RANGE；中國專屬款（款號 9BY 開頭）是中國尺寸（160–195）',
     '到貨日期＝原廠 WAREHOUSE ETA，實際以出貨通知為準',
     '款式圖：原廠訂單表附圖或舊訂單款式圖'+(nNoImg?`，${nNoImg} 款原表沒附圖`:''),
